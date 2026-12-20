@@ -7,153 +7,235 @@
 <meta name="description" content="Мафия в казахском ауле: играйте с друзьями онлайн, каждый со своего телефона. Юрты, барымта, емші, ізші и чат у костра.">
 <meta name="theme-color" content="#121936">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@700;800;900&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#121936;--card:#1c2552;--ink:#f3ead7;--mute:#b6b2c8;--acc:#e8b64c;--on:#1b1405;--red:#e0574b;--ok:#7fd39a;--line:rgba(243,234,215,.16);--g1:#27306a;--g2:#141b40;--path:rgba(232,182,76,.16);color-scheme:dark}
-body.day{--bg:#f3e7cc;--card:#fffaf0;--ink:#1c2242;--mute:#5d5a6e;--acc:#0b8fb0;--on:#fff;--red:#c0392b;--ok:#2e8b57;--line:rgba(28,34,66,.15);--g1:#e2c487;--g2:#c9a160;--path:rgba(255,248,230,.5);color-scheme:light}
+:root{--ink:#fff4e0;--mute:#b8c8de;--acc:#f2c14e;--gold:#e8b64c;--sky:#5cc8d8;--red:#e0574b;--pocket:rgba(0,0,0,.24);--on:#3a1f08;color-scheme:dark}
+.wood,.wrap>.card,#sheet{--ink:#fff3dc;--mute:#ecd6b0;--acc:#ffcf5c;--pocket:rgba(20,8,2,.28);--sky:#9fe3ee;color:var(--ink)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;min-height:100vh;transition:background .6s,color .6s;overflow-x:clip}
-h1,h2,h3{font-family:Unbounded,Inter,sans-serif;font-weight:700;line-height:1.1;margin:0}
-.scene{display:block;width:100%;height:clamp(120px,24vw,210px)}
-.scene svg{display:block;width:100%;height:100%}
-body.ingame .scene{display:none}
-.wrap{max-width:760px;margin:0 auto;padding:0 16px 56px}
-.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 0 4px}
-.brand{font-family:Unbounded;font-weight:700;font-size:19px;margin-right:auto}
+body{margin:0;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22160%22%20height%3D%22160%22%20viewBox%3D%220%200%20160%20160%22%3E%3Cg%20transform%3D%22%22%3E%3Cpath%20d%3D%22M6%20154V60Q6%206%2060%206h94M26%20134V64q0-38%2038-38h70M50%20110q0-34%2034-34%2026%200%2026%2026%200%2018-18%2018-14%200-14-14%22%20fill%3D%22none%22%20stroke%3D%22%233f6090%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M128%2040l3%208%208%203-8%203-3%208-3-8-8-3%208-3z%22%20fill%3D%22%23f0cf7a%22/%3E%3Cpath%20d%3D%22M40%20150l2%205%205%202-5%202-2%205-2-5-5-2%205-2z%22%20fill%3D%22%23f0cf7a%22%20opacity%3D%22.8%22/%3E%3C/g%3E%3C/svg%3E") top left/150px no-repeat fixed,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22160%22%20height%3D%22160%22%20viewBox%3D%220%200%20160%20160%22%3E%3Cg%20transform%3D%22translate%28160%200%29%20scale%28-1%201%29%22%3E%3Cpath%20d%3D%22M6%20154V60Q6%206%2060%206h94M26%20134V64q0-38%2038-38h70M50%20110q0-34%2034-34%2026%200%2026%2026%200%2018-18%2018-14%200-14-14%22%20fill%3D%22none%22%20stroke%3D%22%233f6090%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M128%2040l3%208%208%203-8%203-3%208-3-8-8-3%208-3z%22%20fill%3D%22%23f0cf7a%22/%3E%3Cpath%20d%3D%22M40%20150l2%205%205%202-5%202-2%205-2-5-5-2%205-2z%22%20fill%3D%22%23f0cf7a%22%20opacity%3D%22.8%22/%3E%3C/g%3E%3C/svg%3E") top right/150px no-repeat fixed,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22160%22%20height%3D%22160%22%20viewBox%3D%220%200%20160%20160%22%3E%3Cg%20transform%3D%22translate%280%20160%29%20scale%281%20-1%29%22%3E%3Cpath%20d%3D%22M6%20154V60Q6%206%2060%206h94M26%20134V64q0-38%2038-38h70M50%20110q0-34%2034-34%2026%200%2026%2026%200%2018-18%2018-14%200-14-14%22%20fill%3D%22none%22%20stroke%3D%22%233f6090%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M128%2040l3%208%208%203-8%203-3%208-3-8-8-3%208-3z%22%20fill%3D%22%23f0cf7a%22/%3E%3Cpath%20d%3D%22M40%20150l2%205%205%202-5%202-2%205-2-5-5-2%205-2z%22%20fill%3D%22%23f0cf7a%22%20opacity%3D%22.8%22/%3E%3C/g%3E%3C/svg%3E") bottom left/150px no-repeat fixed,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22160%22%20height%3D%22160%22%20viewBox%3D%220%200%20160%20160%22%3E%3Cg%20transform%3D%22translate%28160%20160%29%20scale%28-1%20-1%29%22%3E%3Cpath%20d%3D%22M6%20154V60Q6%206%2060%206h94M26%20134V64q0-38%2038-38h70M50%20110q0-34%2034-34%2026%200%2026%2026%200%2018-18%2018-14%200-14-14%22%20fill%3D%22none%22%20stroke%3D%22%233f6090%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M128%2040l3%208%208%203-8%203-3%208-3-8-8-3%208-3z%22%20fill%3D%22%23f0cf7a%22/%3E%3Cpath%20d%3D%22M40%20150l2%205%205%202-5%202-2%205-2-5-5-2%205-2z%22%20fill%3D%22%23f0cf7a%22%20opacity%3D%22.8%22/%3E%3C/g%3E%3C/svg%3E") bottom right/150px no-repeat fixed,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22420%22%20height%3D%22380%22%20viewBox%3D%220%200%20420%20380%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%232f4c74%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M30%2090l-6-16M34%2090l2-20M38%2090l8-14%22/%3E%3Cpath%20d%3D%22M380%20210l-6-16M384%20210l2-20M388%20210l8-14%22/%3E%3Cpath%20d%3D%22M60%20330l-5-13M63%20330l2-16M66%20330l7-11%22/%3E%3Cpath%20d%3D%22M330%2040l-5-12M333%2040l1-15M336%2040l6-10%22/%3E%3C/g%3E%3C/svg%3E") 0 0/420px 380px repeat,radial-gradient(80% 55% at 50% 0,#25405f,transparent 75%),linear-gradient(#162534,#1E3245);color:var(--ink);font:700 16px/1.5 Nunito,system-ui,sans-serif;min-height:100vh;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,Nunito,sans-serif;font-weight:800;line-height:1.08;margin:0}
+.scene{display:none}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 64px;position:relative}
+#app>*:first-child{margin-top:0}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:4px 0}
+.brand{font:900 20px Rubik,sans-serif;margin-right:auto;text-shadow:0 2px 0 #0d1a2e}
 .brand span{color:var(--acc)}
-.pill{font-size:13px;border:1px solid var(--line);border-radius:99px;padding:4px 12px;color:var(--mute);white-space:nowrap}
-button{font:inherit;cursor:pointer;border-radius:12px;border:0;min-height:48px;padding:12px 20px;color:inherit}
-.primary{background:var(--acc);color:var(--on);font-weight:700;font-size:17px}
-.ghost{background:transparent;border:1.5px solid var(--line)}
-.small{min-height:44px;padding:8px 14px;font-size:14px}
-.danger{color:var(--red);border-color:color-mix(in srgb,var(--red) 50%,transparent)}
-button:disabled{opacity:.4;cursor:not-allowed}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-input[type=text],select{font:inherit;font-size:16px;padding:11px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:48px;width:100%}
-label.lb{display:block;font-weight:600;margin-bottom:6px}
-.say{font-family:Unbounded;font-weight:700;font-size:clamp(24px,5vw,36px);line-height:1.1;margin:14px 0 4px}
-.kz{color:var(--acc);font-weight:600;font-size:15px}
+.pill{font:800 13px Nunito,sans-serif;background:var(--pocket);border-radius:99px;padding:5px 12px;color:var(--mute);white-space:nowrap}
+button{font:900 16px Rubik,sans-serif;cursor:pointer;border-radius:12px;border:2.5px solid #2A180D;min-height:48px;padding:9px 20px;color:inherit;transition:transform .08s,box-shadow .08s,filter .15s}
+.primary{background:linear-gradient(#f0b44c,#E5A23C 45%,#C27B1E);border-color:#2A180D;color:#fff7e3;font-size:17px;box-shadow:0 5px 0 #6b3a0b,0 8px 10px rgba(0,0,0,.28),inset 0 2px 0 rgba(255,240,200,.6),inset 0 -3px 0 rgba(120,60,5,.35);text-shadow:0 2px 0 #2A180D,1.5px 0 0 #2A180D,-1.5px 0 0 #2A180D,0 -1.5px 0 #2A180D,1px 1px 0 #2A180D,-1px 1px 0 #2A180D,0 3px 0 rgba(0,0,0,.35)}
+.ghost{background:linear-gradient(#6d4829,#5A3B23);color:#fff3dc;box-shadow:0 4px 0 #24140a,inset 0 2px 0 rgba(255,220,170,.25);text-shadow:0 1.5px 0 #2A180D}
+.primary:not(:disabled):active,.ghost:not(:disabled):active,.danger:not(:disabled):active{transform:translateY(3px);box-shadow:0 1px 0 #3a200c,inset 0 2px 0 rgba(255,255,255,.3)}
+.primary:not(:disabled):hover,.ghost:not(:disabled):hover,.danger:not(:disabled):hover{filter:brightness(1.07)}
+.small{min-height:44px;padding:7px 14px;font-size:14px}
+.danger{background:linear-gradient(#D14D3B,#A63324);border-color:#2A180D;color:#fff;box-shadow:0 4px 0 #5a160e,inset 0 2px 0 rgba(255,210,190,.4);text-shadow:0 1.5px 0 #4a120a}
+button:disabled{filter:grayscale(.75) brightness(.8);cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #6fe0ee;outline-offset:3px}
+#create,[data-act="h:deal"]{min-height:62px;font-size:22px;padding:10px 40px;letter-spacing:.04em;text-transform:uppercase;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2228%22%20viewBox%3D%220%200%2016%2028%22%3E%3Cg%20transform%3D%22translate%2816%200%29%20rotate%2890%29%22%3E%3Crect%20width%3D%2228%22%20height%3D%2216%22%20fill%3D%22%232c8a8f%22/%3E%3Cpath%20d%3D%22M0%201.2h28M0%2014.8h28%22%20stroke%3D%22%233a2414%22%20stroke-width%3D%222.4%22/%3E%3Cpath%20d%3D%22M0%208q3.5-4.6%207%200t7%200%207%200%207%200%22%20stroke%3D%22%23f3cc66%22%20stroke-width%3D%221.5%22%20fill%3D%22none%22/%3E%3C/g%3E%3C/svg%3E") left 6px top 0/16px auto repeat-y,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2228%22%20viewBox%3D%220%200%2016%2028%22%3E%3Cg%20transform%3D%22translate%2816%200%29%20rotate%2890%29%22%3E%3Crect%20width%3D%2228%22%20height%3D%2216%22%20fill%3D%22%232c8a8f%22/%3E%3Cpath%20d%3D%22M0%201.2h28M0%2014.8h28%22%20stroke%3D%22%233a2414%22%20stroke-width%3D%222.4%22/%3E%3Cpath%20d%3D%22M0%208q3.5-4.6%207%200t7%200%207%200%207%200%22%20stroke%3D%22%23f3cc66%22%20stroke-width%3D%221.5%22%20fill%3D%22none%22/%3E%3C/g%3E%3C/svg%3E") right 6px top 0/16px auto repeat-y,linear-gradient(#ffdc6e,#eaa52c)}
+input[type=text],select{font:800 16px Nunito,sans-serif;padding:10px 14px;border-radius:12px;border:2.5px solid #2A180D;background:linear-gradient(#3d2412,#4d2e17);color:#fff4e0;min-height:50px;width:100%;box-shadow:inset 0 4px 6px rgba(0,0,0,.4),0 2px 0 rgba(255,225,180,.35)}
+input::placeholder{color:#d9b98f}
+label.lb{display:block;font-weight:900;margin-bottom:6px;color:var(--acc)}
+.say{font:900 clamp(26px,5.4vw,38px)/1.08 Rubik,sans-serif;margin:6px 0 4px;color:#fff6e4;text-shadow:0 2px 0 #4a2a12,2px 0 0 #4a2a12,-2px 0 0 #4a2a12,0 -2px 0 #4a2a12,1.4px 1.4px 0 #4a2a12,-1.4px 1.4px 0 #4a2a12,1.4px -1.4px 0 #4a2a12,-1.4px -1.4px 0 #4a2a12,0 4px 0 #2b1709}
+.kz{display:inline-block;margin-top:12px;background:linear-gradient(#cf4a36,#a2321f);color:#fff;font:900 13px/1 Rubik,sans-serif;padding:7px 20px;clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%,6% 50%);text-shadow:0 1px 0 #5e1a10}
 .hint{color:var(--mute);margin:8px 0 0;max-width:62ch}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:18px 0 0}
-.pl{background:var(--card);border:2px solid var(--line);text-align:left;font-weight:600;display:flex;flex-direction:column;align-items:flex-start;line-height:1.3}
-.pl small{font-weight:400;color:var(--mute);font-size:13px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0 0}
-.chips{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-wrap:wrap;gap:8px}
-.chips li{background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:6px 14px;display:flex;align-items:center;gap:6px}
-.chips li small{color:var(--acc)}
+.hint b{color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px}
+.card,.hostbar{background:var(--pocket);border-radius:12px;padding:16px;margin:16px 0 0;box-shadow:inset 0 2px 6px rgba(60,25,5,.3)}
+.card h3{font-size:16px;color:var(--acc);margin-bottom:2px}
+.wrap>.card{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2240%22%20height%3D%2240%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cg%20transform%3D%22%22%3E%3Cpath%20d%3D%22M3%203h31a3%203%200%200%201%203%203v6a3%203%200%200%201-3%203H15v19a3%203%200%200%201-3%203H6a3%203%200%200%201-3-3z%22%20fill%3D%22%23b8893f%22%20stroke%3D%22%232a1d14%22%20stroke-width%3D%222.2%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M6%206h27M6%206v27%22%20stroke%3D%22%23ecc985%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%229%22%20cy%3D%229%22%20r%3D%222.4%22%20fill%3D%22%23f6df9c%22%20stroke%3D%22%232a1d14%22%20stroke-width%3D%221.2%22/%3E%3Ccircle%20cx%3D%2228%22%20cy%3D%229%22%20r%3D%222.4%22%20fill%3D%22%23f6df9c%22%20stroke%3D%22%232a1d14%22%20stroke-width%3D%221.2%22/%3E%3Ccircle%20cx%3D%229%22%20cy%3D%2228%22%20r%3D%222.4%22%20fill%3D%22%23f6df9c%22%20stroke%3D%22%232a1d14%22%20stroke-width%3D%221.2%22/%3E%3C/g%3E%3C/svg%3E") top 5px left 5px/34px no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2240%22%20height%3D%2240%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cg%20transform%3D%22translate%2840%200%29%20scale%28-1%201%29%22%3E%3Cpath%20d%3D%22M3%203h31a3%203%200%200%201%203%203v6a3%203%200%200%201-3%203H15v19a3%203%200%200%201-3%203H6a3%203%200%200%201-3-3z%22%20fill%3D%22%23b8893f%22%20stroke%3D%22%232a1d14%22%20stroke-width%3D%222.2%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M6%206h27M6%206v27%22%20stroke%3D%22%23ecc985%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%229%22%20cy%3D%229%22%20r%3D%222.4%22%20fill%3D%22%23f6df9c%22%20stroke%3D%22%232a1d14%22%20stroke-width%3D%221.2%22/%3E%3Ccircle%20cx%3D%2228%22%20cy%3D%229%22%20r%3D%222.4%22%20fill%3D%22%23f6df9c%22%20stroke%3D%22%232a1d14%22%20stroke-width%3D%221.2%22/%3E%3Ccircle%20cx%3D%229%22%20cy%3D%2228%22%20r%3D%222.4%22%20fill%3D%22%23f6df9c%22%20stroke%3D%22%232a1d14%22%20stroke-width%3D%221.2%22/%3E%3C/g%3E%3C/svg%3E") top 5px right 5px/34px no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2240%22%20height%3D%2240%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cg%20transform%3D%22translate%280%2040%29%20scale%281%20-1%29%22%3E%3Cpath%20d%3D%22M3%203h31a3%203%200%200%201%203%203v6a3%203%200%200%201-3%203H15v19a3%203%200%200%201-3%203H6a3%203%200%200%201-3-3z%22%20fill%3D%22%23b8893f%22%20stroke%3D%22%232a1d14%22%20stroke-width%3D%222.2%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M6%206h27M6%206v27%22%20stroke%3D%22%23ecc985%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%229%22%20cy%3D%229%22%20r%3D%222.4%22%20fill%3D%22%23f6df9c%22%20stroke%3D%22%232a1d14%22%20stroke-width%3D%221.2%22/%3E%3Ccircle%20cx%3D%2228%22%20cy%3D%229%22%20r%3D%222.4%22%20fill%3D%22%23f6df9c%22%20stroke%3D%22%232a1d14%22%20stroke-width%3D%221.2%22/%3E%3Ccircle%20cx%3D%229%22%20cy%3D%2228%22%20r%3D%222.4%22%20fill%3D%22%23f6df9c%22%20stroke%3D%22%232a1d14%22%20stroke-width%3D%221.2%22/%3E%3C/g%3E%3C/svg%3E") bottom 5px left 5px/34px no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2240%22%20height%3D%2240%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cg%20transform%3D%22translate%2840%2040%29%20scale%28-1%20-1%29%22%3E%3Cpath%20d%3D%22M3%203h31a3%203%200%200%201%203%203v6a3%203%200%200%201-3%203H15v19a3%203%200%200%201-3%203H6a3%203%200%200%201-3-3z%22%20fill%3D%22%23b8893f%22%20stroke%3D%22%232a1d14%22%20stroke-width%3D%222.2%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M6%206h27M6%206v27%22%20stroke%3D%22%23ecc985%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%229%22%20cy%3D%229%22%20r%3D%222.4%22%20fill%3D%22%23f6df9c%22%20stroke%3D%22%232a1d14%22%20stroke-width%3D%221.2%22/%3E%3Ccircle%20cx%3D%2228%22%20cy%3D%229%22%20r%3D%222.4%22%20fill%3D%22%23f6df9c%22%20stroke%3D%22%232a1d14%22%20stroke-width%3D%221.2%22/%3E%3Ccircle%20cx%3D%229%22%20cy%3D%2228%22%20r%3D%222.4%22%20fill%3D%22%23f6df9c%22%20stroke%3D%22%232a1d14%22%20stroke-width%3D%221.2%22/%3E%3C/g%3E%3C/svg%3E") bottom 5px right 5px/34px no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2228%22%20height%3D%2216%22%20viewBox%3D%220%200%2028%2016%22%3E%3Crect%20width%3D%2228%22%20height%3D%2216%22%20fill%3D%22%232c8a8f%22/%3E%3Cpath%20d%3D%22M0%201.2h28M0%2014.8h28%22%20stroke%3D%22%233a2414%22%20stroke-width%3D%222.4%22/%3E%3Cpath%20d%3D%22M0%203.4h28M0%2012.6h28%22%20stroke%3D%22%23e9bd55%22%20stroke-width%3D%221%22/%3E%3Cpath%20d%3D%22M0%208q3.5-4.6%207%200t7%200%207%200%207%200%22%20stroke%3D%22%23f3cc66%22%20stroke-width%3D%221.5%22%20fill%3D%22none%22/%3E%3Ccircle%20cx%3D%223.5%22%20cy%3D%2210%22%20r%3D%22.9%22%20fill%3D%22%23f3cc66%22/%3E%3Ccircle%20cx%3D%2210.5%22%20cy%3D%226%22%20r%3D%22.9%22%20fill%3D%22%23f3cc66%22/%3E%3Ccircle%20cx%3D%2217.5%22%20cy%3D%2210%22%20r%3D%22.9%22%20fill%3D%22%23f3cc66%22/%3E%3Ccircle%20cx%3D%2224.5%22%20cy%3D%226%22%20r%3D%22.9%22%20fill%3D%22%23f3cc66%22/%3E%3C/svg%3E") left 0 top 9px/auto 16px repeat-x,repeating-linear-gradient(178deg,rgba(90,45,15,.08) 0 2px,transparent 2px 13px),repeating-linear-gradient(90deg,rgba(255,240,210,.05) 0 2px,transparent 2px 41px),linear-gradient(#8E5B32,#6E4221);border:2.5px solid #2A180D;border-radius:16px;outline:2px dashed rgba(255,214,150,.3);outline-offset:-12px;box-shadow:inset 0 0 0 3px #4a2c15,inset 0 5px 0 rgba(255,214,160,.22),0 6px 0 #0e1a28,0 12px 28px rgba(0,0,0,.45);padding:36px 26px 28px;margin-top:40px}
+.wrap>section.card:nth-of-type(2n){background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2240%22%20height%3D%2240%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cg%20transform%3D%22%22%3E%3Cpath%20d%3D%22M3%203h31a3%203%200%200%201%203%203v6a3%203%200%200%201-3%203H15v19a3%203%200%200%201-3%203H6a3%203%200%200%201-3-3z%22%20fill%3D%22%23b8893f%22%20stroke%3D%22%232a1d14%22%20stroke-width%3D%222.2%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M6%206h27M6%206v27%22%20stroke%3D%22%23ecc985%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%229%22%20cy%3D%229%22%20r%3D%222.4%22%20fill%3D%22%23f6df9c%22%20stroke%3D%22%232a1d14%22%20stroke-width%3D%221.2%22/%3E%3Ccircle%20cx%3D%2228%22%20cy%3D%229%22%20r%3D%222.4%22%20fill%3D%22%23f6df9c%22%20stroke%3D%22%232a1d14%22%20stroke-width%3D%221.2%22/%3E%3Ccircle%20cx%3D%229%22%20cy%3D%2228%22%20r%3D%222.4%22%20fill%3D%22%23f6df9c%22%20stroke%3D%22%232a1d14%22%20stroke-width%3D%221.2%22/%3E%3C/g%3E%3C/svg%3E") top 5px left 5px/34px no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2240%22%20height%3D%2240%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cg%20transform%3D%22translate%2840%200%29%20scale%28-1%201%29%22%3E%3Cpath%20d%3D%22M3%203h31a3%203%200%200%201%203%203v6a3%203%200%200%201-3%203H15v19a3%203%200%200%201-3%203H6a3%203%200%200%201-3-3z%22%20fill%3D%22%23b8893f%22%20stroke%3D%22%232a1d14%22%20stroke-width%3D%222.2%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M6%206h27M6%206v27%22%20stroke%3D%22%23ecc985%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%229%22%20cy%3D%229%22%20r%3D%222.4%22%20fill%3D%22%23f6df9c%22%20stroke%3D%22%232a1d14%22%20stroke-width%3D%221.2%22/%3E%3Ccircle%20cx%3D%2228%22%20cy%3D%229%22%20r%3D%222.4%22%20fill%3D%22%23f6df9c%22%20stroke%3D%22%232a1d14%22%20stroke-width%3D%221.2%22/%3E%3Ccircle%20cx%3D%229%22%20cy%3D%2228%22%20r%3D%222.4%22%20fill%3D%22%23f6df9c%22%20stroke%3D%22%232a1d14%22%20stroke-width%3D%221.2%22/%3E%3C/g%3E%3C/svg%3E") top 5px right 5px/34px no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2240%22%20height%3D%2240%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cg%20transform%3D%22translate%280%2040%29%20scale%281%20-1%29%22%3E%3Cpath%20d%3D%22M3%203h31a3%203%200%200%201%203%203v6a3%203%200%200%201-3%203H15v19a3%203%200%200%201-3%203H6a3%203%200%200%201-3-3z%22%20fill%3D%22%23b8893f%22%20stroke%3D%22%232a1d14%22%20stroke-width%3D%222.2%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M6%206h27M6%206v27%22%20stroke%3D%22%23ecc985%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%229%22%20cy%3D%229%22%20r%3D%222.4%22%20fill%3D%22%23f6df9c%22%20stroke%3D%22%232a1d14%22%20stroke-width%3D%221.2%22/%3E%3Ccircle%20cx%3D%2228%22%20cy%3D%229%22%20r%3D%222.4%22%20fill%3D%22%23f6df9c%22%20stroke%3D%22%232a1d14%22%20stroke-width%3D%221.2%22/%3E%3Ccircle%20cx%3D%229%22%20cy%3D%2228%22%20r%3D%222.4%22%20fill%3D%22%23f6df9c%22%20stroke%3D%22%232a1d14%22%20stroke-width%3D%221.2%22/%3E%3C/g%3E%3C/svg%3E") bottom 5px left 5px/34px no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2240%22%20height%3D%2240%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cg%20transform%3D%22translate%2840%2040%29%20scale%28-1%20-1%29%22%3E%3Cpath%20d%3D%22M3%203h31a3%203%200%200%201%203%203v6a3%203%200%200%201-3%203H15v19a3%203%200%200%201-3%203H6a3%203%200%200%201-3-3z%22%20fill%3D%22%23b8893f%22%20stroke%3D%22%232a1d14%22%20stroke-width%3D%222.2%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M6%206h27M6%206v27%22%20stroke%3D%22%23ecc985%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%229%22%20cy%3D%229%22%20r%3D%222.4%22%20fill%3D%22%23f6df9c%22%20stroke%3D%22%232a1d14%22%20stroke-width%3D%221.2%22/%3E%3Ccircle%20cx%3D%2228%22%20cy%3D%229%22%20r%3D%222.4%22%20fill%3D%22%23f6df9c%22%20stroke%3D%22%232a1d14%22%20stroke-width%3D%221.2%22/%3E%3Ccircle%20cx%3D%229%22%20cy%3D%2228%22%20r%3D%222.4%22%20fill%3D%22%23f6df9c%22%20stroke%3D%22%232a1d14%22%20stroke-width%3D%221.2%22/%3E%3C/g%3E%3C/svg%3E") bottom 5px right 5px/34px no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2228%22%20height%3D%2216%22%20viewBox%3D%220%200%2028%2016%22%3E%3Crect%20width%3D%2228%22%20height%3D%2216%22%20fill%3D%22%23b0402f%22/%3E%3Cpath%20d%3D%22M0%201.2h28M0%2014.8h28%22%20stroke%3D%22%233a2414%22%20stroke-width%3D%222.4%22/%3E%3Cpath%20d%3D%22M0%203.4h28M0%2012.6h28%22%20stroke%3D%22%23e9bd55%22%20stroke-width%3D%221%22/%3E%3Cpath%20d%3D%22M0%208q3.5-4.6%207%200t7%200%207%200%207%200%22%20stroke%3D%22%23f3cc66%22%20stroke-width%3D%221.5%22%20fill%3D%22none%22/%3E%3Ccircle%20cx%3D%223.5%22%20cy%3D%2210%22%20r%3D%22.9%22%20fill%3D%22%23f3cc66%22/%3E%3Ccircle%20cx%3D%2210.5%22%20cy%3D%226%22%20r%3D%22.9%22%20fill%3D%22%23f3cc66%22/%3E%3Ccircle%20cx%3D%2217.5%22%20cy%3D%2210%22%20r%3D%22.9%22%20fill%3D%22%23f3cc66%22/%3E%3Ccircle%20cx%3D%2224.5%22%20cy%3D%226%22%20r%3D%22.9%22%20fill%3D%22%23f3cc66%22/%3E%3C/svg%3E") left 0 top 9px/auto 16px repeat-x,repeating-linear-gradient(178deg,rgba(90,45,15,.08) 0 2px,transparent 2px 13px),repeating-linear-gradient(90deg,rgba(255,240,210,.05) 0 2px,transparent 2px 41px),linear-gradient(#8E5B32,#6E4221)}
+.wrap>.card>h3:first-child{display:block;width:max-content;max-width:100%;margin:-51px auto 16px;padding:6px 26px 8px;background:repeating-linear-gradient(178deg,rgba(90,45,15,.08) 0 2px,transparent 2px 13px),repeating-linear-gradient(90deg,rgba(255,240,210,.05) 0 2px,transparent 2px 41px),linear-gradient(#a8703f,#7d4c27);border:2.5px solid #2A180D;border-radius:12px;color:#fff6e4;font:900 clamp(18px,4.6vw,24px)/1.1 Rubik,sans-serif;text-shadow:0 1.5px 0 #4a2a12,1.5px 0 0 #4a2a12,-1.5px 0 0 #4a2a12,0 -1.5px 0 #4a2a12,0 3px 0 #2b1709;box-shadow:inset 0 2px 0 rgba(255,225,180,.5),0 4px 0 #3b200d;text-align:center}
+.wrap>.card>h3:first-child label{cursor:inherit}
+.chips{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+.chips li{background:var(--pocket);border-radius:12px;padding:5px 12px 5px 6px;display:flex;align-items:center;gap:7px;font-weight:900}
+.chips li small{color:var(--acc);font-size:12px}
 .chips li.off{opacity:.5}
-.add{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:12px}
-.opts{display:grid;gap:2px;margin-top:6px}
-.grp{margin:16px 0 0;font-family:Unbounded;font-size:14px;color:var(--acc)}
-.opt{display:flex;align-items:center;gap:12px;min-height:52px;border-bottom:1px solid var(--line);padding:4px 0}
-.opt:last-child{border:0}
-.opt .t{flex:1}
-.opt .t small{display:block;color:var(--mute);font-size:13px;line-height:1.35}
-.opt input[type=checkbox]{width:24px;height:24px;accent-color:var(--acc);flex:none}
-.opt svg{width:32px;height:32px;flex:none}
-.step{display:flex;align-items:center;gap:6px}
-.step button{width:44px;padding:0;font-size:20px}
-.step b{min-width:28px;text-align:center;font-size:18px}
-.sum{font-weight:600;margin:16px 0 0}
-.warn{color:var(--red);font-size:14px;margin:8px 0 0}
-.code{font-family:Unbounded;font-weight:700;font-size:clamp(44px,12vw,72px);letter-spacing:.06em;color:var(--acc);line-height:1;margin:10px 0 0}
+.chips li.pc{font:900 clamp(16px,3.4vw,20px) Rubik,sans-serif;background:var(--c);color:#fff;text-shadow:0 1.5px 0 rgba(0,0,0,.55);border:2.5px solid #2A180D;outline:1.5px dashed rgba(255,255,255,.6);outline-offset:-6px;padding:6px 14px 6px 8px;box-shadow:inset 0 2px 0 rgba(255,255,255,.3),0 3px 0 rgba(40,20,5,.45)}
+.chips li.pc small{color:#fff3bf}
+.chips .md{width:28px;height:28px}
+.md{flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7a4a2a,#3a2010);box-shadow:0 0 0 2.5px #C9A25B,0 0 0 4.5px #2A180D,0 3px 0 3px rgba(40,20,5,.5)}
+.md svg{width:66%;height:66%}
+.md.m{box-shadow:0 0 0 2px #e0574b,0 0 0 3.5px #4a1a10,0 3px 0 3px rgba(40,20,5,.5)}
+.av{flex:none;width:24px;height:32px;display:block;margin:-6px 0 -4px}
+.av svg{width:100%;height:100%;display:block;filter:drop-shadow(1px 0 0 #3a2210) drop-shadow(-1px 0 0 #3a2210) drop-shadow(0 1px 0 #3a2210)}
+.pic{position:relative;flex:none;width:clamp(48px,10vw,62px);display:block}
+.pic>svg{width:100%;height:auto;display:block;filter:drop-shadow(1px 0 0 #3a2210) drop-shadow(-1px 0 0 #3a2210) drop-shadow(0 1px 0 #3a2210) drop-shadow(0 -1px 0 #3a2210)}
+.pic .md{position:absolute;right:-6px;bottom:2px;width:22px;height:22px}
+.add{display:grid;grid-template-columns:minmax(110px,1fr) auto;gap:10px;margin-top:12px}
+.opts{display:grid;gap:0;margin-top:6px}
+.grp{margin:18px 0 2px;font:900 14px Rubik,sans-serif;color:var(--acc)}
+.opt{display:flex;align-items:center;gap:14px;min-height:58px;padding:8px 4px;border-bottom:2px solid rgba(20,8,2,.35);box-shadow:0 1px 0 rgba(255,214,160,.12)}
+.opt:last-child{border-bottom:0}
+.opt .t{flex:1;font:900 clamp(17px,3.6vw,22px)/1.15 Rubik,sans-serif;color:var(--ink);text-shadow:0 2px 0 #2A180D,1.5px 0 0 #2A180D,-1.5px 0 0 #2A180D,0 -1.5px 0 #2A180D,1px 1px 0 #2A180D,-1px 1px 0 #2A180D,0 3px 0 rgba(0,0,0,.35)}
+.opt .t small{display:block;color:var(--mute);font:700 15px/1.35 Nunito,sans-serif;margin-top:2px}
+.opt input[type=checkbox]{appearance:none;flex:none;width:40px;height:40px;margin:0;border-radius:9px;border:2.5px solid #2A180D;background:linear-gradient(#4a2c16,#3a2210);box-shadow:inset 0 3px 5px rgba(0,0,0,.45),0 2px 0 rgba(255,225,180,.4);cursor:pointer;position:relative}
+.opt input[type=checkbox]:checked{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M4%2012.5l5%205L21%205%22%20fill%3D%22none%22%20stroke%3D%22%233a2210%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M4%2012.5l5%205L21%205%22%20fill%3D%22none%22%20stroke%3D%22%23ffc83d%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E") center/30px no-repeat,linear-gradient(#4a2c16,#3a2210)}
+.opt select{width:auto}
+.step{display:flex;align-items:center;gap:10px}
+.step button{width:46px;padding:0;font-size:24px}
+.step button:last-child{background:linear-gradient(#f7a64e,#d6701d);border-color:#2A180D;box-shadow:0 4px 0 #4a2306,inset 0 2px 0 rgba(255,230,180,.5)}
+.step b{min-width:28px;text-align:center;font:900 26px Rubik,sans-serif;color:var(--ink)}
+.sum{font-weight:900;margin:18px 0 0}
+.warn{color:#ffb3a8;font-weight:900;font-size:14px;margin:12px 0 0}
+.code{display:block;width:max-content;max-width:100%;font:900 clamp(44px,12vw,68px)/1 Rubik,sans-serif;letter-spacing:.1em;color:#ffe08a;margin:10px 0 0;padding:8px 24px 10px;background:repeating-linear-gradient(178deg,rgba(90,45,15,.08) 0 2px,transparent 2px 13px),repeating-linear-gradient(90deg,rgba(255,240,210,.05) 0 2px,transparent 2px 41px),linear-gradient(#a8703c,#7a4824);border:2.5px solid #2A180D;border-radius:14px;text-shadow:0 2px 0 #4a2a12,2px 0 0 #4a2a12,-2px 0 0 #4a2a12,0 -2px 0 #4a2a12,1.4px 1.4px 0 #4a2a12,-1.4px 1.4px 0 #4a2a12,1.4px -1.4px 0 #4a2a12,-1.4px -1.4px 0 #4a2a12,0 4px 0 #2b1709;box-shadow:inset 0 2px 0 rgba(255,225,180,.4),0 5px 0 #10203a}
 .games{display:grid;gap:8px;margin-top:10px}
-.game{display:flex;align-items:center;gap:12px;justify-content:space-between;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 8px 8px 14px}
-.game b{font-family:Unbounded;letter-spacing:.05em;color:var(--acc)}
-.role{display:grid;grid-template-columns:80px minmax(0,1fr);gap:16px;align-items:center}
-.role svg{width:80px;height:80px}
-.role h2{font-size:clamp(26px,6vw,38px)}
-.role .ru{color:var(--mute);margin:2px 0 4px}
-.mini{display:flex;align-items:center;gap:12px}
-.mini svg{width:40px;height:40px;flex:none}
-.mini b{font-family:Unbounded}
-.prog{margin-top:12px;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
-.prog i{display:block;height:100%;background:var(--acc);transition:width .3s}
-.bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:6px}
-.timer{font-family:Unbounded;font-weight:700;font-size:clamp(34px,9vw,54px);line-height:1;font-variant-numeric:tabular-nums}
-.timer.low{color:var(--red)}
+.game{display:flex;align-items:center;gap:12px;justify-content:space-between;background:var(--pocket);border-radius:12px;padding:8px 8px 8px 14px}
+.game b{font-family:Rubik;letter-spacing:.06em;color:var(--acc)}
+.role{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
+.role .por{width:96px;position:relative}
+.role .por>svg{width:100%;height:auto;display:block;filter:drop-shadow(1.3px 0 0 #3a2210) drop-shadow(-1.3px 0 0 #3a2210) drop-shadow(0 1.3px 0 #3a2210) drop-shadow(0 -1.3px 0 #3a2210)}
+.role .por .md{position:absolute;right:-12px;bottom:-4px;width:46px;height:46px}
+.role h2{font:900 clamp(28px,6vw,40px)/1 Rubik,sans-serif;text-shadow:0 1.5px 0 #4a2a12,1.5px 0 0 #4a2a12,-1.5px 0 0 #4a2a12,0 -1.5px 0 #4a2a12,0 3px 0 #2b1709}
+.role .ru{color:var(--mute);margin:4px 0 0}
+.team{display:inline-block;font:900 12px Rubik,sans-serif;padding:4px 10px;border-radius:8px;background:#1f6f5c;color:#fff;margin-bottom:6px;border:2px solid rgba(0,0,0,.3)}
+.team.m{background:#b83c2c}.team.n{background:#5a5f73}
+.mini{display:flex;align-items:center;gap:14px}
+.mini .pic{width:48px}
+.mini b{font:900 17px Rubik,sans-serif}
+.dots{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:14px}
+.dots i{width:15px;height:15px;border-radius:50%;background:rgba(60,28,8,.35);box-shadow:inset 0 2px 3px rgba(0,0,0,.45)}
+.dots i.on{background:radial-gradient(circle at 35% 30%,#fff0b0,#e8a23a);box-shadow:0 0 0 1.5px #6b3f10}
+.dots span{margin-left:6px;color:var(--mute);font-size:14px}
+.timer{font:900 clamp(34px,9vw,54px)/1 Rubik,sans-serif;font-variant-numeric:tabular-nums}
+.timer.low{color:#b3261e}
 .roster{display:grid;gap:6px;margin-top:12px}
-.roster div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
-.roster div.out{opacity:.5}
-.roster i{font-style:normal;font-weight:600;display:flex;align-items:center;gap:8px}
-.dot{width:12px;height:12px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.25)}
-.hostbar{border-left:4px solid var(--acc)}
+.roster div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:8px 10px;border-radius:10px;background:var(--pocket);align-items:center}
+.roster div.out{opacity:.6}
+.roster i{font-style:normal;font-weight:900;display:flex;align-items:center;gap:8px}
+.roster .md{width:26px;height:26px}
+.dot{width:12px;height:12px;border-radius:50%;flex:none;box-shadow:0 0 0 2px rgba(0,0,0,.35)}
+.hostbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:rgba(20,8,2,.3)}
+.hostbar .crown{display:flex;align-items:center;gap:6px;font:900 13px Rubik,sans-serif;color:var(--acc)}
+.hostbar .crown svg{width:22px;height:22px}
+.hostbar .row{margin-top:0}
 .notes{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
-.notes li{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
-.notes li b{color:var(--acc);font-family:Unbounded;font-size:12px;margin-right:6px}
-.notes li.bad{border-color:color-mix(in srgb,var(--red) 55%,transparent)}
+.notes li{background:#F3E3C3;color:#3B2414;border:2.5px solid #2A180D;border-radius:10px;padding:10px 14px;box-shadow:inset 0 2px 0 #fff6e2,0 3px 0 rgba(0,0,0,.3)}
+.notes li b{color:#9a3414;font:900 12px Rubik,sans-serif;margin-right:8px}
+.notes li.bad{background:#f2c5b6}
 .chatlog{display:grid;gap:6px;margin-top:10px}
 .msg{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:baseline}
-.msg b{font-weight:700;white-space:nowrap}
+.msg b{font-weight:900;white-space:nowrap}
 .msg span{overflow-wrap:anywhere}
-details{margin-top:18px}
-summary{cursor:pointer;color:var(--mute);min-height:44px;display:flex;align-items:center}
+details{margin-top:22px}
+summary{cursor:pointer;color:var(--acc);font:900 16px Rubik,sans-serif;min-height:44px;display:flex;align-items:center}
 .rules p{margin:8px 0;font-size:15px}
-.win{font-size:clamp(30px,7vw,50px);margin-top:12px}
-a{color:var(--acc)}
+.rules b{color:var(--acc)}
+.win{font-size:clamp(34px,8vw,56px);margin-top:12px;color:#ffe08a;text-shadow:0 2px 0 #4a2a12,2px 0 0 #4a2a12,-2px 0 0 #4a2a12,0 -2px 0 #4a2a12,1.4px 1.4px 0 #4a2a12,-1.4px 1.4px 0 #4a2a12,1.4px -1.4px 0 #4a2a12,-1.4px -1.4px 0 #4a2a12,0 4px 0 #2b1709}
+a{color:var(--sky)}
+.logo{position:relative;max-width:540px;margin:70px auto 0;padding:18px 26px 22px 52px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2228%22%20viewBox%3D%220%200%2016%2028%22%3E%3Cg%20transform%3D%22translate%2816%200%29%20rotate%2890%29%22%3E%3Crect%20width%3D%2228%22%20height%3D%2216%22%20fill%3D%22%232c8a8f%22/%3E%3Cpath%20d%3D%22M0%201.2h28M0%2014.8h28%22%20stroke%3D%22%233a2414%22%20stroke-width%3D%222.4%22/%3E%3Cpath%20d%3D%22M0%208q3.5-4.6%207%200t7%200%207%200%207%200%22%20stroke%3D%22%23f3cc66%22%20stroke-width%3D%221.5%22%20fill%3D%22none%22/%3E%3C/g%3E%3C/svg%3E") left 12px top 0/18px auto repeat-y,repeating-linear-gradient(178deg,rgba(90,45,15,.08) 0 2px,transparent 2px 13px),repeating-linear-gradient(90deg,rgba(255,240,210,.05) 0 2px,transparent 2px 41px),linear-gradient(#8E5B32,#6E4221);border:2.5px solid #2A180D;border-radius:14px;box-shadow:inset 0 0 0 3px #4a2c15,inset 0 5px 0 rgba(255,214,160,.22),0 6px 0 #0e1a28,0 14px 30px rgba(0,0,0,.45);text-align:left}
+.logo::before,.logo::after{content:'';position:absolute;top:-78px;width:7px;height:82px;border-radius:4px;background:repeating-linear-gradient(160deg,#d7b57a 0 4px,#8f6a3a 4px 7px);box-shadow:0 0 0 1.5px #4a2a12}
+.logo::before{left:9%}.logo::after{right:7%}
+.logo small{display:block;font:900 clamp(18px,4vw,26px)/1 Rubik,sans-serif;color:#fff1d6;text-shadow:0 1.5px 0 #4a2a12,1.5px 0 0 #4a2a12,-1.5px 0 0 #4a2a12,0 -1.5px 0 #4a2a12,0 3px 0 #2b1709}
+.logo b{display:block;font:900 clamp(58px,15vw,100px)/.95 Rubik,sans-serif;color:#ffe7a8;text-shadow:0 2px 0 #4a2a12,2px 0 0 #4a2a12,-2px 0 0 #4a2a12,0 -2px 0 #4a2a12,1.4px 1.4px 0 #4a2a12,-1.4px 1.4px 0 #4a2a12,1.4px -1.4px 0 #4a2a12,-1.4px -1.4px 0 #4a2a12,0 4px 0 #2b1709,0 7px 0 #10203a;margin-top:6px}
+.logo .duo{position:absolute;right:calc(7% + 18px);top:-46px;display:flex;align-items:flex-end;width:clamp(96px,24vw,140px);pointer-events:none}
+.logo .duo svg{width:50%;height:auto;filter:drop-shadow(1px 0 0 #3a2210) drop-shadow(-1px 0 0 #3a2210) drop-shadow(0 1px 0 #3a2210) drop-shadow(0 -1px 0 #3a2210)}
+.scroll{position:relative;max-width:none;margin:20px 0 0;padding:12px 26px;background:linear-gradient(#F8EBD0,#F3E3C3);color:#3B2414;font-weight:800;text-align:center;clip-path:polygon(0 6%,3% 0,22% 4%,41% 0,63% 5%,82% 0,100% 4%,98% 50%,100% 96%,80% 100%,58% 95%,37% 100%,18% 96%,0 100%,2% 52%);filter:drop-shadow(1.5px 0 0 #2A180D) drop-shadow(-1.5px 0 0 #2A180D) drop-shadow(0 1.5px 0 #2A180D) drop-shadow(0 -1.5px 0 #2A180D) drop-shadow(0 4px 0 #0e1a28)}
+
+.hero{position:relative;padding-top:74px;margin:0 0 4px}
+.sign{position:relative;width:min(56%,380px);padding:12px 18px 14px 50px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2228%22%20viewBox%3D%220%200%2016%2028%22%3E%3Cg%20transform%3D%22translate%2816%200%29%20rotate%2890%29%22%3E%3Crect%20width%3D%2228%22%20height%3D%2216%22%20fill%3D%22%232c8a8f%22/%3E%3Cpath%20d%3D%22M0%201.2h28M0%2014.8h28%22%20stroke%3D%22%233a2414%22%20stroke-width%3D%222.4%22/%3E%3Cpath%20d%3D%22M0%208q3.5-4.6%207%200t7%200%207%200%207%200%22%20stroke%3D%22%23f3cc66%22%20stroke-width%3D%221.5%22%20fill%3D%22none%22/%3E%3C/g%3E%3C/svg%3E") left 12px top 0/18px auto repeat-y,repeating-linear-gradient(178deg,rgba(90,45,15,.08) 0 2px,transparent 2px 13px),repeating-linear-gradient(90deg,rgba(255,240,210,.05) 0 2px,transparent 2px 41px),linear-gradient(#94603a,#6E4221);border:2.5px solid #2A180D;border-radius:12px;box-shadow:inset 0 0 0 3px #4a2c15,inset 0 5px 0 rgba(255,214,160,.22),0 6px 0 #0e1a28,0 14px 30px rgba(0,0,0,.4)}
+.sign::before,.sign::after{content:'';position:absolute;top:-80px;width:8px;height:84px;border-radius:4px;background:repeating-linear-gradient(160deg,#d7b57a 0 4px,#8f6a3a 4px 7px);box-shadow:0 0 0 1.5px #4a2a12}
+.sign::before{left:16%}.sign::after{right:14%}
+.sign small{display:block;white-space:nowrap;font:900 clamp(18px,4.6vw,34px)/1.1 Rubik,sans-serif;color:#fff1d6;text-shadow:0 2px 0 #4a2a12,2px 0 0 #4a2a12,-2px 0 0 #4a2a12,0 -2px 0 #4a2a12,1.4px 1.4px 0 #4a2a12,-1.4px 1.4px 0 #4a2a12,1.4px -1.4px 0 #4a2a12,-1.4px -1.4px 0 #4a2a12,0 4px 0 #2b1709}
+.sign b{display:block;white-space:nowrap;font:900 clamp(30px,8.2vw,66px)/1.02 Rubik,sans-serif;color:#ffefc4;text-shadow:0 3px 0 #4a2a12,3px 0 0 #4a2a12,-3px 0 0 #4a2a12,0 -3px 0 #4a2a12,2px 2px 0 #4a2a12,-2px 2px 0 #4a2a12,2px -2px 0 #4a2a12,-2px -2px 0 #4a2a12,0 6px 0 #2b1709;margin-top:2px;position:relative;z-index:2}
+.hero .kids{position:absolute;left:calc(min(56%,380px) + 8px);top:30px;width:clamp(70px,14vw,104px);display:flex;align-items:flex-end;pointer-events:none;z-index:1}
+.hero .kids svg,.hero .yico svg{width:50%;height:auto;display:block;filter:drop-shadow(1.2px 0 0 #3a2210) drop-shadow(-1.2px 0 0 #3a2210) drop-shadow(0 1.2px 0 #3a2210) drop-shadow(0 -1.2px 0 #3a2210)}
+@media (max-width:620px){.hero .kids{display:none}}
+.hero .yico{display:inline-block;width:1.25em;margin-left:.15em;vertical-align:-.12em;pointer-events:none}
+.hero .yico svg{width:100%}
+.hero .tag{position:absolute;right:0;top:0;width:clamp(120px,24%,180px);padding:10px 10px 30px;text-align:center;background:repeating-linear-gradient(178deg,rgba(90,45,15,.08) 0 2px,transparent 2px 13px),repeating-linear-gradient(90deg,rgba(255,240,210,.05) 0 2px,transparent 2px 41px),linear-gradient(#94603a,#6E4221);clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);box-shadow:inset 0 0 0 2.5px #2A180D;filter:drop-shadow(0 5px 0 #10203a)}
+.hero .tag::before{content:'';position:absolute;inset:7px 7px 20px;border:2px dashed rgba(255,214,150,.4);border-bottom:0;pointer-events:none}
+.hero .tag b{display:flex;align-items:center;justify-content:center;gap:4px;font:900 clamp(18px,4.4vw,30px)/1.05 Rubik,sans-serif;color:#fff6e4;text-shadow:0 2px 0 #4a2a12,2px 0 0 #4a2a12,-2px 0 0 #4a2a12,0 -2px 0 #4a2a12,1.4px 1.4px 0 #4a2a12,-1.4px 1.4px 0 #4a2a12,1.4px -1.4px 0 #4a2a12,-1.4px -1.4px 0 #4a2a12,0 4px 0 #2b1709}
+.hero .tag b.code{color:#ffe08a;letter-spacing:.08em}
+.hero .tag b svg{width:1.05em;height:1.05em;flex:none}
+.hero .tag small{display:block;font:800 clamp(11px,2.6vw,16px)/1.2 Nunito,sans-serif;color:#fff1d6;text-shadow:0 1.2px 0 #4a2a12,1.2px 0 0 #4a2a12,-1.2px 0 0 #4a2a12,0 -1.2px 0 #4a2a12,1px 1px 0 #4a2a12,-1px 1px 0 #4a2a12,1px -1px 0 #4a2a12,-1px -1px 0 #4a2a12,0 2px 0 #2b1709;margin-top:2px}
+.scroll .hint{color:#3B2414;margin:0 auto;max-width:none}
+.scroll .row{justify-content:center}
+.note{display:inline-block;max-width:100%;margin:14px 0 0;padding:6px 16px;background:linear-gradient(#F8EBD0,#F3E3C3);color:#3B2414;font-weight:800;font-size:15px;clip-path:polygon(0 8%,40% 0,100% 6%,98% 50%,100% 94%,60% 100%,0 92%,2% 50%);box-shadow:none;filter:drop-shadow(1.5px 0 0 #2A180D) drop-shadow(-1.5px 0 0 #2A180D) drop-shadow(0 1.5px 0 #2A180D) drop-shadow(0 -1.5px 0 #2A180D)}
+.wrap>.card>h3:first-child{display:flex;align-items:center;gap:10px}
+.wrap>.card>h3:first-child svg{width:1.25em;height:1.1em;flex:none}
+#create,[data-act="h:deal"]{display:block;margin:0 auto;min-width:min(100%,360px);background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2228%22%20viewBox%3D%220%200%2016%2028%22%3E%3Cg%20transform%3D%22translate%2816%200%29%20rotate%2890%29%22%3E%3Crect%20width%3D%2228%22%20height%3D%2216%22%20fill%3D%22%232c8a8f%22/%3E%3Cpath%20d%3D%22M0%201.2h28M0%2014.8h28%22%20stroke%3D%22%233a2414%22%20stroke-width%3D%222.4%22/%3E%3Cpath%20d%3D%22M0%208q3.5-4.6%207%200t7%200%207%200%207%200%22%20stroke%3D%22%23f3cc66%22%20stroke-width%3D%221.5%22%20fill%3D%22none%22/%3E%3C/g%3E%3C/svg%3E") left 7px top 0/18px auto repeat-y,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2228%22%20viewBox%3D%220%200%2016%2028%22%3E%3Cg%20transform%3D%22translate%2816%200%29%20rotate%2890%29%22%3E%3Crect%20width%3D%2228%22%20height%3D%2216%22%20fill%3D%22%232c8a8f%22/%3E%3Cpath%20d%3D%22M0%201.2h28M0%2014.8h28%22%20stroke%3D%22%233a2414%22%20stroke-width%3D%222.4%22/%3E%3Cpath%20d%3D%22M0%208q3.5-4.6%207%200t7%200%207%200%207%200%22%20stroke%3D%22%23f3cc66%22%20stroke-width%3D%221.5%22%20fill%3D%22none%22/%3E%3C/g%3E%3C/svg%3E") right 7px top 0/18px auto repeat-y,repeating-linear-gradient(178deg,rgba(90,45,15,.08) 0 2px,transparent 2px 13px),repeating-linear-gradient(90deg,rgba(255,240,210,.05) 0 2px,transparent 2px 41px),linear-gradient(#f0b44c,#E5A23C 45%,#C27B1E);border:2.5px solid #2A180D;color:#fff1d2;font-size:clamp(22px,5vw,30px);padding:12px 52px;text-shadow:0 2px 0 #4a2a12,2px 0 0 #4a2a12,-2px 0 0 #4a2a12,0 -2px 0 #4a2a12,1.4px 1.4px 0 #4a2a12,-1.4px 1.4px 0 #4a2a12,1.4px -1.4px 0 #4a2a12,-1.4px -1.4px 0 #4a2a12,0 4px 0 #2b1709;box-shadow:inset 0 3px 0 rgba(255,225,180,.45),inset 0 -4px 0 rgba(60,25,5,.3),0 6px 0 #0e1a28}
+.row:has(>#create),.row:has(>[data-act="h:deal"]){justify-content:center}
 /* ---------- game stage: the aul fills the screen ---------- */
 #stage{display:none}
 body.stage{overflow:hidden;height:100dvh}
 body.stage .scene,body.stage #app{display:none}
-body.stage #stage{display:grid;position:fixed;inset:0;grid-template-rows:auto auto minmax(0,1fr);background:#141a33}
-#sc{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#c4ab6c}
-#scbg,#scobj{position:absolute;inset:0;z-index:0}
+body.stage #stage{display:grid;position:fixed;inset:0;grid-template-rows:auto auto minmax(0,1fr);background:#1c3150}
+#sc{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#adb354}
+#scbg,#scnt,#scobj{position:absolute;inset:0;z-index:0}
+#scnt{opacity:0;transition:opacity 1.6s ease;pointer-events:none}
+#sc.nt #scnt{opacity:1}
 #scobj{z-index:1}
-#scbg svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-#hud{display:flex;align-items:center;gap:8px;padding:8px 10px;background:rgba(10,15,38,.92);color:#f3ead7;z-index:8}
+#scbg svg,#scnt svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#hud{display:flex;align-items:center;gap:8px;padding:8px 18px 15px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2228%22%20height%3D%2216%22%20viewBox%3D%220%200%2028%2016%22%3E%3Crect%20width%3D%2228%22%20height%3D%2216%22%20fill%3D%22%232c8a8f%22/%3E%3Cpath%20d%3D%22M0%201.2h28M0%2014.8h28%22%20stroke%3D%22%233a2414%22%20stroke-width%3D%222.4%22/%3E%3Cpath%20d%3D%22M0%203.4h28M0%2012.6h28%22%20stroke%3D%22%23e9bd55%22%20stroke-width%3D%221%22/%3E%3Cpath%20d%3D%22M0%208q3.5-4.6%207%200t7%200%207%200%207%200%22%20stroke%3D%22%23f3cc66%22%20stroke-width%3D%221.5%22%20fill%3D%22none%22/%3E%3Ccircle%20cx%3D%223.5%22%20cy%3D%2210%22%20r%3D%22.9%22%20fill%3D%22%23f3cc66%22/%3E%3Ccircle%20cx%3D%2210.5%22%20cy%3D%226%22%20r%3D%22.9%22%20fill%3D%22%23f3cc66%22/%3E%3Ccircle%20cx%3D%2217.5%22%20cy%3D%2210%22%20r%3D%22.9%22%20fill%3D%22%23f3cc66%22/%3E%3Ccircle%20cx%3D%2224.5%22%20cy%3D%226%22%20r%3D%22.9%22%20fill%3D%22%23f3cc66%22/%3E%3C/svg%3E") left 0 bottom 1px/auto 9px repeat-x,radial-gradient(circle at 10px 50%,#f6df9c 0 1.6px,#C9A25B 2.2px 3.6px,#2A180D 4.2px,transparent 5.2px),radial-gradient(circle at calc(100% - 10px) 50%,#f6df9c 0 1.6px,#C9A25B 2.2px 3.6px,#2A180D 4.2px,transparent 5.2px),repeating-linear-gradient(178deg,rgba(90,45,15,.08) 0 2px,transparent 2px 13px),repeating-linear-gradient(90deg,rgba(255,240,210,.05) 0 2px,transparent 2px 41px),linear-gradient(#8E5B32,#6E4221);border-bottom:2.5px solid #2A180D;box-shadow:inset 0 2px 0 rgba(255,214,160,.3),0 4px 0 rgba(0,0,0,.3);color:#fff3dc;z-index:8}
 .rlist{display:flex;gap:4px;flex:1;overflow-x:auto;scrollbar-width:none}
 .rlist::-webkit-scrollbar{display:none}
-.ri{position:relative;flex:none;width:34px;height:34px;border-radius:9px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);display:grid;place-items:center}
+.ri{position:relative;flex:none;width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#5a3a26,#24150c);box-shadow:0 0 0 2.5px #C9A25B,0 0 0 4.5px #2A180D,0 4px 0 3px rgba(0,0,0,.3);display:grid;place-items:center;margin:2px 3px 5px}
+.ri.m{box-shadow:0 0 0 2.5px #d4574a,0 0 0 4.5px #2A180D,0 4px 0 3px rgba(0,0,0,.3)}
 .ri svg{width:24px;height:24px}
-.ri b{position:absolute;right:-3px;bottom:-4px;background:#e8b64c;color:#1b1405;font:700 10px/16px Inter,sans-serif;min-width:16px;height:16px;border-radius:8px;text-align:center}
-.clk{flex:none;display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:4px 12px;font:700 20px/1 Unbounded,sans-serif;font-variant-numeric:tabular-nums}
+.ri b{position:absolute;right:-6px;bottom:-6px;background:#e0574b;color:#fff;font:900 11px/18px Rubik,sans-serif;min-width:18px;height:18px;border-radius:9px;text-align:center;box-shadow:0 0 0 2px #2A180D}
+.clk{flex:none;display:flex;align-items:center;gap:7px;border:3px solid transparent;background:linear-gradient(#3a2212,#22130a) padding-box,repeating-linear-gradient(45deg,#efcf88 0 3px,#a5793a 3px 6px) border-box;box-shadow:0 0 0 2px #2A180D,inset 0 2px 5px rgba(0,0,0,.55),0 4px 0 2px rgba(0,0,0,.3);border-radius:99px;padding:5px 18px;font:900 22px/1 Rubik,sans-serif;font-variant-numeric:tabular-nums;color:#ffe7a1}
+.cel{display:grid;animation:cel 1s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes cel{from{transform:rotate(-150deg) scale(.2);opacity:0}}
 .clk svg{width:20px;height:20px}
-.clk small{font:600 12px Inter,sans-serif;color:#b6b2c8;margin-left:2px}
+.clk small{font:800 13px Nunito,sans-serif;color:var(--mute);margin-left:2px}
 .clk.low{color:#ff8a7a}
 .hr{flex:1;display:flex;justify-content:flex-end;gap:6px;align-items:center}
-.hr .pill{color:#b6b2c8;border-color:rgba(255,255,255,.2)}
-.hr button{color:#ff8a7a}
+.hr .pill{font:900 15px Rubik,sans-serif;letter-spacing:.08em;color:#fff3dc;text-shadow:0 1.5px 0 #2A180D;background:repeating-linear-gradient(90deg,rgba(0,0,0,.08) 0 1px,transparent 1px 8px),linear-gradient(#a8703f,#7d4c27);border:2.5px solid #2A180D;border-radius:8px;padding:5px 12px;box-shadow:inset 0 1.5px 0 rgba(255,220,170,.45),0 2px 0 rgba(0,0,0,.35)}
 #lower{display:flex;flex-direction:column;gap:8px;padding:8px;min-height:0}
-#sheet{flex:1;min-height:0;overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:0 16px 16px}
-#sheet .say{font-size:clamp(20px,4vw,28px);margin-top:8px}
-#sheet .card{padding:14px;margin-top:12px}
-.handle{display:none;width:100%;min-height:36px;padding:4px;background:none;border:0;color:var(--mute);font-size:13px;font-weight:600}
-#chatbox{flex:none;height:34%;min-height:150px;display:flex;flex-direction:column;background:rgba(18,25,54,.9);color:#f3ead7;border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:8px 10px}
+#sheet{flex:1;min-height:0;overflow:auto;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2240%22%20height%3D%2240%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cg%20transform%3D%22%22%3E%3Cpath%20d%3D%22M3%203h31a3%203%200%200%201%203%203v6a3%203%200%200%201-3%203H15v19a3%203%200%200%201-3%203H6a3%203%200%200%201-3-3z%22%20fill%3D%22%23b8893f%22%20stroke%3D%22%232a1d14%22%20stroke-width%3D%222.2%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M6%206h27M6%206v27%22%20stroke%3D%22%23ecc985%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%229%22%20cy%3D%229%22%20r%3D%222.4%22%20fill%3D%22%23f6df9c%22%20stroke%3D%22%232a1d14%22%20stroke-width%3D%221.2%22/%3E%3Ccircle%20cx%3D%2228%22%20cy%3D%229%22%20r%3D%222.4%22%20fill%3D%22%23f6df9c%22%20stroke%3D%22%232a1d14%22%20stroke-width%3D%221.2%22/%3E%3Ccircle%20cx%3D%229%22%20cy%3D%2228%22%20r%3D%222.4%22%20fill%3D%22%23f6df9c%22%20stroke%3D%22%232a1d14%22%20stroke-width%3D%221.2%22/%3E%3C/g%3E%3C/svg%3E") top 5px left 5px/34px no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2240%22%20height%3D%2240%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cg%20transform%3D%22translate%2840%200%29%20scale%28-1%201%29%22%3E%3Cpath%20d%3D%22M3%203h31a3%203%200%200%201%203%203v6a3%203%200%200%201-3%203H15v19a3%203%200%200%201-3%203H6a3%203%200%200%201-3-3z%22%20fill%3D%22%23b8893f%22%20stroke%3D%22%232a1d14%22%20stroke-width%3D%222.2%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M6%206h27M6%206v27%22%20stroke%3D%22%23ecc985%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%229%22%20cy%3D%229%22%20r%3D%222.4%22%20fill%3D%22%23f6df9c%22%20stroke%3D%22%232a1d14%22%20stroke-width%3D%221.2%22/%3E%3Ccircle%20cx%3D%2228%22%20cy%3D%229%22%20r%3D%222.4%22%20fill%3D%22%23f6df9c%22%20stroke%3D%22%232a1d14%22%20stroke-width%3D%221.2%22/%3E%3Ccircle%20cx%3D%229%22%20cy%3D%2228%22%20r%3D%222.4%22%20fill%3D%22%23f6df9c%22%20stroke%3D%22%232a1d14%22%20stroke-width%3D%221.2%22/%3E%3C/g%3E%3C/svg%3E") top 5px right 5px/34px no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2240%22%20height%3D%2240%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cg%20transform%3D%22translate%280%2040%29%20scale%281%20-1%29%22%3E%3Cpath%20d%3D%22M3%203h31a3%203%200%200%201%203%203v6a3%203%200%200%201-3%203H15v19a3%203%200%200%201-3%203H6a3%203%200%200%201-3-3z%22%20fill%3D%22%23b8893f%22%20stroke%3D%22%232a1d14%22%20stroke-width%3D%222.2%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M6%206h27M6%206v27%22%20stroke%3D%22%23ecc985%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%229%22%20cy%3D%229%22%20r%3D%222.4%22%20fill%3D%22%23f6df9c%22%20stroke%3D%22%232a1d14%22%20stroke-width%3D%221.2%22/%3E%3Ccircle%20cx%3D%2228%22%20cy%3D%229%22%20r%3D%222.4%22%20fill%3D%22%23f6df9c%22%20stroke%3D%22%232a1d14%22%20stroke-width%3D%221.2%22/%3E%3Ccircle%20cx%3D%229%22%20cy%3D%2228%22%20r%3D%222.4%22%20fill%3D%22%23f6df9c%22%20stroke%3D%22%232a1d14%22%20stroke-width%3D%221.2%22/%3E%3C/g%3E%3C/svg%3E") bottom 5px left 5px/34px no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2240%22%20height%3D%2240%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cg%20transform%3D%22translate%2840%2040%29%20scale%28-1%20-1%29%22%3E%3Cpath%20d%3D%22M3%203h31a3%203%200%200%201%203%203v6a3%203%200%200%201-3%203H15v19a3%203%200%200%201-3%203H6a3%203%200%200%201-3-3z%22%20fill%3D%22%23b8893f%22%20stroke%3D%22%232a1d14%22%20stroke-width%3D%222.2%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M6%206h27M6%206v27%22%20stroke%3D%22%23ecc985%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%229%22%20cy%3D%229%22%20r%3D%222.4%22%20fill%3D%22%23f6df9c%22%20stroke%3D%22%232a1d14%22%20stroke-width%3D%221.2%22/%3E%3Ccircle%20cx%3D%2228%22%20cy%3D%229%22%20r%3D%222.4%22%20fill%3D%22%23f6df9c%22%20stroke%3D%22%232a1d14%22%20stroke-width%3D%221.2%22/%3E%3Ccircle%20cx%3D%229%22%20cy%3D%2228%22%20r%3D%222.4%22%20fill%3D%22%23f6df9c%22%20stroke%3D%22%232a1d14%22%20stroke-width%3D%221.2%22/%3E%3C/g%3E%3C/svg%3E") bottom 5px right 5px/34px no-repeat,repeating-linear-gradient(178deg,rgba(90,45,15,.08) 0 2px,transparent 2px 13px),repeating-linear-gradient(90deg,rgba(255,240,210,.05) 0 2px,transparent 2px 41px),linear-gradient(#8E5B32,#6E4221);border:2.5px solid #2A180D;border-radius:16px;padding:6px 20px 20px;outline:2px dashed rgba(255,214,150,.3);outline-offset:-11px;box-shadow:inset 0 0 0 3px #4a2c15,inset 0 5px 0 rgba(255,214,160,.22),0 5px 0 #10203a}
+#sheet .say{font-size:clamp(22px,4vw,30px);margin-top:8px}
+#sheet .card,#sheet .hostbar{padding:14px;margin-top:12px}
+.handle{display:none;width:100%;min-height:38px;padding:4px;background:none;border:0;box-shadow:none;color:var(--acc);font:900 13px Rubik,sans-serif}
+#chatbox{flex:none;height:34%;min-height:150px;display:flex;flex-direction:column;background:rgba(58,34,16,.93);color:var(--ink);border:4px solid #6b3f1e;border-radius:14px;padding:8px 12px;box-shadow:inset 0 0 0 2px rgba(226,180,124,.35),0 5px 0 rgba(16,32,58,.8)}
 #chatbox[hidden]{display:none}
-#chatbox h3{font-size:13px;color:#e8b64c;margin:2px 0 6px}
+#chatbox h3{font:900 14px Rubik,sans-serif;color:var(--acc);margin:2px 0 6px}
 #chatlog{flex:1;min-height:0;overflow:auto;display:grid;align-content:start;gap:4px;font-size:14px}
-#chatlog .hint{color:#b6b2c8;margin:0;font-size:13px}
+#chatlog .hint{color:var(--mute);margin:0;font-size:14px}
 #chatf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;margin-top:6px}
 #chatf[hidden]{display:none}
-#chatf input{min-height:44px;padding:8px 12px;background:rgba(255,255,255,.08);color:#f3ead7;border-color:rgba(255,255,255,.2)}
+#chatf input{min-height:44px;padding:8px 12px}
 #chatf button{min-height:44px;padding:8px 14px;font-size:15px}
 .yt{position:absolute;transform:translate(-50%,-74%);min-height:0;padding:0;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:0;color:#f3ead7}
 .yt svg{width:100%;height:auto;display:block}
-.yt::before{content:'';position:absolute;left:0;right:0;top:62%;height:20%;border-radius:50%;border:3px solid transparent;z-index:-1}
-.yt.sel::before{border-color:#ffe08a;box-shadow:0 0 12px #ffe08a}
-.yt .nm{font-size:12px;font-weight:700;background:rgba(10,15,38,.8);color:#f3ead7;border-radius:8px;padding:0 7px;max-width:150%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.6;margin-top:-4px}
-.yt .sb{font-size:11px;line-height:1.3;color:#f3ead7;background:rgba(10,15,38,.6);border-radius:6px;padding:0 5px;max-width:170%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
-.yt .sb.r{background:rgba(224,87,75,.9);color:#fff}
-.yt.me .nm{background:#e8b64c;color:#1b1405}
-.yt:disabled{cursor:default;opacity:1}
+.yt .nm{font:900 1em/1.4 Rubik,sans-serif;color:#fff6e6;text-shadow:0 2px 0 #3a2210,1.5px 0 0 #3a2210,-1.5px 0 0 #3a2210,0 -1.5px 0 #3a2210,1px 1px 0 #3a2210,-1px 1px 0 #3a2210;background:repeating-linear-gradient(90deg,rgba(60,25,5,.1) 0 1px,transparent 1px 9px),linear-gradient(#9a6538,#6E4221);border:2.5px solid #2A180D;border-radius:7px;padding:1px .7em 2px;box-shadow:inset 0 1.5px 0 rgba(255,228,185,.55),inset 0 -2px 0 rgba(60,25,5,.25),0 2px 0 #2b1709;max-width:150%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:-3px;text-align:center}
+.yt .nm small{display:block;font:800 .8em/1.2 Nunito,sans-serif;opacity:.95}
+.yt.dead .nm,.yt.me.dead .nm{background:linear-gradient(#77777c,#4e4e53);border-color:#232325;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 2px 0 #151516}
+.yt .sb{font:800 .78em/1.35 Nunito,sans-serif;color:#3a2210;background:#f6e8c8;border:1.5px solid #8a6238;border-radius:6px;padding:0 6px;max-width:170%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.yt .sb.r{background:#d24a36;border-color:#6e1a10;color:#fff}
+.yt.me .nm{background:linear-gradient(#f3c968,#cf8d2c);border-color:#6b3f10}
+.yt:disabled,button.chr:disabled{cursor:default;opacity:1;filter:none}
 .yt.off svg{opacity:.6}
-.yt:not(:disabled):hover svg,.yt:not(:disabled):focus-visible svg{filter:drop-shadow(0 0 4px #ffe08a)}
-.yt .vc,.chr .vc{position:absolute;top:0;right:0;background:#e0574b;color:#fff;font:700 14px Unbounded,sans-serif;border-radius:99px;min-width:26px;height:26px;padding:0 6px;display:grid;place-items:center;box-shadow:0 2px 0 rgba(0,0,0,.3)}
+.yt:not(:disabled):hover svg,.yt:not(:disabled):focus-visible svg{filter:drop-shadow(0 0 3px #fff3b0) drop-shadow(0 0 6px #ffcf3f)}
+.yt.sel svg{filter:drop-shadow(0 0 2px #fff6c0) drop-shadow(0 0 5px #ffcf3f) drop-shadow(0 0 10px #ffb400)}
+.yt.sel .nm{border-color:#ffe27a;box-shadow:0 0 0 2px #ffcf3f,0 0 12px #ffcf3f}
+.yt .vc,.chr .vc{position:absolute;top:0;right:0;background:#e0574b;color:#fff;font:900 15px Rubik,sans-serif;border-radius:99px;min-width:26px;height:26px;padding:0 6px;display:grid;place-items:center;box-shadow:0 2px 0 rgba(0,0,0,.3)}
 .walker{position:absolute;transform:translate(-50%,-90%);pointer-events:none}
 .chr{position:absolute;transform:translate(-50%,-90%);padding:0;min-height:0;background:none;border:0;display:block;color:inherit}
-.chr svg{width:100%;height:auto;display:block;overflow:visible;animation:bob 2.6s ease-in-out infinite;animation-delay:var(--d)}
+.chr svg{width:100%;height:auto;display:block;overflow:visible;animation:bob 2.6s ease-in-out infinite;animation-delay:var(--d);filter:drop-shadow(1px 0 0 #3a2618) drop-shadow(-1px 0 0 #3a2618) drop-shadow(0 1px 0 #3a2618) drop-shadow(0 -1px 0 #3a2618)}
 button.chr:disabled{opacity:1;cursor:default}
-button.chr:not(:disabled):hover svg,button.chr:not(:disabled):focus-visible svg{filter:drop-shadow(0 0 4px #ffe08a)}
+button.chr:not(:disabled):hover svg,button.chr:not(:disabled):focus-visible svg,.chr.sel svg{filter:drop-shadow(1px 0 0 #3a2618) drop-shadow(-1px 0 0 #3a2618) drop-shadow(0 1px 0 #3a2618) drop-shadow(0 -1px 0 #3a2618) drop-shadow(0 0 5px #ffcf3f)}
 .chr::before{content:'';position:absolute;left:-12%;right:-12%;bottom:0;height:13%;border-radius:50%;border:3px solid transparent;z-index:-1}
 .chr.sel::before{border-color:#ffe08a;box-shadow:0 0 10px #ffe08a}
-.bub{position:absolute;bottom:96%;left:50%;transform:translateX(-50%);background:#fff;color:#1c2242;font:600 12px/1.3 Inter,sans-serif;padding:5px 9px;border-radius:12px;width:max-content;max-width:160px;box-shadow:0 2px 6px rgba(0,0,0,.25);z-index:2}
+.bub{position:absolute;bottom:96%;left:50%;transform:translateX(-50%);background:#fff;color:#2b1a10;font:800 13px/1.3 Nunito,sans-serif;padding:5px 10px;border-radius:12px;width:max-content;max-width:160px;box-shadow:0 2px 6px rgba(0,0,0,.25);z-index:2}
 .bub::after{content:'';position:absolute;top:100%;left:50%;margin-left:-5px;border:5px solid transparent;border-top-color:#fff}
 .eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.6s infinite}
 .steam{animation:sm 3s linear infinite}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5%)}}
 @keyframes blink{0%,95%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
-.walker svg{width:100%;height:auto;display:block}
+.walker svg{width:100%;height:auto;display:block;filter:drop-shadow(1px 0 0 #3a2618) drop-shadow(-1px 0 0 #3a2618) drop-shadow(0 1px 0 #3a2618) drop-shadow(0 -1px 0 #3a2618)}
+.ff{animation:ff 3.2s ease-in-out infinite}
+.spook{animation:gh 3s ease-in-out infinite}
+.ngl{opacity:0;transition:opacity 1.6s ease}
+#sc.nt .ngl{opacity:1}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.14)}}
+#sc .yt svg{transform-origin:50% 92%;transition:filter 1.6s ease,transform .22s ease}
+#sc.nt .yt svg{filter:brightness(.86) saturate(.88)}
+#sc .yt:not(:disabled):hover svg,#sc .yt:not(:disabled):focus-visible svg{transform:scale(1.06);filter:drop-shadow(0 0 3px #fff3b0) drop-shadow(0 0 7px #ffcf3f)}
+#sc .yt.sel svg{transform:scale(1.06);filter:drop-shadow(0 0 2px #fff6c0) drop-shadow(0 0 6px #ffcf3f) drop-shadow(0 0 11px #ffb400)}
+.chr.walk svg{animation:hop .36s ease-in-out infinite}
+@keyframes hop{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-7%) rotate(3deg)}}
+@keyframes gh{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes ff{0%,100%{opacity:.15}50%{opacity:1}}
 .fire{transform-box:fill-box;transform-origin:50% 100%;animation:fl .8s ease-in-out infinite alternate}
 @keyframes fl{from{transform:scaleY(.82) scaleX(1.05)}to{transform:scaleY(1.1) scaleX(.95)}}
 .smoke{animation:sm 4s linear infinite;opacity:0}
@@ -161,15 +243,20 @@ button.chr:not(:disabled):hover svg,button.chr:not(:disabled):focus-visible svg{
 @media (min-aspect-ratio:5/4){
   body.stage #stage{display:block}
   #sc{position:absolute;inset:0;width:auto;aspect-ratio:auto}
-  #hud{position:absolute;top:0;left:0;right:0;background:linear-gradient(rgba(10,15,38,.85),rgba(10,15,38,0));padding-bottom:18px}
+  #hud{position:absolute;top:8px;left:8px;right:8px;border:2.5px solid #2A180D;border-radius:14px}
   #lower{display:contents}
-  #sheet{position:absolute;right:12px;bottom:12px;width:min(400px,40vw);max-height:calc(100dvh - 84px);z-index:9;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+  #sheet{position:absolute;right:12px;bottom:12px;width:min(400px,40vw);max-height:calc(100dvh - 100px);z-index:9;box-shadow:0 8px 30px rgba(0,0,0,.35)}
   #sheet.min{max-height:40px;overflow:hidden}
-  .handle{display:block;position:sticky;top:0;background:var(--card);z-index:1}
-  #chatbox{position:absolute;left:12px;bottom:12px;width:min(360px,36vw);height:min(200px,30dvh);z-index:9;background:rgba(18,25,54,.82)}
+  .handle{display:block;position:sticky;top:-6px;background:#6E4221;z-index:1;border-radius:0 0 12px 12px;margin-top:-6px}
+  #chatbox{position:absolute;left:12px;bottom:12px;width:min(360px,36vw);height:min(210px,31dvh);z-index:9;background:rgba(58,34,16,.88)}
 }
-@media (max-width:520px){.role{grid-template-columns:60px minmax(0,1fr)}.role svg{width:60px;height:60px}.clk{font-size:17px;padding:4px 8px}.clk small{display:none}.ri{width:30px;height:30px}.ri svg{width:20px;height:20px}}
+@media (max-width:520px){.role .por{width:72px}.clk{font-size:17px;padding:4px 8px}.clk small{display:none}.ri{width:30px;height:30px}.ri svg{width:20px;height:20px}}
+.banner{border:0;position:absolute;left:50%;top:38%;z-index:5;transform:translate(-50%,-50%);pointer-events:none;font:900 clamp(26px,6vw,54px)/1 Rubik,sans-serif;color:#3a1f08;background:linear-gradient(#ffe08a,#e8a63a);padding:14px 48px;white-space:nowrap;clip-path:polygon(0 0,100% 0,95% 50%,100% 100%,0 100%,5% 50%);text-shadow:0 2px 0 rgba(255,255,255,.45);filter:drop-shadow(0 6px 0 #120a05);animation:bn 2.3s ease both}
+.banner.nt{color:#ffe7a1;background:linear-gradient(#2b3a7a,#141c45);text-shadow:0 2px 0 #000}
+@keyframes bn{0%{opacity:0;transform:translate(-50%,-90%) scale(.7)}14%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}22%{transform:translate(-50%,-50%) scale(1)}82%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0;transform:translate(-50%,-30%)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+#chatbox.whisper{background:rgba(70,14,18,.86)!important}
+#chatbox.whisper h3{color:#ffb3a8}
 </style>
 </head>
 <body>
@@ -177,7 +264,7 @@ button.chr:not(:disabled):hover svg,button.chr:not(:disabled):focus-visible svg{
 <main class="wrap" id="app"><p class="hint">Загрузка…</p></main>
 <div id="stage">
   <header id="hud"></header>
-  <div id="sc"><div id="scbg"></div><div id="scobj"></div></div>
+  <div id="sc"><div id="scbg"></div><div id="scnt"></div><div id="scobj"></div></div>
   <div id="lower">
     <section id="sheet" aria-label="Ход игры"><button id="sheetT" class="handle" data-act="sheet" type="button"></button><div id="sheetIn"></div></section>
     <section id="chatbox" hidden aria-label="Чат у костра"><h3>Разговор у костра</h3><div id="chatlog" aria-live="polite"></div><form id="chatf"><input type="text" id="chatin" maxlength="100" autocomplete="off" placeholder="Написать ауылу…" aria-label="Сообщение в чат"><button class="primary" type="submit">Отправить</button></form></section>
@@ -318,7 +405,7 @@ const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { c
 const ROLES = {
   m:  { name: 'Барымташы', ru: 'конокрад', team: 'm', color: '#e0574b', icon: 'lasso', desc: 'Ночью вместе с сообщниками выбираете юрту для набега. Ночь кончится, когда выборы совпадут. Идёт один из вас, и его могут заметить или поймать.' },
   cl: { name: 'Жасырушы', ru: 'заметает следы', team: 'm', color: '#d0603f', icon: 'cloak', desc: 'Вы из барымты и выбираете жертву вместе со всеми. Пока вы живы, роли тех, кого убила барымта, скрыты от ауыла.' },
-  fr: { name: 'Жала жабушы', ru: 'клеветник', team: 'm', color: '#c0573a', icon: 'mask', desc: 'Вы из барымты. Каждую ночь клевещете на одного игрока: если по его следу пойдёт ізші, среди ролей будет «Барымташы». Когда других барымташы не останется, нападаете сами.' },
+  fr: { name: 'Жала жабушы', ru: 'клеветник', team: 'm', color: '#c0573a', icon: 'mask', desc: 'Вы из барымты. Две ночи за игру можете оклеветать игрока: клевета остаётся навсегда. Ізші, бақсы и өсекші увидят у него «Барымташы», и если он погибнет или будет изгнан, ауыл тоже увидит «Барымташы». Когда других барымташы не останется, нападаете сами.' },
   em: { name: 'Емші', ru: 'знахарь', team: 'a', color: '#5fb37a', icon: 'bowl', desc: 'Каждую ночь идёте к одному игроку и лечите его: если на него нападут, он выживет. Одного нельзя лечить две ночи подряд, себя только раз за игру.' },
   iz: { name: 'Ізші', ru: 'следопыт', team: 'a', color: '#e8b64c', icon: 'steps', desc: 'Каждую ночь идёте по следу одного игрока. Утром узнаёте три роли: одна из них его настоящая.' },
   ku: { name: 'Күзетші', ru: 'дозорный', team: 'a', color: '#6fb6e8', icon: 'eye', desc: 'Каждую ночь издалека следите за одной юртой. Утром узнаёте, кто к ней приходил. Сами никуда не ходите.' },
@@ -327,10 +414,23 @@ const ROLES = {
   sh: { name: 'Шешен', ru: 'оратор', team: 'a', color: '#f08fb0', icon: 'speech', desc: 'Ночью спите. На голосовании ваш голос считается за два.' },
   ad: { name: 'Адасқан', ru: 'заблудший', team: 'a', color: '#9aa3ad', icon: 'lost', desc: 'Вы думали, что вы ізші, но следы вели не туда: все ваши проверки были случайными.' },
   au: { name: 'Ауылдас', ru: 'житель', team: 'a', color: '#cdb98f', icon: 'yurt', desc: 'Ночью спите. Днём ваше оружие: внимательность, чат и голос у костра.' },
-  wo: { name: 'Жалғыз қасқыр', ru: 'одинокий волк', team: 'n', color: '#8f9bb3', icon: 'wolf', desc: 'Вы ни за кого. Каждую ночь нападаете на одного игрока. Побеждаете, если останетесь один или вдвоём с кем-то.' },
-  ko: { name: 'Көшпенді', ru: 'кочевник', team: 'n', color: '#e0b080', icon: 'camel', desc: 'Вы ни за кого: ваша цель — дожить до конца игры. Две ночи за игру можете откочевать, и тогда на вас не смогут напасть.' }
+  wo: { name: 'Жалғыз қасқыр', ru: 'одинокий волк', team: 'n', color: '#8f9bb3', icon: 'wolf', desc: 'Вы ни за кого. Каждую ночь нападаете на одного игрока. Вас не остановить и не заметить: ни капкан, ни ақсақал, ни күзетші, ни аңшы вас не видят. Побеждаете, если останетесь один или вдвоём с кем-то.' },
+  an: { name: 'Аңшы', ru: 'охотник', team: 'a', color: '#7aa05a', icon: 'bow', desc: 'Каждую ночь идёте по следам одного игрока. Утром узнаёте, к чьей юрте он ходил или что он не выходил. Одного и того же нельзя выбирать две ночи подряд.' },
+  bk: { name: 'Бақсы', ru: 'шаман', team: 'a', color: '#5bc0be', icon: 'drum', desc: 'Один раз за игру бьёте в бубен и узнаёте точную роль одного игрока. Узнаёте только вы.' },
+  os: { name: 'Өсекші', ru: 'сплетница', team: 'a', color: '#e38fd6', icon: 'ear', desc: 'Один раз за игру узнаёте роль одного игрока, и утром о ней узнаёт весь ауыл.' },
+  ot: { name: 'Өрт қоюшы', ru: 'поджигатель', team: 'n', color: '#ff7a3d', icon: 'flame', desc: 'Вы ни за кого. Ночью обливаете маслом чью-то юрту или поджигаете все облитые разом. Поджог не сорвать: вы не выходите из юрты. Побеждаете, если останетесь один или вдвоём с кем-то.' },
+  ur: { name: 'Ұры', ru: 'вор', team: 'n', color: '#a88bd6', icon: 'hand', desc: 'Ночью нападаете на игрока. Если он погибнет, вы забираете его роль и команду и дальше играете за неё. Пока вы просто ұры, победить нельзя.' },
+  ar: { name: 'Аруақ', ru: 'дух предков', team: 'n', color: '#c9d6ea', icon: 'candle', desc: 'Каждую ночь можете поставить или перенести свечу к чьей-то юрте, это не считается выходом. Ваша цель: чтобы ауыл изгнал вас днём. Тогда следующей ночью дух заберёт того, у кого горит свеча, и вы победите.' },
+  ko: { name: 'Көшпенді', ru: 'кочевник', team: 'n', color: '#e0b080', icon: 'camel', desc: 'Вы ни за кого: ваша цель — дожить до конца игры. Три ночи за игру можете откочевать, и тогда набег вас не найдёт. От огня откочёвка не спасает.' }
 };
-const AUL_OPT = ['em', 'iz', 'ku', 'ak', 'tr', 'sh', 'ad'], BAR_OPT = ['cl', 'fr'], NEU_OPT = ['wo', 'ko'];
+// roles the barymta can also hold: such a barymtashy each night either joins the raid or uses the skill
+const SHARED = ['iz', 'ku', 'ak', 'tr', 'an', 'bk', 'os', 'sh'];
+for (const k of SHARED) { const R = ROLES[k]; ROLES['b' + k] = { ...R, name: R.name + ' · барымта', team: 'm', base: k, color: '#e0574b', desc: 'Вы из барымты с умением роли «' + R.name + '». ' + (k === 'sh' ? 'Ночью идёте в набег со своими, а на голосовании ваш голос считается за два.' : 'Каждую ночь выбираете: идти в набег со своими или применить умение. ' + R.desc) }; }
+const baseOf = r => (ROLES[r] && ROLES[r].base) || r;
+const KIND = { m: 'kill', cl: 'kill', em: 'heal', iz: 'check', ad: 'check', ku: 'watch', ak: 'keep', tr: 'trap', wo: 'wkill', ko: 'hide', an: 'follow', bk: 'seer', os: 'expose', ot: 'oil', ur: 'steal', ar: 'candle' };
+const roleKind = r => KIND[baseOf(r)] || 'sleep';
+const AUL_OPT = ['em', 'iz', 'ku', 'ak', 'tr', 'an', 'bk', 'os', 'sh', 'ad'], BAR_OPT = ['cl', 'fr', ...SHARED.map(k => 'b' + k)], NEU_OPT = ['wo', 'ko', 'ot', 'ur', 'ar'];
+const ROLE_ORDER = ['m', 'cl', 'fr', ...SHARED.map(k => 'b' + k), 'em', 'iz', 'ku', 'ak', 'tr', 'an', 'bk', 'os', 'sh', 'ad', 'wo', 'ot', 'ur', 'ar', 'ko', 'au'];
 const TEAM = r => (ROLES[r] || {}).team;
 const COLORS = ['#e0574b', '#3a86d4', '#f2b134', '#2fae8f', '#d95f9e', '#ef7f2f', '#7cc44f', '#f5f0e1', '#6a5acd', '#9a6233', '#22b7cc', '#7a8290'];
 
@@ -349,6 +449,12 @@ function icon(kind, c) {
     speech: `<path ${s} d="M8 12h48v30H30l-12 12V42H8z"/><path ${s} d="M18 24h28M18 32h18"/>`,
     lost: `<path ${s} d="M22 22c0-8 6-12 12-12s12 4 12 11c0 9-12 9-12 19"/><circle cx="34" cy="52" r="3" fill="${c}"/>`,
     wolf: `<path ${s} d="M12 8l10 14h20L52 8l2 26-10 14-12 8-12-8L10 34z"/><path ${s} d="M24 32l4 3M40 32l-4 3M28 46h8"/>`,
+    bow: `<path ${s} d="M16 8q28 24 0 48"/><path ${s} d="M16 8v48" opacity=".6"/><path ${s} d="M8 32h46M46 25l8 7-8 7"/>`,
+    drum: `<ellipse ${s} cx="32" cy="30" rx="22" ry="22"/><path ${s} d="M32 8v44M10 30h44" opacity=".6"/><path ${s} d="M44 52l10 8"/>`,
+    ear: `<path ${s} d="M20 26c0-10 6-18 14-18s14 6 14 16c0 10-10 12-10 22 0 6-4 10-9 10s-9-4-9-8"/><path ${s} d="M28 26c0-4 3-7 6-7s6 3 6 7"/>`,
+    flame: `<path ${s} d="M32 58c-12 0-18-8-18-18 0-12 10-16 10-28 8 6 12 12 12 20 4-4 4-8 4-10 6 6 10 12 10 20 0 10-6 16-18 16z"/>`,
+    hand: `<path ${s} d="M18 34V18a4 4 0 0 1 8 0v12V12a4 4 0 0 1 8 0v18V14a4 4 0 0 1 8 0v20l4-6a4 4 0 0 1 7 4l-9 16c-3 6-8 10-15 10h-2c-8 0-13-6-13-14z"/>`,
+    candle: `<path ${s} d="M24 28h16v28H24z"/><path ${s} d="M32 22c-4-4-2-10 0-14 2 4 4 10 0 14z"/><path ${s} d="M18 56h28"/>`,
     camel: `<path ${s} d="M6 26c4-6 8-6 10 0 2-10 10-14 16-4 4-8 12-8 14 2h8c4 0 4 6 0 6h-6v10c0 4-4 6-8 6H18c-4 0-6-2-6-6V30"/><path ${s} d="M18 46v12M40 46v12"/>`
   }[kind];
   return `<svg viewBox="0 0 64 64" aria-hidden="true">${p}</svg>`;
@@ -445,7 +551,10 @@ const hostNow = () => Date.now() + (L.off || 0);
 const myPriv = () => priv && pub && priv.g === pub.gid ? priv : null;
 function myKind() {
   const p = myPriv(); if (!p) return null;
-  return { m: 'kill', cl: 'kill', fr: p.kl ? 'kill' : 'frame', em: 'heal', iz: 'check', ku: 'watch', ak: 'keep', tr: 'trap', wo: 'wkill', ko: 'hide' }[p.r] || 'sleep';
+  const R = ROLES[p.r] || {}, k = roleKind(p.r), spent = (k === 'seer' || k === 'expose') && !(p.u > 0);
+  if (R.base) return L.bmode === 'role' && k !== 'sleep' && !spent ? k : 'kill';
+  if (p.r === 'fr') return p.kl ? 'kill' : (p.fu > 0 ? 'frame' : 'sleep');
+  return spent ? 'sleep' : k;
 }
 
 // =====================================================================
@@ -525,10 +634,10 @@ function keepJournal(o) {
 // HOST: the room creator's phone runs the game
 // =====================================================================
 const recMafia = n => n <= 5 ? 1 : n <= 8 ? 2 : n <= 11 ? 3 : 4;
-const encCache = new Map(), seenAct = {}, P = {};
+const encCache = new Map(), seenAct = {}, seenNc = {}, P = {};
 function newGame(code) {
   return { v: 2, code, gid: rid(4), ph: 'lobby', rd: 1,
-    set: { mafia: 0, roles: { em: 1, iz: 1, ku: 1, ak: 0, tr: 0, sh: 0, ad: 0, cl: 0, fr: 0, wo: 0, ko: 0 }, night: 60, timer: 120, reveal: true },
+    set: { mafia: 0, roles: { em: 1, iz: 1, ku: 1 }, night: 60, timer: 120, reveal: true, d1: true, maj: true },
     seats: [{ pid: ME.pid, name: ME.name, pub: ME.keys.pub, role: null, alive: true, col: 0 }],
     acts: {}, lastHeal: null, selfHeal: false, notes: {}, nrd: 0, rl: {}, vt: {}, mo: null, ex: null, win: null, tEnd: 0, tl: 0, adv: 0 };
 }
@@ -538,7 +647,7 @@ function validate() {
   const n = G.seats.length, m = mafiaN();
   const sp = m + AUL_OPT.filter(on).length + NEU_OPT.filter(on).length;
   if (n < 4) return 'Нужно минимум 4 игрока в комнате.';
-  if (m < BAR_OPT.filter(on).length) return 'Для жасырушы и жала жабушы вместе нужно минимум 2 барымташы.';
+  if (m < BAR_OPT.filter(on).length) return 'Особых ролей барымты больше, чем барымташы: добавьте барымташы или выключите часть ролей.';
   if (m >= n - m) return 'Барымташы слишком много: их должно быть меньше половины.';
   if (sp > n) return 'Ролей больше, чем игроков: выключите часть ролей или позовите ещё друзей.';
   return '';
@@ -549,9 +658,13 @@ function freeColor() { for (let c = 0; c < COLORS.length; c++) if (!G.seats.some
 function save() { store.set('game', G); }
 function killers() { const al = aliveSeats().filter(s => TEAM(s.role) === 'm'); const k = al.filter(s => s.role !== 'fr'); return k.length ? k : al; }
 function actKind(s) {
-  if (s.role === 'fr') return killers().includes(s) ? 'kill' : 'frame';
-  return { m: 'kill', cl: 'kill', em: 'heal', iz: 'check', ad: 'check', ku: 'watch', ak: 'keep', tr: 'trap', wo: 'wkill', ko: 'hide' }[s.role] || 'sleep';
+  if (s.role === 'fr') return killers().includes(s) ? 'kill' : (s.fru > 0 ? 'frame' : 'sleep');
+  const k = roleKind(s.role);
+  if ((k === 'seer' || k === 'expose') && !(s.u > 0)) return 'sleep';
+  return k;
 }
+const isB = s => !!(ROLES[s.role] && ROLES[s.role].base);
+const killAct = a => Number.isInteger(a) && a >= 0 && a < 1000;     // a barymta skill use is stored as 1000 + target
 
 function hostIngest() {
   let changed = false;
@@ -566,6 +679,10 @@ function hostIngest() {
     if (!s) continue;
     if (G.ph === 'lobby' && s.name !== nm && s.name !== uniq(nm, s)) { s.name = uniq(nm, s); changed = true; }
     if (typeof pr.pk === 'string' && pr.pk.length < 200 && s.pub !== pr.pk) { s.pub = pr.pk; encCache.delete(s.pid); changed = true; }
+    if (G.ph === 'night' && typeof pr.nc === 'string' && pr.nc !== seenNc[pr.pid]) {
+      seenNc[pr.pid] = pr.nc; const seat = s;
+      dec(seat.pub, pr.nc).then(o => hostNc(seat, o)).catch(() => {});
+    }
     if (G.ph === 'night' && typeof pr.act === 'string' && pr.act !== seenAct[pr.pid]) {
       seenAct[pr.pid] = pr.act; const seat = s;
       dec(seat.pub, pr.act).then(o => hostAct(seat, o)).catch(() => {});
@@ -582,94 +699,138 @@ function hostIngest() {
 function hostAct(s, o) {
   if (!G || !o || o.g !== G.gid || o.r !== G.rd || G.ph !== 'night' || !s.alive) return;
   const t = Number.isInteger(o.t) ? o.t : null, i = G.seats.indexOf(s), tg = t !== null && t >= 0 ? G.seats[t] : null;
-  const kd = actKind(s), alive = tg && tg.alive;
+  const skill = isB(s) && o.a === 1, kd = isB(s) && !skill ? 'kill' : actKind(s), alive = tg && tg.alive;
   if (t === null) return;
-  if (kd === 'check' && G.acts[s.pid] !== undefined) return;            // a track, once chosen, is final
+  const prev = G.acts[s.pid];
+  if (['check', 'seer', 'expose'].includes(kd) && prev !== undefined && (!isB(s) || prev >= 1000 || prev === -1)) return;   // a track, once chosen, is final
   if (t === -1 && kd !== 'kill') { G.acts[s.pid] = -1; hostPublish(); hostTick(); return; }
   let ok = false;
   if (kd === 'kill') ok = alive && TEAM(tg.role) !== 'm';
-  else if (kd === 'frame' || kd === 'check' || kd === 'keep' || kd === 'wkill') ok = alive && t !== i;
+  else if (['frame', 'check', 'wkill', 'seer', 'expose', 'steal', 'candle'].includes(kd)) ok = alive && t !== i;
+  else if (kd === 'keep' || kd === 'follow') ok = alive && t !== i && t !== s.last;
   else if (kd === 'heal') ok = alive && t !== G.lastHeal && !(t === i && G.selfHeal);
   else if (kd === 'watch' || kd === 'trap') ok = alive;
   else if (kd === 'hide') ok = t === -2 && s.ko > 0;
+  else if (kd === 'oil') ok = t === -3 ? (G.oil || []).some(j => G.seats[j].alive) : alive && t !== i;
   if (!ok) return;
-  G.acts[s.pid] = t; hostPublish(); hostTick();
+  G.acts[s.pid] = skill && t >= 0 ? 1000 + t : t; hostPublish(); hostTick();
+}
+// the barymta whisper at night: each message comes to the host encrypted and goes back only to the barymta
+function hostNc(s, o) {
+  if (!G || !o || o.g !== G.gid || o.r !== G.rd || G.ph !== 'night' || !s.alive || TEAM(s.role) !== 'm' || typeof o.txt !== 'string') return;
+  const txt = o.txt.replace(/\s+/g, ' ').trim().slice(0, 80); if (!txt) return;
+  if (!G.nc || G.nc.rd !== G.rd) G.nc = { rd: G.rd, m: [] };
+  G.nc.m = [...G.nc.m, [G.seats.indexOf(s), txt]].slice(-4); hostPublish();
 }
 function nightReady() {
   const al = aliveSeats();
   if (!al.every(s => G.acts[s.pid] !== undefined)) return false;
-  const kp = killers().map(s => G.acts[s.pid]);
+  const kp = killers().map(s => G.acts[s.pid]).filter(killAct);
   return kp.every(t => t === kp[0]);
 }
 function checkWin() {
-  const al = aliveSeats(), m = al.filter(s => TEAM(s.role) === 'm').length, w = al.some(s => s.role === 'wo');
-  G.win = !al.length ? 'x' : (w && al.length <= 2) ? 'w' : (!w && !m) ? 'a' : (!w && m >= al.length - m) ? 'm' : null;
+  const al = aliveSeats(), m = al.filter(s => TEAM(s.role) === 'm').length, solo = al.filter(s => s.role === 'wo' || s.role === 'ot');
+  G.win = !al.length ? 'x' : (solo.length && al.length <= 2) ? (solo[0].role === 'wo' ? 'w' : 'o') : (!solo.length && !m) ? 'a' : (!solo.length && m >= al.length - m) ? 'm' : null;
 }
 function resolveNight() {
-  const al = aliveSeats(), idx = s => G.seats.indexOf(s), notes = {};
+  const idx = s => G.seats.indexOf(s), notes = {}, mo = {}, dead = [];
   const add = (s, n) => (notes[s.pid] = notes[s.pid] || []).push(n);
-  const act = s => G.acts[s.pid], isT = t => Number.isInteger(t) && t >= 0;
+  // 0. a ghost exiled yesterday takes the one its candle burns for, before anything else, and no емші can help
+  if (G.revenge) { const [gh, t] = G.revenge, tg = G.seats[t]; if (tg && tg.alive) { tg.alive = false; dead.push(t); mo.rv = t; G.arWin = [...(G.arWin || []), gh]; } G.revenge = null; }
+  const al = aliveSeats();
+  const raw = s => G.acts[s.pid], isT = t => Number.isInteger(t) && t >= 0;
+  const kindOf = s => isB(s) ? (raw(s) >= 1000 ? actKind(s) : 'kill') : actKind(s);
+  const act = s => { const a = raw(s); return isB(s) && a >= 1000 ? a - 1000 : a; };
   const cleaner = al.some(s => s.role === 'cl');
   // 1. barymta agrees on one yurt; one of them goes
-  const K = killers(), picks = K.map(act).filter(isT), vis = [];
+  const K = killers(), raiders = K.filter(s => kindOf(s) === 'kill'), picks = raiders.map(act).filter(isT), vis = [];
   if (picks.length) {
     const c = {}; picks.forEach(t => c[t] = (c[t] || 0) + 1);
     const mx = Math.max(...Object.values(c)), top = Object.keys(c).filter(k => c[k] === mx).map(Number);
-    const mt = top[Math.floor(Math.random() * top.length)], cands = K.filter(s => act(s) === mt);
+    const mt = top[Math.floor(Math.random() * top.length)], cands = raiders.filter(s => act(s) === mt);
     vis.push({ s: cands[Math.floor(Math.random() * cands.length)], kind: 'kill', t: mt });
   }
-  for (const s of al) { const kd = actKind(s), t = act(s); if (isT(t) && ['frame', 'heal', 'check', 'keep', 'wkill'].includes(kd)) vis.push({ s, kind: kd, t }); }
-  // 2. traps are set first, then ақсақал keeps people home, then everyone else walks
-  const traps = new Set(al.filter(s => actKind(s) === 'trap' && isT(act(s))).map(act));
+  for (const s of al) { const kd = kindOf(s), t = act(s); if (isT(t) && ['frame', 'heal', 'check', 'keep', 'wkill', 'follow', 'seer', 'expose', 'oil', 'steal'].includes(kd)) vis.push({ s, kind: kd, t }); }
+  // 2. traps are set first, then ақсақал keeps people home, then everyone else walks. The wolf goes unseen and unstopped.
+  const traps = new Set(al.filter(s => kindOf(s) === 'trap' && isT(act(s))).map(act));
   const blocked = new Set(vis.filter(v => v.kind === 'keep' && !traps.has(v.t)).map(v => v.t));
-  const at = {}, caught = {}, ok = [];
+  const at = {}, caught = {}, ok = [], went = {};
   for (const v of vis) {
     const i = idx(v.s);
+    if (v.kind === 'wkill') { ok.push(v); continue; }
     if (v.kind !== 'keep' && blocked.has(i)) { add(v.s, ['bl']); continue; }
-    (at[v.t] = at[v.t] || []).push(i);
+    (at[v.t] = at[v.t] || []).push(i); went[i] = v.t;
     if (traps.has(v.t)) { (caught[v.t] = caught[v.t] || []).push(i); add(v.s, ['cg', v.t]); continue; }
     ok.push(v);
   }
-  // 3. protection
-  const framed = new Set(ok.filter(v => v.kind === 'frame').map(v => v.t)), healer = {};
+  // 3. protection; slander sticks for good
+  for (const v of ok) if (v.kind === 'frame') { G.seats[v.t].painted = 1; v.s.fru = Math.max(0, (v.s.fru | 0) - 1); }
+  const healer = {};
   ok.filter(v => v.kind === 'heal').forEach(v => healer[v.t] = v.s);
   const em = al.find(s => s.role === 'em');
   if (em) { const t = act(em); if (isT(t)) { G.lastHeal = t; if (t === idx(em)) G.selfHeal = true; } else G.lastHeal = null; }
   const hid = new Set();
   for (const s of al) if (s.role === 'ko' && act(s) === -2 && s.ko > 0) { s.ko--; hid.add(idx(s)); add(s, ['hd', s.ko]); }
-  // 4. attacks
-  const dead = [];
-  for (const v of ok) if (v.kind === 'kill' || v.kind === 'wkill') {
+  // 4. attacks, then fire
+  const steals = [];
+  for (const v of ok) if (v.kind === 'kill' || v.kind === 'wkill' || v.kind === 'steal') {
     const tg = G.seats[v.t]; if (!tg.alive) continue;
     if (hid.has(v.t)) { add(tg, ['at', 's']); continue; }
     if (healer[v.t]) { add(tg, ['at', 'h']); add(healer[v.t], ['sv', v.t]); continue; }
     tg.alive = false; dead.push(v.t); if (v.kind === 'kill' && cleaner) tg.hidden = true;
+    if (v.kind === 'steal') steals.push([v.s, tg]);
+  }
+  G.oil = G.oil || [];
+  for (const v of ok) if (v.kind === 'oil') { if (!G.oil.includes(v.t)) G.oil.push(v.t); add(v.s, ['ol', v.t]); }
+  const fire = al.find(s => s.role === 'ot' && act(s) === -3);
+  if (fire && fire.alive) {
+    const burnt = [];
+    for (const j of G.oil) { const tg = G.seats[j]; if (!tg.alive) continue; if (healer[j]) { add(tg, ['at', 'f']); add(healer[j], ['sv', j]); continue; } tg.alive = false; dead.push(j); burnt.push(j); }
+    G.oil = []; add(fire, ['ig', burnt]);
+  }
+  // a thief who killed takes over the victim's role and side
+  for (const [th, tg] of steals) if (th.alive && th.role === 'ur') {
+    th.role = tg.role; th.thief = 1;
+    for (const k of ['ko', 'u', 'fru']) { if (tg[k] !== undefined) th[k] = tg[k]; else delete th[k]; }
+    add(th, ['st', tg.role === 'ad' ? 'iz' : tg.role]);
   }
   // 5. information
   const pool = Object.keys(G.rl);
-  for (const v of ok) if (v.kind === 'check') {
-    let shown = G.seats[v.t].role; if (shown === 'ad') shown = 'iz'; if (framed.has(v.t)) shown = 'm';
-    const opts = v.s.role === 'ad' ? shuffle(pool).slice(0, 3) : [shown, ...shuffle(pool.filter(k => k !== shown)).slice(0, 2)];
-    add(v.s, ['iv', v.t, shuffle(opts)]);
+  const seen = j => { const q = G.seats[j]; return q.painted ? 'm' : q.role === 'ad' ? 'iz' : q.role; };
+  for (const v of ok) {
+    if (v.kind === 'check') {
+      const shown = seen(v.t);
+      const opts = v.s.role === 'ad' ? shuffle(pool).slice(0, 3) : [shown, ...shuffle(pool.filter(k => k !== shown)).slice(0, 2)];
+      add(v.s, ['iv', v.t, shuffle(opts)]);
+    }
+    if (v.kind === 'seer') { v.s.u = 0; add(v.s, ['sr', v.t, seen(v.t)]); }
+    if (v.kind === 'expose') { v.s.u = 0; mo.os = [v.t, seen(v.t)]; add(v.s, ['ox', v.t]); }
+    if (v.kind === 'follow') add(v.s, ['fw', v.t, went[v.t] !== undefined ? went[v.t] : -1]);
   }
   for (const s of al) {
-    const t = act(s); if (!isT(t)) continue;
-    if (s.role === 'ku') add(s, ['lk', t, (at[t] || []).filter(j => j !== idx(s))]);
-    if (s.role === 'tr') add(s, ['tc', t, caught[t] || []]);
+    const t = act(s), kd = kindOf(s);
+    if (kd === 'keep' || kd === 'follow') s.last = isT(t) ? t : null; else if (['keep', 'follow'].includes(roleKind(s.role))) s.last = null;
+    if (!isT(t)) continue;
+    if (kd === 'watch') add(s, ['lk', t, (at[t] || []).filter(j => j !== idx(s))]);
+    if (kd === 'trap') add(s, ['tc', t, caught[t] || []]);
+    if (kd === 'candle') { G.candle = t; add(s, ['cd', t]); }
   }
-  G.notes = notes; G.nrd = G.rd; G.mo = { d: dead }; G.acts = {}; G.ph = 'morning'; checkWin();
+  G.notes = notes; G.nrd = G.rd; G.mo = { d: dead, ...mo }; G.acts = {}; G.ph = 'morning'; checkWin();
   G.adv = Date.now() + (G.win ? 9000 : 15000);
 }
 function weightedTally() {
   const t = {}, vk = G.gid + ':' + G.rd;
-  for (const s of aliveSeats()) { const pr = P[s.pid]; if (pr && pr.vr === vk && Number.isInteger(pr.v) && pr.v >= 0 && G.seats[pr.v] && G.seats[pr.v].alive) t[pr.v] = (t[pr.v] || 0) + (s.role === 'sh' ? 2 : 1); }
+  for (const s of aliveSeats()) { const pr = P[s.pid]; if (pr && pr.vr === vk && Number.isInteger(pr.v) && pr.v >= 0 && G.seats[pr.v] && G.seats[pr.v].alive) t[pr.v] = (t[pr.v] || 0) + (baseOf(s.role) === 'sh' ? 2 : 1); }
   return t;
 }
 function resolveVote() {
   const t = weightedTally(), vals = Object.values(t), mx = vals.length ? Math.max(...vals) : 0, top = Object.keys(t).filter(k => t[k] === mx);
   let e = -1;
-  if (mx > 0 && top.length === 1) { e = +top[0]; G.seats[e].alive = false; }
-  G.ex = { e }; G.ph = 'exile'; G.vt = t; checkWin();
+  const need = G.set.maj ? Math.floor(aliveSeats().length / 2) + 1 : 1;
+  if (mx >= need && top.length === 1) { e = +top[0]; G.seats[e].alive = false; }
+  G.ex = { e, nd: G.set.maj ? need : 0 }; G.ph = 'exile'; G.vt = t; checkWin();
+  // an exiled аруақ will take the one its candle burns for, if the game goes on
+  if (e >= 0 && !G.win && G.seats[e].role === 'ar' && Number.isInteger(G.candle) && G.seats[G.candle].alive) { G.revenge = [e, G.candle]; G.ex.ar = 1; }
   G.adv = Date.now() + (G.win ? 9000 : 12000);
 }
 function startPhase(ph, secs) { G.ph = ph; G.tEnd = Date.now() + secs * 1000; G.tl = secs; G.acts = ph === 'night' ? {} : G.acts; if (ph === 'vote') G.vt = {}; hostPublish(); }
@@ -680,7 +841,7 @@ function hostTick() {
   if (G.ph === 'roles' && al.every(s => P[s.pid] && P[s.pid].rdy === G.gid)) { startPhase('night', G.set.night); return; }
   if (['night', 'day', 'vote'].includes(G.ph)) { const tl = Math.max(0, Math.ceil((G.tEnd - now) / 1000)); if (tl !== G.tl) { G.tl = tl; ch = true; } }
   if (G.ph === 'night' && (nightReady() || G.tl <= 0)) { resolveNight(); ch = true; }
-  if (G.ph === 'day' && G.tl <= 0) { startPhase('vote', 45); return; }
+  if (G.ph === 'day' && G.tl <= 0) { HA.toVote(); return; }
   if (G.ph === 'vote') {
     const t = weightedTally(); if (JSON.stringify(t) !== JSON.stringify(G.vt)) { G.vt = t; ch = true; }
     const vk = G.gid + ':' + G.rd;
@@ -703,8 +864,12 @@ const HA = {
     const sh = shuffle(roles), rl = {};
     sh.forEach(r => { const k = r === 'ad' ? 'iz' : r; rl[k] = (rl[k] || 0) + 1; });   // the lost one hides among the trackers
     G.adOn = roles.includes('ad');
-    G.seats.forEach((s, i) => { Object.assign(s, { role: sh[i], alive: true, hidden: false }); if (s.role === 'ko') s.ko = 2; else delete s.ko; });
-    Object.assign(G, { gid: rid(4), ph: 'roles', rd: 1, rl, acts: {}, lastHeal: null, selfHeal: false, notes: {}, nrd: 0, vt: {}, mo: null, ex: null, win: null, adv: 0 });
+    G.seats.forEach((s, i) => {
+      for (const k of ['ko', 'u', 'fru', 'last', 'painted', 'thief']) delete s[k];
+      Object.assign(s, { role: sh[i], alive: true, hidden: false });
+      if (s.role === 'ko') s.ko = 3; if (s.role === 'fr') s.fru = 2; if (['seer', 'expose'].includes(roleKind(s.role))) s.u = 1;
+    });
+    Object.assign(G, { gid: rid(4), ph: 'roles', rd: 1, rl, acts: {}, lastHeal: null, selfHeal: false, notes: {}, nrd: 0, vt: {}, mo: null, ex: null, win: null, adv: 0, oil: [], candle: null, revenge: null, arWin: [], nc: null });
   },
   startNight() { if (G.ph === 'roles') startPhase('night', G.set.night); },
   forceNight() { if (G.ph === 'night') resolveNight(); },
@@ -715,7 +880,7 @@ const HA = {
     hostPublish();
   },
   t30() { G.tEnd += 30000; },
-  toVote() { if (G.ph === 'day') startPhase('vote', 45); },
+  toVote() { if (G.ph !== 'day') return; if (G.rd === 1 && G.set.d1) { G.rd++; startPhase('night', G.set.night); } else startPhase('vote', 45); },
   vote() { if (G.ph === 'vote') resolveVote(); },
   again() { G.seats = G.seats.filter(s => s.pid === ME.pid || online(s.pid)); G.seats.forEach(s => Object.assign(s, { role: null, alive: true, hidden: false })); Object.assign(G, { ph: 'lobby', gid: rid(4), win: null, mo: null, ex: null, rl: {} }); },
   'm-'() { G.set.mafia = Math.max(1, mafiaN() - 1); },
@@ -729,10 +894,16 @@ function privFor(i) {
   if (TEAM(s.role) === 'm') {
     o.m = G.seats.map((q, j) => TEAM(q.role) === 'm' && j !== i ? [j, q.role] : null).filter(Boolean);
     o.kl = killers().includes(s) ? 1 : 0;
-    if (G.ph === 'night') o.mv = killers().filter(q => Number.isInteger(G.acts[q.pid])).map(q => [G.seats.indexOf(q), G.acts[q.pid]]);
+    if (G.ph === 'night') o.mv = killers().filter(q => killAct(G.acts[q.pid])).map(q => [G.seats.indexOf(q), G.acts[q.pid]]);
+    if (G.ph === 'night' && s.alive && G.nc && G.nc.rd === G.rd) o.nc = G.nc.m;
   }
   if (s.role === 'em') { o.lh = G.lastHeal; o.su = G.selfHeal ? 1 : 0; }
   if (s.role === 'ko') o.k = s.ko;
+  if (s.u !== undefined) o.u = s.u;
+  if (s.role === 'fr') o.fu = s.fru | 0;
+  if (['keep', 'follow'].includes(roleKind(s.role)) && Number.isInteger(s.last)) o.ls = s.last;
+  if (s.role === 'ot') o.oil = (G.oil || []).filter(j => G.seats[j].alive);
+  if (s.role === 'ar' && Number.isInteger(G.candle)) o.cd = G.candle;
   if (G.ph === 'night' && G.acts[s.pid] !== undefined) o.my = [G.rd, G.acts[s.pid]];
   if (G.nrd) o.n = [G.nrd, G.notes[s.pid] || []];
   return o;
@@ -744,8 +915,10 @@ async function doPublish() {
   const al = aliveSeats();
   const g = {
     code: G.code, gid: G.gid, ph: G.ph, rd: G.rd, host: ME.pid, pk: ME.keys.pub, now: Date.now(),
-    pl: G.seats.map(s => [s.pid, s.name, s.alive ? 1 : 0, G.ph === 'end' ? s.role : (!s.alive && G.set.reveal && s.role) ? (s.hidden ? '?' : s.role) : '', s.col]),
+    pl: G.seats.map(s => [s.pid, s.name, s.alive ? 1 : 0, G.ph === 'end' ? s.role : (!s.alive && G.set.reveal && s.role) ? (s.hidden ? '?' : s.painted ? 'm' : s.role) : '', s.col]),
     rl: G.rl, ad: G.adOn && G.ph !== 'lobby' ? 1 : undefined, tl: G.tl, mo: G.mo, ex: G.ex, win: G.win, vt: G.ph === 'vote' || G.ph === 'exile' ? G.vt : undefined,
+    aw: G.arWin && G.arWin.length ? G.arWin : undefined, th: G.ph === 'end' ? G.seats.map((q, j) => q.thief ? j : -1).filter(j => j >= 0) : undefined,
+    nd: G.ph === 'vote' && G.set.maj ? Math.floor(al.length / 2) + 1 : undefined, d1: G.ph === 'day' && G.rd === 1 && G.set.d1 ? 1 : undefined,
     na: G.ph === 'night' ? al.filter(s => G.acts[s.pid] !== undefined).length : undefined,
     mw: G.ph === 'night' && al.every(s => G.acts[s.pid] !== undefined) && !nightReady() ? 1 : undefined, pv: {}
   };
@@ -770,96 +943,129 @@ async function doPublish() {
 // =====================================================================
 // SCENE: the aul seen at a slant, yurts in a ring round a sandy clearing
 // =====================================================================
-const SW = 160, SH = 90, FX = 80, FY = 51;
+const SW = 160, SH = 90, FX = 80, FY = 48;
 let scBox = { w: 1, h: 1 };
 function ringPos(i, n) {
   const me = myIdx(), k = me >= 0 ? (i - me + n) % n : i;               // your own yurt is always nearest to you
   const a = Math.PI / 2 + (k / Math.max(1, n)) * Math.PI * 2;
-  return { x: FX + Math.cos(a) * (n > 9 ? 54 : 50), y: 49 + Math.sin(a) * 24 };
+  return { x: FX + Math.cos(a) * (n > 9 ? 60 : 56), y: 48.5 + Math.sin(a) * (n > 9 ? 29 : 27.5) };
 }
 let VIEW = { s: 1, ox: 0, oy: 0 };
 // fit the ring of yurts into the free part of the screen; the ground simply runs on past the edges
 function computeView(freeW, topPad, botPad = 0) {
-  const h = scBox.h - botPad, s = Math.min(freeW / 118, (h - topPad) / 80);
-  VIEW = { s, ox: freeW / 2 - 80 * s, oy: topPad + (h - topPad) / 2 - 48 * s };
+  const h = scBox.h - botPad, s = Math.min(freeW / 134, (h - topPad) / 86);
+  VIEW = { s, ox: freeW / 2 - 80 * s, oy: topPad + (h - topPad) / 2 - 44 * s };
 }
 function toPx(x, y) { return { l: VIEW.ox + x * VIEW.s, t: VIEW.oy + y * VIEW.s, s: VIEW.s }; }
 function rng(seed) { let a = seed; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-const saxaul = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy=".3" rx="3.2" ry=".9" fill="rgba(0,0,0,.2)"/><path d="M0 0c-.7-1.8.9-3-.2-5.2M-.1-3c-1-.6-1.6-1.4-1.8-2.4" stroke="#6b4a2b" stroke-width=".7" fill="none" stroke-linecap="round"/><circle cx="-1.9" cy="-5.4" r="1.7" fill="#56653a"/><circle cx="1" cy="-5.9" r="2.1" fill="#66763f"/><circle cx="-.3" cy="-7.4" r="1.6" fill="#7b8b4b"/></g>`;
-const rock = (x, y, r) => `<ellipse cx="${x}" cy="${y + r * .35}" rx="${r * 1.1}" ry="${r * .35}" fill="rgba(0,0,0,.18)"/><ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * .62}" fill="#d9d0bf"/><ellipse cx="${x - r * .3}" cy="${y - r * .2}" rx="${r * .5}" ry="${r * .28}" fill="#efe9dc"/>`;
-const horse = (x, y, c) => `<g transform="translate(${x} ${y})"><ellipse cx="0" cy=".4" rx="3.4" ry=".8" fill="rgba(0,0,0,.22)"/><path d="M-2.4 0v-2M-1.4 0v-2M1.4 0v-2M2.4 0v-2" stroke="#3a2416" stroke-width=".5"/><ellipse cx="0" cy="-2.8" rx="3" ry="1.3" fill="${c}"/><path d="M2.2-3.3l1.4-2.4 1.4.4-.6 1-1.2 1.4z" fill="${c}"/><path d="M2.6-4.6l.9-1.5" stroke="#2b1a10" stroke-width=".6"/><path d="M-3-3.2q-1 .6-.8 2" stroke="#2b1a10" stroke-width=".5" fill="none"/></g>`;
+const OL = '#3d2c1e';
+const tree = (x, y, sc, v = 0) => { const c = [['#5b873a', '#6f9c45'], ['#4f7d36', '#668f3f']][v]; return `<g transform="translate(${x} ${y}) scale(${sc})" stroke="${OL}" stroke-width=".42" stroke-linejoin="round"><ellipse cx="0" cy=".2" rx="4.2" ry="1.1" fill="rgba(0,0,0,.22)" stroke="none"/><path d="M-.75 .1V-5h1.5v5.1z" fill="#7a5230"/><circle cx="-2.3" cy="-6.2" r="2.6" fill="${c[0]}"/><circle cx="2.2" cy="-6.4" r="2.5" fill="${c[0]}"/><circle cx="0" cy="-8.4" r="3" fill="${c[1]}"/><path d="M-1.6-9.6q1-1 2.3-.6M-3.4-7q.4-.9 1.2-1" stroke="#a9cc6c" stroke-width=".45" fill="none"/></g>`; };
+const rock = (x, y, r) => `<ellipse cx="${x}" cy="${y + r * .4}" rx="${r * 1.15}" ry="${r * .35}" fill="rgba(0,0,0,.2)"/><ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * .62}" fill="#98a0a6" stroke="${OL}" stroke-width=".3"/><ellipse cx="${x - r * .3}" cy="${y - r * .2}" rx="${r * .45}" ry="${r * .24}" fill="#c6ccd0"/>`;
+const horse = (x, y, c) => `<g transform="translate(${x} ${y})"><ellipse cx="0" cy=".4" rx="3.4" ry=".8" fill="rgba(0,0,0,.22)"/><g stroke="${OL}" stroke-width=".3" stroke-linejoin="round"><path d="M-2.4 0v-2M-1.4 0v-2M1.4 0v-2M2.4 0v-2" stroke-width=".55"/><ellipse cx="0" cy="-2.8" rx="3" ry="1.3" fill="${c}"/><path d="M2.2-3.3l1.4-2.4 1.4.4-.6 1-1.2 1.4z" fill="${c}"/></g><path d="M2.6-4.6l.9-1.5" stroke="#2b1a10" stroke-width=".6"/><path d="M-3-3.2q-1 .6-.8 2" stroke="#2b1a10" stroke-width=".5" fill="none"/></g>`;
+const stump = (x, y) => `<g transform="translate(${x} ${y})" stroke="${OL}" stroke-width=".3"><ellipse cx="0" cy=".3" rx="2.2" ry=".6" fill="rgba(0,0,0,.2)" stroke="none"/><path d="M-1.8-1.7V0q1.8 1 3.6 0v-1.7" fill="#8a5a32"/><ellipse cx="0" cy="-1.7" rx="1.8" ry=".75" fill="#dcab69"/><ellipse cx="0" cy="-1.7" rx=".85" ry=".33" fill="none" stroke="#a8743e" stroke-width=".22"/></g>`;
+const cattail = (x, y, h) => `<path d="M${x} ${y}v-${h}" stroke="#4f6e2c" stroke-width=".35"/><rect x="${x - .38}" y="${y - h - .3}" width=".76" height="2" rx=".38" fill="#7a4a26" stroke="${OL}" stroke-width=".15"/>`;
 let svgCache = { k: '', s: '' };
 function sceneSvg(night) {
   const pl = seatsPub(), n = pl.length;
   const vb = [-VIEW.ox / VIEW.s, -VIEW.oy / VIEW.s, scBox.w / VIEW.s, scBox.h / VIEW.s].map(v => v.toFixed(2)).join(' ');
-  const k = [night, n, myIdx(), pl.map(p => p[2]).join(''), vb].join('|');
+  const k = [n, myIdx(), pl.map(p => p[2]).join(''), vb].join('|');
   if (svgCache.k === k) return svgCache.s;
   const R = rng(20251220);
-  let tufts = '';
-  for (let i = 0; i < 700; i++) {
-    const x = -60 + R() * 280, y = 8 + R() * 110;
-    if (((x - FX) / 40) ** 2 + ((y - FY) / 17) ** 2 < 1) continue;
-    tufts += `M${x.toFixed(1)} ${y.toFixed(1)}l-.5-1.1M${x.toFixed(1)} ${y.toFixed(1)}l.1-1.4M${x.toFixed(1)} ${y.toFixed(1)}l.7-1`;
+  const off = (x, y, m = 1) => ((x - FX) / (44 * m)) ** 2 + ((y - FY) / (19 * m)) ** 2 < 1;
+  let tufts = '', flowers = '', patches = '';
+  for (let i = 0; i < 26; i++) { const x = -60 + R() * 280, y = 10 + R() * 105; patches += `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${(4 + R() * 7).toFixed(1)}" ry="${(1.4 + R() * 2).toFixed(1)}" fill="#9aa748" opacity=".55"/>`; }
+  for (let i = 0; i < 520; i++) {
+    const x = -60 + R() * 280, y = 9 + R() * 110;
+    if (off(x, y)) continue;
+    const X = x.toFixed(1), Y = y.toFixed(1);
+    tufts += `M${X} ${Y}l-.6-1.3M${X} ${Y}l.1-1.6M${X} ${Y}l.8-1.2`;
   }
-  const decor = [saxaul(10, 66, 1), saxaul(17, 84, 1.2), saxaul(150, 66, 1.1), saxaul(142, 86, .9), saxaul(155, 44, .8), saxaul(36, 90, 1), saxaul(118, 92, 1.1), saxaul(4, 38, .9),
-    rock(26, 64, 1.6), rock(135, 60, 1.3), rock(60, 88, 1.8), rock(103, 89, 1.2), rock(150, 78, 2), rock(8, 78, 1.2),
-    horse(12, 27, '#7a4a26'), horse(19, 30, '#efe4d2'), horse(148, 31, '#5a3a20'), camel(7, 58), kazan(FX + 7.5, FY - .2), woodpile(FX - 7.5, FY + 1), tulips(R)].join('');
-  // white chalk cliffs of Mangystau along the top, the Caspian in the corner
-  const bands = ['#f4ede1', '#e9cdb4', '#f8f3ea', '#e2b9a0', '#efe2cf'];
-  let cliffs = '';
-  bands.forEach((c, j) => { const o = j * 1.6; cliffs += `<path d="M-2 ${-2 + o}H112Q118 ${4 + o} 110 ${8 + o}Q84 ${13 + o} 52 ${9 + o}Q24 ${5 + o} -2 ${12 + o}Z" fill="${c}"/>`; });
-  const sea = `<path d="M106 -2H162V24Q152 20 142 15Q128 9 116 7Q108 4 106 -2Z" fill="#2a8fb0"/><path d="M120 4h8M134 9h10M146 14h9M128 14h6M150 6h7" stroke="#7cc7dd" stroke-width=".5" stroke-linecap="round"/><path d="M106 -2Q108 4 116 7Q128 9 142 15Q152 20 162 24" fill="none" stroke="#f3e6c4" stroke-width="1.6"/>`;
-  const pond = `<ellipse cx="16" cy="50" rx="10" ry="4.6" fill="#2f9bc0"/><ellipse cx="15" cy="49.4" rx="6" ry="2.2" fill="#55b9d8"/><path d="M6.5 48.5v-2.6M7.5 49v-3.2M24.6 51.2v-2.8M25.6 50.6v-2.2" stroke="#5e7a3a" stroke-width=".5"/>`;
-  const clearing = `<ellipse cx="${FX}" cy="${FY + 1}" rx="42" ry="18" fill="#d6bf86"/><ellipse cx="${FX}" cy="${FY}" rx="38" ry="15.5" fill="#e8d6a6"/>`;
-  const stones = Array.from({ length: 9 }, (_, j) => { const a = j / 9 * Math.PI * 2; return `<ellipse cx="${(FX + Math.cos(a) * 3.4).toFixed(2)}" cy="${(FY + Math.sin(a) * 1.6).toFixed(2)}" rx=".9" ry=".55" fill="#77726b"/>`; }).join('');
-  const fire = `<ellipse cx="${FX}" cy="${FY + .3}" rx="4.6" ry="2" fill="rgba(0,0,0,.25)"/>${stones}<path d="M77.6 51.6l4.8-1.6M77.8 50.2l4.6 1.8" stroke="#6b4423" stroke-width=".9" stroke-linecap="round"/>
-    <g class="fire"><path d="M78.3 51Q79.4 47 80 44.6Q80.9 47.4 81.8 51Z" fill="#ff6a2a"/><path d="M79 51Q79.8 48.2 80.1 46.8Q80.7 48.6 81.1 51Z" fill="#ffb13b"/><path d="M79.6 51Q80 49.4 80.2 48.6Q80.5 49.6 80.6 51Z" fill="#ffe08a"/></g>`;
+  for (let i = 0; i < 60; i++) {
+    const x = -40 + R() * 240, y = 12 + R() * 96; if (off(x, y, 1.1)) continue;
+    const c = R() < .6 ? '#d8392f' : '#f2c233', X = x.toFixed(1), Y = y.toFixed(1);
+    flowers += `<path d="M${X} ${Y}v-1.2" stroke="#4f6e2c" stroke-width=".28"/><circle cx="${X}" cy="${(y - 1.4).toFixed(1)}" r=".62" fill="${c}" stroke="${OL}" stroke-width=".15"/><circle cx="${X}" cy="${(y - 1.4).toFixed(1)}" r=".2" fill="#fff2a6"/>`;
+  }
+  const sky = '#f1e4b2';
+  const stars = Array.from({ length: 40 }, () => `<circle cx="${(-60 + R() * 280).toFixed(1)}" cy="${(-40 + R() * 44).toFixed(1)}" r="${(.15 + R() * .3).toFixed(2)}" fill="#fff"/>`).join('');
+  const hills = `<path d="M-200 6Q-140-4-90 4T-10 2T50 5T110 -1T170 4T260 2T360 5V20H-200Z" fill="#b6bf63" stroke="#6f7f36" stroke-width=".5"/>
+    <path d="M-200 10Q-120 3-60 9T40 8T120 5T200 9T360 8V24H-200Z" fill="#a9b65a" stroke="#6f7f36" stroke-width=".5"/>`;
+  const far = [tree(5, 8, .5), tree(141, 7, .4, 1), tree(150, 6.5, .45), tree(156, 7.5, .4, 1)].join('');
+  const paths = ['M50 36Q37 17 35 -8', 'M110 36Q121 18 126 -8', 'M55 60Q47 76 45 100', 'M105 60Q114 76 122 100'];
+  const trails = paths.map(d => `<path d="${d}" stroke="#a88658" stroke-width="9.4" fill="none" stroke-linecap="round"/>`).join('') + paths.map(d => `<path d="${d}" stroke="#d8b97e" stroke-width="7.9" fill="none" stroke-linecap="round"/>`).join('');
+  const doorPaths = pl.map((_, i) => { const q = ringPos(i, n), ex = FX + (q.x - FX) * .55, ey = FY + (q.y - FY) * .55, mx = (q.x + ex) / 2 + (q.y - FY) * .06, my = (q.y + ey) / 2 + 1, d = `M${q.x.toFixed(1)} ${(q.y + 1).toFixed(1)}Q${mx.toFixed(1)} ${my.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`; return [d]; }).flat();
+  const doorTrails = doorPaths.map(d => `<path d="${d}" stroke="#a88658" stroke-width="5.6" fill="none" stroke-linecap="round"/>`).join('') + doorPaths.map(d => `<path d="${d}" stroke="#d8b97e" stroke-width="4.5" fill="none" stroke-linecap="round"/>`).join('');
+  const clearing = `<ellipse cx="${FX}" cy="${FY + 1}" rx="42.6" ry="18.8" fill="#a88658"/><ellipse cx="${FX}" cy="${FY + 1}" rx="41.8" ry="18.1" fill="#dbbd82"/>
+    <ellipse cx="${FX}" cy="${FY}" rx="22" ry="9" fill="#e8cf96"/><ellipse cx="${FX}" cy="${FY + .6}" rx="32" ry="13.2" fill="none" stroke="rgba(150,108,58,.35)" stroke-width=".6"/><ellipse cx="${FX}" cy="${FY + .3}" rx="23" ry="9.4" fill="none" stroke="rgba(150,108,58,.3)" stroke-width=".5"/>`;
+  const pond = `<g transform="translate(-3 -7)"><ellipse cx="14" cy="53" rx="12.4" ry="5.6" fill="#3b98c0" stroke="${OL}" stroke-width=".5"/><ellipse cx="13" cy="52.3" rx="8.5" ry="3.1" fill="#5cb5d8"/><path d="M7.5 52.4h4M15 54.6h5.5M10 50.6h3" stroke="#acdef0" stroke-width=".4" stroke-linecap="round"/>
+    ${cattail(3.4, 51.6, 4.6)}${cattail(4.8, 52.4, 3.6)}${cattail(23.8, 55, 4.2)}${cattail(25.2, 54.2, 3.2)}<path d="M2.6 52q.6-2 1.6-3M24 55.4q.8-2 2-2.6" stroke="#5f8a35" stroke-width=".45" fill="none"/>
+    <g transform="translate(17.5 52.6)" stroke="${OL}" stroke-width=".22"><ellipse rx="1.4" ry=".72" fill="#9a7444"/><circle cx="1.1" cy="-.75" r=".55" fill="#3e7040"/><path d="M1.6-.7h.7" stroke="#e8a63a" stroke-width=".38"/></g></g>`;
+  const mush = (x, y, c) => `<g transform="translate(${x} ${y})" stroke="${OL}" stroke-width=".22"><path d="M-.32 0v-1.3h.64V0z" fill="#efe4d0"/><path d="M-1.3-1.2q1.3-1.8 2.6 0z" fill="${c}"/></g>`;
+  const decor = [tree(2.4, 58, 1.2), tree(8.8, 78, 1.3, 1), tree(30, 89, 1.1), tree(121.6, 89, 1.1, 1), tree(148.8, 81, 1.2), tree(157.5, 57, 1.1, 1), tree(-6, 32, 1),
+    rock(19, 63, 1.4), rock(52, 43, .8), rock(141.6, 58, 1.3), rock(157, 78, 1.5), rock(105, 82, .9), rock(57, 89, 1.1),
+    mush(12, 86, '#b5533a'), mush(151, 87, '#c88a5a'), mush(144, 58, '#d08a5a'),
+    horse(4.8, 17.5, '#7a4a26'), horse(12.5, 21, '#f1ebe0'), horse(143, 12, '#8a5530'), horse(155, 23.5, '#5a3520')].join('');
+  const stones = Array.from({ length: 9 }, (_, j) => { const a = j / 9 * Math.PI * 2; return `<ellipse cx="${(FX + Math.cos(a) * 3.6).toFixed(2)}" cy="${(FY + Math.sin(a) * 1.7).toFixed(2)}" rx=".95" ry=".6" fill="#9aa0a5" stroke="${OL}" stroke-width=".2"/>`; }).join('');
+  const fire = `<g transform="translate(0 ${FY - 51})"><ellipse cx="${FX}" cy="${FY + .3}" rx="4.8" ry="2.1" fill="rgba(0,0,0,.25)"/>${stones}<path d="M77.6 51.6l4.8-1.6M77.8 50.2l4.6 1.8" stroke="#6b4423" stroke-width=".9" stroke-linecap="round"/>
+    <g class="fire"><path d="M78.3 51Q79.4 47 80 44.6Q80.9 47.4 81.8 51Z" fill="#ff6a2a" stroke="#b8321a" stroke-width=".2"/><path d="M79 51Q79.8 48.2 80.1 46.8Q80.7 48.6 81.1 51Z" fill="#ffb13b"/><path d="M79.6 51Q80 49.4 80.2 48.6Q80.5 49.6 80.6 51Z" fill="#ffe08a"/></g></g>`;
+  const props = [woodpile(FX - 8, FY - 2.2), kazan(FX + 7.8, FY - 1.2), stump(FX - 8.6, FY + 3), stump(FX - 3.8, FY + 6.4), stump(FX + 4.4, FY + 6.4), stump(FX + 9.2, FY + 3.4)].join('');
   const doors = pl.map((p, i) => p[2] ? ringPos(i, n) : null).filter(Boolean);
-  const nightLayer = night ? `<defs><radialGradient id="hole"><stop offset=".35" stop-color="#000"/><stop offset="1" stop-color="#fff"/></radialGradient>
+  const nightLayer = `<defs><radialGradient id="hole"><stop offset=".35" stop-color="#000"/><stop offset="1" stop-color="#fff"/></radialGradient>
       <radialGradient id="warm"><stop offset="0" stop-color="#ffb347" stop-opacity=".5"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
-      <mask id="nm" maskUnits="userSpaceOnUse" x="-200" y="-100" width="560" height="320"><rect x="-200" y="-100" width="560" height="320" fill="#fff"/><ellipse cx="${FX}" cy="${FY}" rx="22" ry="12" fill="url(#hole)"/>${doors.map(d => `<ellipse cx="${d.x}" cy="${d.y + 1}" rx="7" ry="3.6" fill="url(#hole)"/>`).join('')}</mask></defs>
-    <rect x="-200" y="-100" width="560" height="320" fill="#0a1236" opacity=".64" mask="url(#nm)"/>
-    <ellipse cx="${FX}" cy="${FY}" rx="16" ry="8" fill="url(#warm)"/>${doors.map(d => `<ellipse cx="${d.x}" cy="${d.y + 1}" rx="5" ry="2.4" fill="url(#warm)"/>`).join('')}` : '';
+      <mask id="nm" maskUnits="userSpaceOnUse" x="-200" y="-100" width="560" height="320"><rect x="-200" y="-100" width="560" height="320" fill="#fff"/><ellipse cx="${FX}" cy="${FY}" rx="24" ry="12.5" fill="url(#hole)"/>${doors.map(d => `<ellipse cx="${d.x}" cy="${d.y + 1}" rx="7" ry="3.6" fill="url(#hole)"/>`).join('')}</mask></defs>
+    <rect x="-200" y="-100" width="560" height="420" fill="#02203a" opacity=".6" mask="url(#nm)"/>${stars}
+    <ellipse class="pulse" cx="${FX}" cy="${FY}" rx="18" ry="9" fill="url(#warm)"/>${doors.map(d => `<ellipse cx="${d.x}" cy="${d.y + 1}" rx="5" ry="2.4" fill="url(#warm)"/>`).join('')}
+    ${Array.from({ length: 30 }, () => { let x, y; do { x = -30 + R() * 220; y = 12 + R() * 90; } while (off(x, y)); return `<g class="ff" style="animation-delay:${(R() * 3).toFixed(2)}s"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.3" fill="#ffe680" opacity=".25"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r=".4" fill="#fff6b0"/></g>`; }).join('')}`;
   const s = `<svg viewBox="${vb}" preserveAspectRatio="none" aria-hidden="true">
-    <rect x="-200" y="-100" width="560" height="320" fill="#c4ab6c"/><path d="${tufts}" stroke="#8d8f48" stroke-width=".35" stroke-linecap="round" fill="none"/>
-    ${cliffs}${sea}${pond}${clearing}${decor}${fire}${nightLayer}</svg>`;
-  svgCache = { k, s };
+    <rect x="-200" y="-100" width="560" height="320" fill="${sky}"/>${far}${hills}
+    <rect x="-200" y="12" width="560" height="320" fill="#adb354"/>${patches}<path d="${tufts}" stroke="#58772b" stroke-width=".5" stroke-linecap="round" fill="none"/>
+    ${trails}${doorTrails}${pond}${clearing}${flowers}${decor}${props}${fire}</svg>`;
+  svgCache = { k, s, nt: `<svg viewBox="${vb}" preserveAspectRatio="none" aria-hidden="true">${nightLayer}</svg>` };
   return s;
 }
 // ---------- props round the fire ----------
-const kazan = (x, y) => `<g transform="translate(${x} ${y})"><ellipse cx="0" cy=".4" rx="3.6" ry="1" fill="rgba(0,0,0,.25)"/><path d="M-3 .3L0-6.4L3 .3M0-6.4v3" stroke="#4a3322" stroke-width=".55" fill="none"/><path d="M-2.4-3.2h4.8q0 3-2.4 3t-2.4-3z" fill="#2a2a30"/><ellipse cx="0" cy="-3.2" rx="2.4" ry=".6" fill="#3d3d45"/><path d="M-.6-3.6q.4-1.2 0-2.2M.7-3.6q.5-1 .1-2" stroke="rgba(240,240,250,.55)" stroke-width=".35" fill="none" class="steam"/></g>`;
+const kazan = (x, y) => `<g transform="translate(${x} ${y})" stroke-linejoin="round"><ellipse cx="0" cy=".4" rx="3.6" ry="1" fill="rgba(0,0,0,.25)"/><path d="M-3 .3L0-6.4L3 .3M0-6.4v3" stroke="#4a3322" stroke-width=".55" fill="none"/><path d="M-2.4-3.2h4.8q0 3-2.4 3t-2.4-3z" fill="#2a2a30"/><ellipse cx="0" cy="-3.2" rx="2.4" ry=".6" fill="#3d3d45"/><path d="M-.6-3.6q.4-1.2 0-2.2M.7-3.6q.5-1 .1-2" stroke="rgba(240,240,250,.55)" stroke-width=".35" fill="none" class="steam"/></g>`;
 const woodpile = (x, y) => `<g transform="translate(${x} ${y})"><ellipse cx="0" cy=".2" rx="3" ry=".8" fill="rgba(0,0,0,.2)"/><path d="M-2.6 0h5.2M-2.2-.9h4.4M-1.6-1.8h3.2" stroke="#8a5a32" stroke-width=".85" stroke-linecap="round"/><circle cx="-2.6" cy="0" r=".42" fill="#d9a066"/><circle cx="-2.2" cy="-.9" r=".42" fill="#d9a066"/><circle cx="-1.6" cy="-1.8" r=".42" fill="#d9a066"/></g>`;
 const camel = (x, y) => `<g transform="translate(${x} ${y})"><ellipse cx="0" cy=".3" rx="4.6" ry="1" fill="rgba(0,0,0,.22)"/><path d="M-4 0q0-2 1.6-2.4q.6-2.4 2-.6q1.2-2.2 2.2.2q1.4.2 1.4 1.4l1.4-2.4q.8-.6 1.2.2l-.2.8-.8.2-1.4 2.6z" fill="#c9965a"/><circle cx="4.1" cy="-2.6" r=".25" fill="#2b1a10"/></g>`;
 function tulips(R) { let s = ''; for (let i = 0; i < 46; i++) { const x = -40 + R() * 240, y = 12 + R() * 96; if (((x - FX) / 46) ** 2 + ((y - FY) / 21) ** 2 < 1) continue; const c = R() < .6 ? '#d9433b' : '#f2c14e'; s += `<path d="M${x.toFixed(1)} ${y.toFixed(1)}v-1" stroke="#5f7a34" stroke-width=".25"/><circle cx="${x.toFixed(1)}" cy="${(y - 1.1).toFixed(1)}" r=".42" fill="${c}"/>`; } return s; }
 
 // ---------- yurts with felt, ropes and a band of ою-өрнек ----------
 function yurtSvg(i, col, dead, night) {
-  const id = 'y' + i;
-  const felt = dead ? ['#77777e', '#55555c'] : night ? ['#8a90ad', '#5d6386'] : ['#fbf5e9', '#e4d6b8'];
-  const wall = dead ? '#606067' : night ? '#6f7594' : '#f1e7d2';
-  const band = dead ? '#3d3d44' : col, rope = dead ? '#4a4a50' : night ? '#9a8a6a' : '#b49b6e';
-  const door = dead ? '#262629' : night ? '#ffd25c' : '#b5502e';
+  const id = 'y' + i, O = dead ? '#121214' : '#4a3424', v = i % 3;
+  const felt = dead ? ['#4a4a50', '#2a2a2e'] : ['#fffbf2', '#e8dec9'];
+  const wall = dead ? '#36363b' : '#f7f0e3';
+  const red = dead ? '#55555b' : '#b8423a', rope = dead ? '#5a5a60' : '#c9ad7c';
+  const rose = (x, y) => `<g transform="translate(${x} ${y})" fill="${red}"><path d="M0-4.8q2.5 2.4 0 4.8q-2.5-2.4 0-4.8zM0 4.8q2.5-2.4 0-4.8q-2.5 2.4 0 4.8zM-4.8 0q2.4-2.5 4.8 0q-2.4 2.5-4.8 0zM4.8 0q-2.4-2.5-4.8 0q2.4 2.5 4.8 0z"/><circle r="1" fill="${wall}"/></g>`;
+  const wallOrn = dead ? '' : v === 2 ? `<path d="M12 50h14M12 55.5h14M54 50h14M54 55.5h14" stroke="${red}" stroke-width="1.8" stroke-dasharray="2.2 1.4"/><path d="M14 52.7h10M56 52.7h10" stroke="${red}" stroke-width="1"/>` : rose(19, 52.5) + rose(61, 52.5);
+  const domeOrn = dead || v === 1 ? '' : `<path d="M29.5 26q4.5-7 10.5-2.4q6-4.6 10.5 2.4M33.5 23.6q-3.2-4 .4-6.6M46.5 23.6q3.2-4-.4-6.6M40 22.6v-5.4" stroke="${red}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
   return `<svg viewBox="0 0 80 74" aria-hidden="true">
     <defs><linearGradient id="${id}d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${felt[0]}"/><stop offset="1" stop-color="${felt[1]}"/></linearGradient>
-      <linearGradient id="${id}s" x1="0" y1="0" x2="1" y2="0"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
-      <clipPath id="${id}c"><path d="M5 40Q9 14 40 9Q71 14 75 40Z"/><rect x="8" y="38" width="64" height="30"/></clipPath><pattern id="${id}o" width="8" height="6" patternUnits="userSpaceOnUse"><path d="M1 5q0-3.4 3-3.4q2 0 2 1.8q0 1.2-1.3 1.2M7 5q0-3.4-3-3.4" stroke="${dead ? '#6a6a70' : '#fff3d6'}" stroke-width=".9" fill="none"/></pattern></defs>
-    <ellipse cx="40" cy="69" rx="37" ry="5" fill="rgba(0,0,0,.28)"/>
-    <rect x="8" y="38" width="64" height="30" fill="${wall}"/>
-    <rect x="8" y="41" width="64" height="7" fill="${band}"/><rect x="8" y="41" width="64" height="7" fill="url(#${id}o)"/>
-    <path d="M8 56h64M8 63h64" stroke="${rope}" stroke-width="1.1"/>
-    <path d="M5 40Q9 14 40 9Q71 14 75 40Z" fill="url(#${id}d)"/>
-    <path d="M6 38Q40 28 74 38L75 40Q40 31 5 40Z" fill="${band}"/>
-    <path d="M34 11Q21 22 12 38M46 11Q59 22 68 38M40 9v30M10 31Q40 21 70 31" stroke="${rope}" stroke-width="1.1" fill="none"/>
-    <g clip-path="url(#${id}c)"><rect x="0" y="0" width="80" height="70" fill="url(#${id}s)"/></g>
-    <ellipse cx="40" cy="9.5" rx="8.5" ry="2.8" fill="#7b5230"/><path d="M33 9.5h14M40 7v5" stroke="#c99a5a" stroke-width=".9"/>
-    ${night && !dead ? `<ellipse cx="40" cy="60" rx="15" ry="11" fill="rgba(255,200,90,.45)"/>` : ''}
-    <rect x="30" y="47" width="20" height="21.5" rx="1.5" fill="#6b4020"/>
-    <rect x="31.6" y="48.6" width="16.8" height="19.9" fill="${door}"/>
-    ${night || dead ? '' : '<path d="M40 48.6v19.9M35.8 52l1.8 2-1.8 2-1.8-2zM44.2 52l1.8 2-1.8 2-1.8-2zM35.8 60l1.8 2-1.8 2-1.8-2zM44.2 60l1.8 2-1.8 2-1.8-2z" stroke="#f2c14e" stroke-width=".8" fill="none"/>'}
-    ${night && !dead ? '<path d="M33 66l7-14 7 14" fill="rgba(255,240,190,.6)"/>' : ''}
-    <rect x="28" y="67.5" width="24" height="2.2" rx="1" fill="#8a6440"/>
-    ${dead ? '' : `<g class="smoke"><circle cx="40" cy="4" r="2.6" fill="rgba(230,230,240,.55)"/></g>`}
-    ${dead ? '<path d="M66 2v34" stroke="#1a1a1a" stroke-width="1.8"/><path d="M66 3h11l-3.5 4 3.5 4H66z" fill="#111"/>' : ''}</svg>`;
+      <pattern id="${id}z" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 4.5l1.5-3 1.5 3 1.5-3 1.5 3" stroke="#fff6e0" stroke-width=".9" fill="none"/></pattern>
+      <pattern id="${id}o" width="8" height="4" patternUnits="userSpaceOnUse"><path d="M1 3.6q0-2.6 3-2.6t3 2.6" stroke="#ffe9c0" stroke-width=".8" fill="none"/></pattern></defs>
+    <ellipse cx="40" cy="69" rx="37" ry="5" fill="rgba(0,0,0,.3)"/>
+    <rect x="8" y="38" width="64" height="30" fill="${wall}" stroke="${O}" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M60 38h12v30H60z" fill="rgba(0,0,0,.08)"/>
+    <rect x="8" y="61.5" width="64" height="6.5" fill="${dead ? '#26262a' : col}" stroke="${O}" stroke-width="1.2"/>
+    ${dead ? '' : `<rect x="8.6" y="62.1" width="62.8" height="5.3" fill="url(#${id}z)" opacity=".8"/>`}
+    ${wallOrn}
+    <path d="M5 40Q9 14 40 9Q71 14 75 40Z" fill="url(#${id}d)" stroke="${O}" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M33.5 11.5Q24 22 15.5 37M46.5 11.5Q56 22 64.5 37M21 33Q40 24 59 33" stroke="${rope}" stroke-width="1.1" fill="none"/>
+    ${domeOrn}
+    <path d="M6.3 37.2Q40 27.2 73.7 37.2L75 40.2Q40 30.4 5 40.2Z" fill="${red}" stroke="${O}" stroke-width="1"/>
+    <rect x="8" y="40.2" width="64" height="4.2" fill="${red}" stroke="${O}" stroke-width="1"/>
+    ${dead ? '' : `<rect x="8.5" y="40.6" width="63" height="3.4" fill="url(#${id}o)"/>`}
+    ${dead ? '' : '<ellipse class="ngl" cx="40" cy="8" rx="15" ry="6.5" fill="rgba(255,214,100,.5)"/>'}
+    <ellipse cx="40" cy="10" rx="9" ry="3.3" fill="${dead ? '#19191b' : '#8a5a32'}" stroke="${O}" stroke-width="1.2"/>${dead ? '' : '<ellipse class="ngl" cx="40" cy="10" rx="8.3" ry="2.7" fill="#ffd65e"/>'}
+    <path d="M32.6 10h14.8M40 6.9v6.2M35.4 8l9.2 4M44.6 8l-9.2 4" stroke="${dead ? '#333' : '#dcae6e'}" stroke-width=".8"/>
+    ${dead ? `<path d="M30 68V51q10-6.5 20 0v17z" fill="#0b0b0d" stroke="${O}" stroke-width="1.5"/><path d="M14 31l7 4M57 23l5 7M23 52l5-3M64 49l-3 6M12 58l6 1" stroke="#66666c" stroke-width="1.1" stroke-linecap="round"/>`
+      : `<ellipse class="ngl" cx="40" cy="64" rx="17" ry="9.5" fill="rgba(255,200,90,.45)"/>
+      <rect x="29.5" y="45.6" width="21" height="22.8" rx="1.6" fill="#6b3f1e" stroke="${O}" stroke-width="1.5"/>
+      <rect x="31.5" y="47.6" width="8" height="20.6" fill="#a8683a" stroke="#4a2c14" stroke-width=".7"/><rect x="40.5" y="47.6" width="8" height="20.6" fill="#a8683a" stroke="#4a2c14" stroke-width=".7"/>
+      <path d="M33 51.5h5M33 57h5M33 62.5h5M42 51.5h5M42 57h5M42 62.5h5" stroke="#7a4824" stroke-width=".8"/>
+      <circle cx="38.3" cy="58" r=".75" fill="#f2c14e"/><circle cx="41.7" cy="58" r=".75" fill="#f2c14e"/>
+      <g class="ngl"><path d="M40 47.6V68" stroke="#ffe08a" stroke-width="1.5"/><rect x="31" y="67.4" width="18" height="1.8" fill="#ffd65e"/></g>`}
+    <rect x="27.5" y="67.6" width="25" height="2.5" rx="1" fill="#7a5230" stroke="${O}" stroke-width=".8"/>
+    ${dead ? `<g class="ngl"><g class="spook"><path d="M47 15q-3-2-1-5q1-2 0-4q0-5 5-5t5 5v6l-1.6-1.4-1.6 1.6-1.6-1.6-1.6 1.6z" fill="rgba(236,240,248,.85)" stroke="rgba(120,130,150,.6)" stroke-width=".6"/><circle cx="50" cy="6" r=".9" fill="#2a2f3a"/><circle cx="53.6" cy="6" r=".9" fill="#2a2f3a"/></g></g><g class="smoke"><path d="M40 5q-4-3 0-6.5t0-7" stroke="rgba(215,215,225,.75)" stroke-width="2.6" fill="none" stroke-linecap="round"/></g><path d="M66 2v34" stroke="#111" stroke-width="1.8"/><path d="M66 3h11l-3.5 4 3.5 4H66z" fill="#111"/>`
+      : `<g class="smoke"><circle cx="40" cy="3" r="2.6" fill="rgba(240,240,245,.6)"/></g>`}</svg>`;
 }
 
 // ---------- villagers: big heads, chapans with gold trim, a hat each ----------
@@ -877,8 +1083,9 @@ function hatParts(kind, col, alt) {
   }
   return { front: '' };
 }
-function villager(i, col, dead) {
-  const p = seatsPub()[i] || [], c = (p[4] | 0), kind = HATS[c % HATS.length], skin = SKIN[(c * 7 + 3) % SKIN.length];
+function villager(i, col, dead) { return villagerArt((seatsPub()[i] || [])[4] | 0, col, dead); }
+function villagerArt(c, col, dead) {
+  const kind = HATS[c % HATS.length], skin = SKIN[(c * 7 + 3) % SKIN.length];
   const alt = ['#8b1e2b', '#1d4f91', '#6a2c70', '#1f6f5c', '#a2482a', '#2b3a67'][c % 6];
   const h = hatParts(kind, col, alt), r = h.small ? 8.4 : 9.6;
   const face = `<ellipse cx="16.4" cy="18.4" rx="1.5" ry="1.9" fill="#1d1a24"/><ellipse cx="23.6" cy="18.4" rx="1.5" ry="1.9" fill="#1d1a24"/><circle cx="16.9" cy="17.7" r=".55" fill="#fff"/><circle cx="24.1" cy="17.7" r=".55" fill="#fff"/>`;
@@ -906,13 +1113,13 @@ function villager(i, col, dead) {
 }
 function sceneObjects(o, night) {
   const pl = seatsPub(), n = pl.length, me = myIdx(), u = toPx(0, 0).s;
-  const yw = Math.max(54, 15 * u), cw = Math.max(36, 10.5 * u);
+  const yw = Math.max(58, 17 * u), cw = Math.max(38, 11.5 * u), fs = Math.max(11, Math.min(24, 2.8 * u));
   const yurts = pl.map((p, i) => {
     const pos = ringPos(i, n), px = toPx(pos.x, pos.y), dead = !p[2], f = o.pick && !o.pickChars ? o.pick(i) : { dis: true };
-    const cls = ['yt', i === me ? 'me' : '', !o.pickChars && o.sel === i ? 'sel' : '', o.pick && !o.pickChars && f.dis && !dead ? 'off' : ''].join(' ');
+    const cls = ['yt', i === me ? 'me' : '', dead ? 'dead' : '', !o.pickChars && o.sel === i ? 'sel' : '', o.pick && !o.pickChars && f.dis && !dead ? 'off' : ''].join(' ');
     const sub = dead ? (p[3] ? (p[3] === '?' ? 'роль скрыта' : ROLES[p[3]].name) : 'выбыл(а)') : (f.sub || '');
-    return `<button class="${cls}" style="left:${px.l.toFixed(1)}px;top:${px.t.toFixed(1)}px;width:${yw.toFixed(1)}px;z-index:${Math.round(pos.y) + 10}" data-act="pick" data-i="${i}"${f.dis || dead ? ' disabled' : ''} aria-label="Юрта: ${esc(p[1])}${dead ? ', выбыл(а)' : ''}${f.sub ? ', ' + esc(f.sub) : ''}">
-      ${yurtSvg(i, colOf(i), dead, night)}<span class="nm">${esc(p[1])}${i === me ? ' · вы' : ''}</span>${sub ? `<span class="sb${f.red ? ' r' : ''}">${esc(sub)}</span>` : ''}${f.badge && !o.pickChars ? `<span class="vc">${f.badge}</span>` : ''}</button>`;
+    return `<button class="${cls}" style="left:${px.l.toFixed(1)}px;top:${px.t.toFixed(1)}px;width:${yw.toFixed(1)}px;font-size:${fs.toFixed(1)}px;z-index:${Math.round(pos.y) + 10}" data-act="pick" data-i="${i}"${f.dis || dead ? ' disabled' : ''} aria-label="Юрта: ${esc(p[1])}${dead ? ', выбыл(а)' : ''}${f.sub ? ', ' + esc(f.sub) : ''}">
+      ${yurtSvg(i, colOf(i), dead, night)}<span class="nm">${esc(p[1])}${i === me ? ' · вы' : ''}${dead && sub ? `<small>${esc(sub)}</small>` : ''}</span>${sub && !dead ? `<span class="sb${f.red ? ' r' : ''}">${esc(sub)}</span>` : ''}${f.badge && !o.pickChars ? `<span class="vc">${f.badge}</span>` : ''}</button>`;
   }).join('');
   let extra = '';
   if (o.figs) {
@@ -920,10 +1127,11 @@ function sceneObjects(o, night) {
     const now = hostNow(), said = {};
     for (const m of chatSeen.values()) if (m.k === voteKey() && now - m.t < 6000) said[m.pid] = m.txt;
     extra = aliveIdx().map(i => {
-      const yp = ringPos(i, n), ang = Math.atan2((yp.y - 49) / 24, (yp.x - FX) / 50) + Math.PI / n, x = FX + Math.cos(ang) * 27, y = FY + 2.5 + Math.sin(ang) * 11, px = toPx(x, y);
+      const yp = ringPos(i, n), ang = Math.atan2(yp.y - 48.5, (yp.x - FX) * 27.5 / 56) + Math.PI / n, x = FX + Math.cos(ang) * (n > 6 ? 33 : 30), y = FY + 4.4 + Math.sin(ang) * (n > 6 ? 14 : 12.5), px = toPx(x, y);
       const f = o.pickChars && o.pick ? o.pick(i) : { dis: true }, tag = o.pickChars ? 'button' : 'div';
       const bubble = said[pl[i][0]] ? `<span class="bub">${esc(said[pl[i][0]].slice(0, 40))}</span>` : '';
-      return `<${tag} class="chr${o.pickChars && o.sel === i ? ' sel' : ''}" style="left:${px.l.toFixed(1)}px;top:${px.t.toFixed(1)}px;width:${cw.toFixed(1)}px;z-index:${Math.round(y) + 10};--d:${(i * .37 % 2).toFixed(2)}s"${o.pickChars ? ` data-act="pick" data-i="${i}" aria-label="${esc(pl[i][1])}"${f.dis ? ' disabled' : ''}` : ''}>${villager(i, colOf(i))}${bubble}${f.badge ? `<span class="vc">${f.badge}</span>` : ''}</${tag}>`;
+      const hp = toPx(yp.x, yp.y);
+      return `<${tag} class="chr${o.pickChars && o.sel === i ? ' sel' : ''}" data-fx="${hp.l.toFixed(1)}" data-fy="${hp.t.toFixed(1)}" style="left:${px.l.toFixed(1)}px;top:${px.t.toFixed(1)}px;width:${cw.toFixed(1)}px;z-index:${Math.round(y) + 10};--d:${(i * .37 % 2).toFixed(2)}s"${o.pickChars ? ` data-act="pick" data-i="${i}" aria-label="${esc(pl[i][1])}"${f.dis ? ' disabled' : ''}` : ''}>${villager(i, colOf(i))}${bubble}${f.badge ? `<span class="vc">${f.badge}</span>` : ''}</${tag}>`;
     }).join('');
   }
   if (o.walkTo !== undefined && o.walkTo !== null && me >= 0 && o.walkTo >= 0) {
@@ -932,6 +1140,26 @@ function sceneObjects(o, night) {
     extra += `<div class="walker" style="left:${to.l.toFixed(1)}px;top:${to.t.toFixed(1)}px;width:${cw.toFixed(1)}px;z-index:200" data-fx="${from.l.toFixed(1)}" data-fy="${from.t.toFixed(1)}" data-tx="${to.l.toFixed(1)}" data-ty="${to.t.toFixed(1)}" data-k="${pub.gid}:${pub.rd}:${o.walkTo}">${villager(me, colOf(me))}</div>`;
   }
   return yurts + extra;
+}
+function animateFigs(prev) {
+  const box = $('scobj'), figs = [...box.querySelectorAll('.chr')], key = pub.gid + ':' + pub.rd;
+  if (reduceMotion || !box.animate) return;
+  if (figs.length) {
+    if (L.figK !== key) { L.figK = key; L.figT = performance.now(); }
+    const el = performance.now() - L.figT;
+    if (el > 1600 + figs.length * 130) return;
+    figs.forEach((f, j) => {
+      f.classList.add('walk');
+      const a = f.animate([{ left: f.dataset.fx + 'px', top: f.dataset.fy + 'px', opacity: .3 }, { opacity: 1, offset: .2 }, { left: f.style.left, top: f.style.top, opacity: 1 }], { duration: 1600, delay: j * 130, easing: 'ease-in-out', fill: 'backwards' });
+      a.currentTime = el; a.onfinish = () => f.classList.remove('walk');
+    });
+  } else if (prev.length) {
+    prev.forEach((f, j) => {
+      f.removeAttribute('data-act'); f.disabled = true; f.style.pointerEvents = 'none'; f.querySelectorAll('.bub,.vc').forEach(x => x.remove()); f.classList.remove('sel'); f.classList.add('walk'); box.appendChild(f);
+      const a = f.animate([{ left: f.style.left, top: f.style.top, opacity: 1 }, { opacity: 1, offset: .8 }, { left: f.dataset.fx + 'px', top: f.dataset.fy + 'px', opacity: 0 }], { duration: 1500, delay: j * 90, easing: 'ease-in-out', fill: 'forwards' });
+      a.onfinish = () => f.remove();
+    });
+  }
 }
 function animateWalker() {
   const w = $('scobj').querySelector('.walker'); if (!w || w.dataset.k === L.walkK) return;
@@ -949,19 +1177,30 @@ function sceneOpts() {
   if (me < 0 || !iAmAlive() || !p || kd === 'sleep' || kd === 'hide') return {};
   const sent = mySent(), mates = new Set((p.m || []).map(x => x[0])), picks = {};
   (p.mv || []).forEach(([j, t]) => (picks[t] = picks[t] || []).push(j));
-  const final = kd === 'check' && sent !== undefined;
+  const final = ['check', 'seer', 'expose'].includes(kd) && sent !== undefined;
   return {
-    sel: sent, walkTo: kd === 'watch' ? null : sent,
+    sel: sent, walkTo: kd === 'watch' || kd === 'candle' ? null : sent,
     pick: i => {
       if (final) return { dis: true };
       if (kd === 'kill') return mates.has(i) ? { dis: true, sub: 'барымта', red: 1 } : i === me ? { dis: true } : { sub: picks[i] ? 'выбор: ' + picks[i].map(j => seatsPub()[j][1]).join(', ') : '', red: !!picks[i] };
       if (kd === 'heal') return i === p.lh ? { dis: true, sub: 'лечили прошлой ночью' } : (i === me && p.su) ? { dis: true, sub: 'себя уже лечили' } : {};
       if (kd === 'watch' || kd === 'trap') return { sub: mates.has(i) ? 'барымта' : '' };
+      if (kd === 'keep' || kd === 'follow') return i === me ? { dis: true } : i === p.ls ? { dis: true, sub: 'выбирали вчера' } : { sub: mates.has(i) ? 'барымта' : '', red: mates.has(i) };
+      if (kd === 'oil') { const o = (p.oil || []).includes(i); return i === me ? { dis: true } : { sub: o ? 'облита маслом' : '', red: o }; }
+      if (kd === 'candle') return i === me ? { dis: true } : { sub: p.cd === i ? 'свеча горит' : '' };
       return i === me ? { dis: true } : { sub: mates.has(i) ? 'барымта' : '', red: mates.has(i) };
     }
   };
 }
-function mySent() { const p = myPriv(); return p && p.my && p.my[0] === pub.rd ? p.my[1] : (L.pick && L.pick.k === voteKey() ? L.pick.t : undefined); }
+function mySent() {
+  const p = myPriv();
+  if (p && p.my && p.my[0] === pub.rd) {
+    const a = p.my[1];
+    if (ROLES[p.r] && ROLES[p.r].base && a !== -1 && (a >= 1000) !== (myKind() !== 'kill')) return undefined;   // that choice was made in the other mode
+    return a >= 1000 ? a - 1000 : a;
+  }
+  return L.pick && L.pick.k === voteKey() && L.pick.m === L.bmode ? L.pick.t : undefined;
+}
 // =====================================================================
 // VIEWS
 // =====================================================================
@@ -977,22 +1216,32 @@ function vTop() {
 }
 function roleCard(r, extra = '') {
   const R = ROLES[r];
-  return `<section class="card"><div class="role">${icon(R.icon, R.color)}<div><div class="kz">Ваша роль · ${R.team === 'm' ? 'барымта' : R.team === 'n' ? 'сами за себя' : 'ауыл'}</div><h2 style="color:${R.color}">${R.name}</h2><div class="ru">${R.ru}</div></div></div><p class="hint">${R.desc}</p>${extra}</section>`;
+  const me = myIdx();
+  return `<section class="card"><div class="role"><div class="por">${me >= 0 ? villager(me, colOf(me)) : ''}${medal(r)}</div><div><span class="team ${R.team}">${R.team === 'm' ? 'Барымта' : R.team === 'n' ? 'Сам за себя' : 'Ауыл'}</span><h2 style="color:${R.color}">${R.name}</h2><div class="ru">${R.ru}</div></div></div><p class="hint">${R.desc}</p>${extra}</section>`;
 }
-const miniRole = (r, text) => { const R = ROLES[r]; return `<section class="card"><div class="mini">${icon(R.icon, R.color)}<div><b style="color:${R.color}">${R.name}</b><p class="hint" style="margin:2px 0 0">${text}</p></div></div></section>`; };
-const hostBar = inner => isHostView() ? `<section class="card hostbar"><b>Вы создатель комнаты.</b> ${inner}</section>` : '';
-const progress = (n, of, label) => `<p class="hint">${label}: <b>${n} из ${of}</b></p><div class="prog"><i style="width:${of ? n / of * 100 : 0}%"></i></div>`;
+const rolePic = r => { const c = [...r].reduce((a, ch) => a * 31 + ch.charCodeAt(0), 7) % 36; return `<span class="pic">${villagerArt(c, ROLES[r].team === 'm' ? ['#3b3a52', '#2f3b33', '#4a2f3a'][c % 3] : ROLES[r].color)}${medal(r)}</span>`; };
+const medal = r => `<span class="md${ROLES[r].team === 'm' ? ' m' : ''}">${icon(ROLES[r].icon, ROLES[r].color)}</span>`;
+const miniRole = (r, text) => { const R = ROLES[r]; return `<section class="card"><div class="mini">${rolePic(r)}<div><b style="color:${R.color}">${R.name}</b><p class="hint" style="margin:2px 0 0">${text}</p></div></div></section>`; };
+const hostBar = inner => isHostView() ? `<section class="hostbar"><span class="crown"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 18h18l1-11-5 4-5-7-5 7-5-4z\" fill=\"#f2c14e\" stroke=\"#8a4f12\" stroke-width=\"1.2\" stroke-linejoin=\"round\"/></svg>Ведущий</span>${inner}</section>` : '';
+const progress = (n, of, label) => `<div class="dots" role="img" aria-label="${label}: ${n} из ${of}">${Array.from({ length: of }, (_, k) => `<i class="${k < n ? 'on' : ''}"></i>`).join('')}<span>${label} ${n}/${of}</span></div>`;
 const timerEl = () => `<div class="timer${pub.tl <= 10 ? ' low' : ''}">${clock(pub.tl || 0)}</div>`;
 function composition() {
-  const rl = pub.rl || {}, order = ['m', 'cl', 'fr', 'em', 'iz', 'ku', 'ak', 'tr', 'sh', 'ad', 'wo', 'ko', 'au'];
-  return `<section class="card"><h3>Роли в этой партии</h3><ul class="chips">${order.filter(k => rl[k]).map(k => `<li><span class="dot" style="background:${ROLES[k].color}"></span>${rl[k] > 1 ? rl[k] + ' × ' : ''}${ROLES[k].name}</li>`).join('')}</ul>${pub.ad ? '<p class="hint">Один из ізші на самом деле адасқан: его следы случайны, и он сам об этом не знает.</p>' : ''}</section>`;
+  const rl = pub.rl || {}, order = ROLE_ORDER;
+  return `<section class="card"><h3>Роли в этой партии</h3><ul class="chips">${order.filter(k => rl[k]).map(k => `<li>${medal(k)}${rl[k] > 1 ? rl[k] + ' × ' : ''}${ROLES[k].name}</li>`).join('')}</ul>${pub.ad ? '<p class="hint">Один из ізші на самом деле адасқан: его следы случайны, и он сам об этом не знает.</p>' : ''}</section>`;
 }
 function noteText(n) {
   const names = a => a.length ? a.map(nameOf).join(', ') : '';
   switch (n[0]) {
     case 'bl': return ['Ақсақал не выпустил вас из юрты: ваш ход сорвался.', 1];
     case 'cg': return [`Вы попали в капкан у юрты ${nameOf(n[1])}: ход сорвался.`, 1];
-    case 'at': return [n[1] === 'h' ? 'На вас напали, но емші вас вылечил.' : 'На вас напали, но вы откочевали, и вас не нашли.', 1];
+    case 'at': return [n[1] === 'h' ? 'На вас напали, но емші вас вылечил.' : n[1] === 'f' ? 'Вашу юрту подожгли, но емші вас спас.' : 'На вас напали, но вы откочевали, и вас не нашли.', 1];
+    case 'fw': return [n[2] >= 0 ? `Следы ${nameOf(n[1])} ведут к юрте ${nameOf(n[2])}.` : `${nameOf(n[1])} не выходил(а) из юрты, или следов не видно.`, 0];
+    case 'sr': return [`Бубен бақсы говорит: ${nameOf(n[1])} — ${roleName(n[2])}.`, 0];
+    case 'ox': return [`Вы разнесли по аулу роль ${nameOf(n[1])}.`, 0];
+    case 'ol': return [`Вы облили маслом юрту ${nameOf(n[1])}.`, 0];
+    case 'ig': return [n[1].length ? `Вы подожгли облитые юрты. Сгорели: ${names(n[1])}.` : 'Вы подожгли облитые юрты, но никто не сгорел.', 0];
+    case 'st': return [`Вы забрали роль жертвы. Теперь вы: ${roleName(n[1])}.`, 0];
+    case 'cd': return [`Свеча горит у юрты ${nameOf(n[1])}.`, 0];
     case 'sv': return [`Вы спасли ${nameOf(n[1])}: на этого игрока напали.`, 0];
     case 'tc': return [`Капкан у юрты ${nameOf(n[1])}: ${n[2].length ? 'попались ' + names(n[2]) : 'никто не попался'}.`, 0];
     case 'lk': return [`К юрте ${nameOf(n[1])} приходили: ${n[2].length ? names(n[2]) : 'никто'}.`, 0];
@@ -1011,17 +1260,17 @@ function chatLog() {
 
 function vLobby() {
   const pl = seatsPub();
-  let out = `<div class="kz">Код комнаты</div><div class="code">${esc(pub.code.toUpperCase())}</div>
-    <p class="hint">Отправьте друзьям ссылку: они откроют её, введут имя и сразу попадут сюда. Или пусть введут код на главной.</p><div class="row" style="margin:-4px 0 14px"><button class="ghost small" data-act="copylink" type="button">${L.copied ? 'Ссылка скопирована' : 'Скопировать ссылку-приглашение'}</button></div>
-    <section class="card"><h3>Игроки · ${pl.length}</h3><ul class="chips">${pl.map((p, i) => `<li class="${online(p[0]) ? '' : 'off'}"><span class="dot" style="background:${colOf(i)}"></span>${esc(p[1])}${p[0] === ME.pid ? '<small>вы</small>' : ''}${p[0] === pub.host ? '<small>создатель</small>' : ''}</li>`).join('')}</ul></section>`;
+  let out = `<header class="hero"><div class="sign"><small>Мафия: Ауыл</small><b>Мафия в ауыле<span class="yico">${yurtSvg('h', '#2c8a8f', false, false)}</span></b></div><span class="kids">${villagerArt(3, '#8b5a3c')}${villagerArt(2, '#b8423a')}</span><div class="tag"><small>Код комнаты</small><b class="code">${esc(pub.code.toUpperCase())}</b></div></header>
+    <div class="scroll"><p class="hint">Отправьте друзьям ссылку: они откроют её, введут имя и сразу попадут сюда. Или пусть введут код на главной.</p><div class="row" style="margin:-4px 0 14px"><button class="ghost small" data-act="copylink" type="button">${L.copied ? 'Ссылка скопирована' : 'Скопировать ссылку-приглашение'}</button></div></div>
+    <section class="card"><h3><svg viewBox="0 0 28 24" aria-hidden="true"><g fill="#f7ead2" stroke="#4a2a12" stroke-width="2" stroke-linejoin="round"><circle cx="18.5" cy="7" r="4"/><path d="M11 21q0-7 7.5-7T26 21z"/><circle cx="9.5" cy="8" r="4.4"/><path d="M1.5 22q0-7.6 8-7.6t8 7.6z"/></g></svg>Игроки · ${pl.length}</h3><ul class="chips">${pl.map((p, i) => `<li class="pc${online(p[0]) ? '' : ' off'}" style="--c:${colOf(i)}">${esc(p[1])}${p[0] === ME.pid ? '<small>вы</small>' : ''}${p[0] === pub.host ? '<small>создатель</small>' : ''}</li>`).join('')}</ul><p class="note">${pl.length < 4 ? `Ждём друзей: нужно ещё ${4 - pl.length}, всего от 4 до 12 игроков.` : 'Все в сборе? Создатель комнаты выбирает роли и начинает игру.'}</p></section>`;
   if (isHostView()) {
     const err = validate(), n = G.seats.length, m = mafiaN();
-    const tog = k => `<label class="opt">${icon(ROLES[k].icon, ROLES[k].color)}<span class="t">${ROLES[k].name}<small>${ROLES[k].desc}</small></span><input type="checkbox" data-set="r:${k}"${on(k) ? ' checked' : ''}></label>`;
+    const tog = k => `<label class="opt" title="${ROLES[k].desc}">${rolePic(k)}<span class="t">${ROLES[k].name}<small>${ROLES[k].ru}</small></span><input type="checkbox" data-set="r:${k}"${on(k) ? ' checked' : ''}></label>`;
     const sel = (k, vals, f) => `<select data-set="${k}" style="width:auto">${vals.map(v => `<option value="${v}"${G.set[k] == v ? ' selected' : ''}>${f(v)}</option>`).join('')}</select>`;
     const sp = m + AUL_OPT.filter(on).length + NEU_OPT.filter(on).length;
-    out += `<section class="card"><h3>Роли</h3>
-      <div class="grp">Барымта</div><div class="opts">
-        <div class="opt">${icon('lasso', ROLES.m.color)}<span class="t">Барымташы всего<small>рекомендуем ${recMafia(n)} на ${n} игроков; жасырушы и жала жабушы входят в это число</small></span><span class="step"><button class="ghost" data-act="m-" aria-label="Меньше">−</button><b>${m}</b><button class="ghost" data-act="m+" aria-label="Больше">+</button></span></div>
+    out += `<section class="card"><h3><svg viewBox="0 0 30 24" aria-hidden="true"><g stroke="#4a2a12" stroke-width="2" stroke-linejoin="round"><path d="M3 13Q5 4 15 2.6Q25 4 27 13z" fill="#f7ead2"/><rect x="4" y="13" width="22" height="9" fill="#f7ead2"/><rect x="12" y="14.5" width="6" height="7.5" fill="#b07a45"/></g><path d="M9 7l4 5M21 7l-4 5" stroke="#b07a45" stroke-width="1.4"/></svg>Роли</h3>
+      <div class="grp">Барымта · можно дать барымте умения ролей ауыла</div><div class="opts">
+        <div class="opt">${rolePic('m')}<span class="t">Барымташы<small>совет: ${recMafia(n)} на ${n} игроков, особые роли барымты входят сюда</small></span><span class="step"><button class="ghost" data-act="m-" aria-label="Меньше">−</button><b>${m}</b><button class="ghost" data-act="m+" aria-label="Больше">+</button></span></div>
         ${BAR_OPT.map(tog).join('')}</div>
       <div class="grp">Ауыл</div><div class="opts">${AUL_OPT.map(tog).join('')}</div>
       <div class="grp">Сами за себя</div><div class="opts">${NEU_OPT.map(tog).join('')}</div>
@@ -1030,9 +1279,11 @@ function vLobby() {
       <label class="opt"><span class="t">Время на ночь</span>${sel('night', [45, 60, 90], v => v + ' сек')}</label>
       <label class="opt"><span class="t">Обсуждение днём</span>${sel('timer', [60, 90, 120, 180, 300], v => v < 120 ? v + ' сек' : v / 60 + ' мин')}</label>
       <label class="opt"><span class="t">Открывать роль выбывшего</span><input type="checkbox" data-set="reveal"${G.set.reveal ? ' checked' : ''}></label>
+      <label class="opt"><span class="t">Первый день без голосования</span><input type="checkbox" data-set="d1"${G.set.d1 ? ' checked' : ''}></label>
+      <label class="opt"><span class="t">Изгонять только большинством<small>нужно больше половины голосов живых, иначе никого не изгоняют</small></span><input type="checkbox" data-set="maj"${G.set.maj ? ' checked' : ''}></label>
     </div></section>
     ${err ? `<p class="warn">${err}</p>` : `<p class="sum">${n} игроков: ${m} барымташы, ${sp - m} особых ролей, ${n - sp} ауылдас.</p>`}
-    <div class="row"><button class="primary" data-act="h:deal"${err ? ' disabled' : ''}>Раздать роли</button></div>`;
+    <div class="row"><button class="primary" data-act="h:deal"${err ? ' disabled' : ''}>Начать игру</button></div>`;
   } else out += `<p class="hint" style="margin-top:18px">Ждём, когда создатель комнаты выберет роли и начнёт.</p>`;
   return out;
 }
@@ -1055,7 +1306,10 @@ const KIND_TEXT = {
   frame: 'На кого клевещете этой ночью? Ізші, пошедший по его следу, увидит среди ролей «Барымташы».',
   heal: 'К кому идёте лечить этой ночью?', check: 'По чьему следу идёте? Выбор окончательный.',
   watch: 'За чьей юртой следите этой ночью?', keep: 'Кого не выпускаете из юрты этой ночью?',
-  trap: 'У какой юрты ставите капкан?', wkill: 'К кому идёте этой ночью?'
+  trap: 'У какой юрты ставите капкан?', wkill: 'К кому идёте этой ночью?',
+  follow: 'По чьим следам идёте? Утром узнаете, к кому он ходил.', seer: 'На кого гадаете? Гадание одно на всю игру, выбор окончательный.',
+  expose: 'Чью роль узнать и разнести по аулу? Это можно один раз за игру, выбор окончательный.', oil: 'Чью юрту облить маслом?',
+  steal: 'На кого нападаете? Если он погибнет, его роль станет вашей.', candle: 'У чьей юрты поставить свечу?'
 };
 function vNight() {
   let out = say('Ауыл засыпает', 'Ауыл ұйықтайды', '');
@@ -1063,14 +1317,21 @@ function vNight() {
   if (me < 0) out += `<p class="hint">Вы зритель.</p>`;
   else if (!iAmAlive()) out += `<p class="hint">Вы выбыли. Наблюдайте молча и не подсказывайте живым.</p>`;
   else if (!p) out += `<p class="hint">Получаем данные…</p>`;
+  if (p && Array.isArray(p.m) && iAmAlive()) out += `<p class="hint">Шёпот барымты открыт: внизу слева можно тайно переписываться со своими.</p>`;
+  if (me >= 0 && iAmAlive() && p && ROLES[p.r] && ROLES[p.r].base && roleKind(p.r) !== 'sleep') {
+    const spent = ['seer', 'expose'].includes(roleKind(p.r)) && !(p.u > 0), role = L.bmode === 'role' && !spent;
+    out += `<div class="row"><button class="${role ? 'ghost' : 'primary'}" data-act="bm:kill">Набег</button><button class="${role ? 'primary' : 'ghost'}" data-act="bm:role"${spent ? ' disabled' : ''}>Умение: ${ROLES[baseOf(p.r)].name}${spent ? ' (потрачено)' : ''}</button></div>`;
+  }
+  if (me < 0 || !iAmAlive() || !p) {}
   else if (kd === 'sleep' || kd === 'hide') {
     const btns = sent !== undefined ? `<button class="ghost" disabled>${sent === -2 ? 'Вы откочевали на эту ночь' : 'Вы спите'}</button>`
       : kd === 'hide' ? `${p.k > 0 ? `<button class="primary" data-act="hideko">Откочевать (осталось ${p.k})</button>` : ''}<button class="${p.k > 0 ? 'ghost' : 'primary'}" data-act="sleep">Остаться дома</button>`
       : `<button class="primary" data-act="sleep">Я сплю</button>`;
     out += miniRole(p.r, kd === 'hide' ? 'Откочуете на ночь: если на вас нападут, не найдут.' : 'Нажмите кнопку: ночью все телефоны выглядят одинаково занятыми, и никто не поймёт, есть ли у вас ход.') + `<div class="row">${btns}</div>`;
   } else {
-    const final = kd === 'check' && sent !== undefined, agree = new Set((p.mv || []).map(x => x[1])).size <= 1;
-    out += miniRole(p.r, final ? 'След выбран. Результат будет утром.' : KIND_TEXT[kd] + ' Нажмите на юрту в ауле.');
+    const final = ['check', 'seer', 'expose'].includes(kd) && sent !== undefined, agree = new Set((p.mv || []).map(x => x[1])).size <= 1;
+    out += miniRole(p.r, final ? 'Выбор сделан. Результат будет утром.' : (kd === 'frame' ? KIND_TEXT.frame + ` Осталось: ${p.fu}.` : KIND_TEXT[kd]) + ' Нажмите на юрту в ауле.');
+    if (kd === 'oil') out += `<div class="row"><button class="${sent === -3 ? 'primary' : 'ghost'}" data-act="ignite"${(p.oil || []).length ? '' : ' disabled'}>${sent === -3 ? 'Вы поджигаете этой ночью' : 'Поджечь все облитые (' + (p.oil || []).length + ')'}</button></div>`;
     if (kd === 'kill' && (p.mv || []).length > 1 && !agree) out += `<p class="warn">Выборы барымты пока не совпадают.</p>`;
     if (sent !== undefined && sent >= 0) out += `<p class="hint">Ваш выбор: <b>${nameOf(sent)}</b>.${final ? '' : ' Можно поменять, пока ночь не кончилась.'}</p>`;
     if (!final && kd !== 'kill') out += `<div class="row"><button class="${sent === -1 ? 'primary' : 'ghost'}" data-act="sleep">${sent === -1 ? 'Вы остаётесь дома' : 'Никуда не идти'}</button></div>`;
@@ -1083,6 +1344,8 @@ function vMorning() {
   let out = d.length
     ? say(`Этой ночью погиб${d.length > 1 ? 'ли' : '(ла)'}: ${d.map(nameOf).join(', ')}`, 'Таң атты', d.map(i => seatsPub()[i][3] ? `${nameOf(i)}: <b>${roleName(seatsPub()[i][3])}</b>` : '').filter(Boolean).join(' · ') || 'Роли погибших останутся тайной.')
     : say('Этой ночью никто не погиб', 'Таң атты', 'Ауыл проснулся целым. Но барымта всё ещё среди вас.');
+  if (pub.mo && Number.isInteger(pub.mo.rv)) out += `<section class="card"><h3>Аруақ отомстил</h3><p class="hint">Дух изгнанного забрал ${nameOf(pub.mo.rv)}: у этой юрты горела свеча.</p></section>`;
+  if (pub.mo && pub.mo.os) out += `<section class="card"><h3>Өсекші разнесла по аулу</h3><p class="hint">${nameOf(pub.mo.os[0])} — <b>${roleName(pub.mo.os[1])}</b>.</p></section>`;
   if (d.includes(myIdx())) out += `<section class="card"><h3>Это вы</h3><p class="hint">Вы выбыли. Можете читать чат и смотреть дальше, но молча.</p></section>`;
   const p = myPriv(), mine = p && p.n && p.n[0] === pub.rd ? p.n[1] : null;
   if (myIdx() >= 0 && mine) out += `<section class="card"><h3>Что вы узнали ночью</h3>${mine.length ? noteList(mine.map(n => [pub.rd, n])) : '<p class="hint">Ночь прошла спокойно.</p>'}</section>`;
@@ -1090,30 +1353,33 @@ function vMorning() {
   return out + hostBar(`<div class="row"><button class="primary" data-act="h:next">${pub.win ? 'Итоги' : 'К обсуждению'}</button></div>`);
 }
 function vDay() {
-  return say('Совет у костра', 'Ауыл кеңесі', 'Обсудите в чате или вслух, кто где был ночью. Когда время выйдет, начнётся голосование.') + journalCard() + composition() +
-    hostBar(`<div class="row"><button class="ghost" data-act="h:t30">+30 сек</button><button class="primary" data-act="h:toVote">К голосованию</button></div>`);
+  return say('Совет у костра', 'Ауыл кеңесі', pub.d1 ? 'Первый день без голосования: знакомьтесь, рассказывайте, кто где был. Потом снова ночь.' : 'Обсудите в чате или вслух, кто где был ночью. Когда время выйдет, начнётся голосование.') + journalCard() + composition() +
+    hostBar(`<div class="row"><button class="ghost" data-act="h:t30">+30 сек</button><button class="primary" data-act="h:toVote">${pub.d1 ? 'Начать ночь' : 'К голосованию'}</button></div>`);
 }
 function vVote() {
   const mine = MYP.vr === voteKey() ? MYP.v : null, alive = iAmAlive();
   const voted = aliveIdx().filter(i => { const pr = presOf(seatsPub()[i][0]); return pr && pr.vr === voteKey() && Number.isInteger(pr.v); }).length;
   let out = say('Кого ауыл изгоняет?', 'Дауыс беру', alive ? 'Нажмите на юрту в ауле. Голос можно поменять.' : 'Вы выбыли и не голосуете.');
-  if (pub.rl && pub.rl.sh) out += `<p class="hint">Голос шешена считается за два.</p>`;
+  if (pub.rl && (pub.rl.sh || pub.rl.bsh)) out += `<p class="hint">Голос шешена считается за два.</p>`;
+  if (pub.nd) out += `<p class="hint">Чтобы изгнать, нужно <b>${pub.nd}</b> голосов: больше половины живых.</p>`;
   if (alive) out += `<p class="hint">${mine === null ? 'Вы ещё не голосовали.' : mine === -1 ? 'Вы пропустили голос.' : `Ваш голос: <b>${nameOf(mine)}</b>.`}</p><div class="row"><button class="${mine === -1 ? 'primary' : 'ghost'}" data-act="skip">Пропустить голос</button></div>`;
   return out + progress(voted, aliveIdx().length, 'Проголосовали') + journalCard() + hostBar(`<div class="row"><button class="ghost" data-act="h:vote">Подвести итог сейчас</button></div>`);
 }
 function vExile() {
   const e = pub.ex ? pub.ex.e : -1, role = e >= 0 ? seatsPub()[e][3] : '';
-  const out = e < 0 ? say('Сегодня никого не изгнали', 'Ешкім шығарылмады', 'Голоса разделились или все пропустили.')
+  const out = e < 0 ? say('Сегодня никого не изгнали', 'Ешкім шығарылмады', pub.ex && pub.ex.nd ? `Никто не набрал ${pub.ex.nd} голосов.` : 'Голоса разделились или все пропустили.')
     : say(`Ауыл изгнал: ${nameOf(e)}`, 'Ауылдан қуылды', role ? `Роль: <b>${roleName(role)}</b>.` : 'Роль останется тайной до конца игры.');
-  return out + (pub.win ? `<p class="hint">Игра окончена, сейчас покажем итоги.</p>` : '') +
+  return out + (pub.ex && pub.ex.ar ? `<p class="warn">Это был аруақ. Ночью его дух вернётся за тем, у чьей юрты горит свеча.</p>` : '') + (pub.win ? `<p class="hint">Игра окончена, сейчас покажем итоги.</p>` : '') +
     hostBar(`<div class="row"><button class="primary" data-act="h:next">${pub.win ? 'Итоги' : 'Наступает ночь ' + (pub.rd + 1)}</button></div>`);
 }
 function vEnd() {
-  const w = pub.win, T = { a: ['Ауыл жеңді', 'Ауыл победил', 'Вся барымта изгнана, табун в безопасности.'], m: ['Барымта жеңді', 'Победила барымта', 'Конокрады сравнялись с ауылом по числу и угнали табун.'], w: ['Қасқыр жеңді', 'Победил жалғыз қасқыр', 'Волк остался почти один в опустевшем ауле.'], x: ['Ешкім қалмады', 'Никто не выжил', 'Утром в ауле не осталось ни души.'] }[w] || ['', '', ''];
+  const w = pub.win, T = { o: ['Өрт жеңді', 'Победил өрт қоюшы', 'Аул сгорел, а поджигатель остался почти один.'], a: ['Ауыл жеңді', 'Ауыл победил', 'Вся барымта изгнана, табун в безопасности.'], m: ['Барымта жеңді', 'Победила барымта', 'Конокрады сравнялись с ауылом по числу и угнали табун.'], w: ['Қасқыр жеңді', 'Победил жалғыз қасқыр', 'Волк остался почти один в опустевшем ауле.'], x: ['Ешкім қалмады', 'Никто не выжил', 'Утром в ауле не осталось ни души.'] }[w] || ['', '', ''];
   const ko = seatsPub().map((p, i) => p[2] && p[3] === 'ko' ? i : -1).filter(i => i >= 0);
   return `<div class="kz" style="margin-top:10px">${T[0]}</div><h1 class="say win">${T[1]}</h1><p class="hint">${T[2]}</p>
     ${ko.length ? `<p class="hint"><b>${ko.map(nameOf).join(', ')}</b> — көшпенді дожил(а) до конца и тоже победил(а).</p>` : ''}
-    <section class="card"><h3>Кто был кем</h3><div class="roster">${seatsPub().map((p, i) => `<div class="${p[2] ? '' : 'out'}"><span><span class="dot" style="display:inline-block;background:${colOf(i)};margin-right:8px"></span>${esc(p[1])}${p[2] ? '' : ' · выбыл(а)'}</span><i>${p[3] ? `<span class="dot" style="background:${ROLES[p[3]].color}"></span>${ROLES[p[3]].name}` : ''}</i></div>`).join('')}</div></section>` + journalCard() +
+    ${(pub.aw || []).length ? `<p class="hint"><b>${pub.aw.map(nameOf).join(', ')}</b> — аруақ отомстил и тоже победил.</p>` : ''}
+    ${(pub.th || []).length ? `<p class="hint">Бывший ұры: <b>${pub.th.map(nameOf).join(', ')}</b>.</p>` : ''}
+    <section class="card"><h3>Кто был кем</h3><div class="roster">${seatsPub().map((p, i) => `<div class="${p[2] ? '' : 'out'}"><span><span class="dot" style="display:inline-block;background:${colOf(i)};margin-right:8px"></span>${esc(p[1])}${p[2] ? '' : ' · выбыл(а)'}</span><i>${p[3] ? `${medal(p[3])}${ROLES[p[3]].name}` : ''}</i></div>`).join('')}</div></section>` + journalCard() +
     (isHostView() ? `<div class="row"><button class="primary" data-act="h:again">Новая партия в этой комнате</button></div>` : `<p class="hint">Ждём, когда создатель начнёт новую партию.</p>`);
 }
 const STAGE_PH = ['roles', 'night', 'morning', 'day', 'vote', 'exile', 'end'];
@@ -1129,15 +1395,19 @@ function vRoom() {
 const MOON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3a9 9 0 1 0 6 15A8 8 0 0 1 15 3z" fill="#f6e7b8"/></svg>';
 const SUN = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="#ffd25c"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4M4 4l3 3M17 17l3 3M20 4l-3 3M7 17l-3 3" stroke="#ffd25c" stroke-width="2" stroke-linecap="round"/></svg>';
 function hudHtml() {
-  const rl = pub.rl || {}, order = ['m', 'cl', 'fr', 'em', 'iz', 'ku', 'ak', 'tr', 'sh', 'wo', 'ko', 'au'];
-  const icons = order.filter(k => rl[k]).map(k => `<span class="ri" title="${ROLES[k].name}" role="img" aria-label="${ROLES[k].name}${rl[k] > 1 ? ', ' + rl[k] : ''}">${icon(ROLES[k].icon, ROLES[k].color)}${rl[k] > 1 ? `<b>${rl[k]}</b>` : ''}</span>`).join('');
+  const rl = pub.rl || {}, order = ROLE_ORDER;
+  const icons = order.filter(k => rl[k]).map(k => `<span class="ri${ROLES[k].team === 'm' ? ' m' : ''}" title="${ROLES[k].name}" role="img" aria-label="${ROLES[k].name}${rl[k] > 1 ? ', ' + rl[k] : ''}">${icon(ROLES[k].icon, ROLES[k].color)}${rl[k] > 1 ? `<b>${rl[k]}</b>` : ''}</span>`).join('');
   const timed = ['night', 'day', 'vote'].includes(pub.ph), night = ['night', 'roles'].includes(pub.ph);
   const label = ['night', 'morning', 'day', 'vote', 'exile'].includes(pub.ph) ? PH[pub.ph] + ' ' + pub.rd : PH[pub.ph];
   return `<div class="rlist" aria-label="Роли в партии">${icons}</div>
-    <div class="clk${timed && pub.tl <= 10 ? ' low' : ''}" role="timer">${timed ? `<span>${clock(pub.tl || 0)}</span>` : ''}${night ? MOON : SUN}<small>${label}</small></div>
+    <div class="clk" id="clk" role="timer">${timed ? '<span id="clkT"></span>' : ''}<span class="cel">${night ? MOON : SUN}</span><small>${label}</small></div>
     <div class="hr"><span class="pill">${esc((L.code || '').toUpperCase())}</span><button class="ghost small danger" data-act="leave">${L.confirmLeave ? (L.host ? 'Закрыть?' : 'Точно?') : 'Выйти'}</button></div>`;
 }
 function chatHtml() {
+  if (pub.ph === 'night') {
+    const p = myPriv(), m = (p && p.nc) || [];
+    return m.length ? m.map(([i, t]) => `<div class="msg"><b style="color:${colOf(i)}">${nameOf(i)}</b><span>${esc(t)}</span></div>`).join('') : '<p class="hint">Здесь видят только свои. Договоритесь, к кому идти.</p>';
+  }
   const k = voteKey(), msgs = [...chatSeen.values()].filter(m => m.k === k).sort((a, b) => a.t - b.t).slice(-40);
   const body = msgs.map(m => { const i = seatsPub().findIndex(p => p[0] === m.pid); if (i < 0) return ''; return `<div class="msg"><b style="color:${colOf(i)}">${nameOf(i)}</b><span>${esc(m.txt)}</span></div>`; }).join('');
   return body || `<p class="hint">Пока тихо.${iAmAlive() ? ' Напишите, где вы были ночью и что узнали.' : ''}</p>`;
@@ -1145,11 +1415,11 @@ function chatHtml() {
 
 // ---------- home (a stable form, so typing is never interrupted) ----------
 function homeStatic() {
-  return `<h1 style="font-size:clamp(30px,6vw,46px);margin-top:12px">Мафия: Ауыл онлайн</h1>
-  <p class="hint">Ночью каждый решает, к чьей юрте пойти. Барымта идёт на набег, емші лечит, ізші идёт по следу, күзетші следит, ақсақал не выпускает из дома, қақпаншы ставит капканы. Днём чат и голосование у костра. Каждый играет со своего телефона.</p>
-  <section class="card"><label class="lb" for="nm">Ваше имя</label><input type="text" id="nm" maxlength="20" autocomplete="off" placeholder="Например, Айгерим"></section>
+  return `<header class="hero"><div class="sign"><small>Мафия: Ауыл</small><b>Мафия в ауыле<span class="yico">${yurtSvg('h', '#2c8a8f', false, false)}</span></b></div><span class="kids">${villagerArt(3, '#8b5a3c')}${villagerArt(2, '#b8423a')}</span><div class="tag"><b><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.6" fill="#f7ead2" stroke="#4a2a12" stroke-width="2"/><rect x="8.4" y="5" width="7.2" height="11.5" rx=".8" fill="#c9a26e"/><circle cx="12" cy="19" r="1.1" fill="#4a2a12"/></svg>Онлайн</b><small>каждый со своего телефона</small></div></header>
+  <p class="scroll">Барымта среди своих. Ночью — набеги и тайные ходы, днём — совет у костра. Каждый играет со своего телефона.</p>
+  <section class="card"><h3><label for="nm">Ваше имя</label></h3><input type="text" id="nm" maxlength="20" autocomplete="off" placeholder="Например, Айгерим"></section>
   <section class="card"><h3>Войти к друзьям</h3><div class="games" id="games" hidden></div><p class="hint" style="margin-top:0">Создатель комнаты присылает ссылку или называет код из 4 знаков.</p>
-    <form class="add" id="codef"><input type="text" id="code" maxlength="4" autocomplete="off" placeholder="Код комнаты" style="text-transform:uppercase"><button class="ghost" type="submit" id="joinc">Войти по коду</button></form></section>
+    <form class="add" id="codef"><input type="text" id="code" maxlength="4" autocomplete="off" placeholder="Код комнаты" style="text-transform:uppercase"><button class="ghost" type="submit" id="joinc">Войти</button></form></section>
   <div class="row"><button class="primary" id="create" data-act="create">Создать комнату</button></div>
   <p class="hint" id="status"></p>
   <details class="rules"><summary>Как играть</summary>
@@ -1191,32 +1461,45 @@ function render() {
   renderStage(!day);
 }
 function renderStage(night) {
-  if (L.sheetPh !== pub.ph) { L.sheetPh = pub.ph; L.sheetMin = false; }
+  if (L.sheetPh !== pub.ph || L.sheetRd !== pub.rd) {
+    const first = L.sheetPh === undefined;
+    L.sheetPh = pub.ph; L.sheetRd = pub.rd; L.sheetMin = false; $('sheet').scrollTop = 0;
+    // a ribbon drops over the aul when the phase changes
+    const BN = { roles: 'Раздача ролей', night: 'Ночь ' + pub.rd, morning: 'Таң атты', day: 'Совет у костра', vote: 'Голосование', exile: 'Итог дня', end: 'Итоги' };
+    if (!first && !reduceMotion && BN[pub.ph]) { const b = document.createElement('div'); b.className = 'banner' + (['night', 'roles'].includes(pub.ph) ? ' nt' : ''); b.textContent = BN[pub.ph]; $('sc').appendChild(b); setTimeout(() => b.remove(), 2300); }
+  }
   // on a wide screen the panel sits on the right, so the aul fits into the space left of it
   const sc = $('sc'), wide = matchMedia('(min-aspect-ratio: 5/4)').matches;
   scBox = { w: sc.clientWidth || 1, h: sc.clientHeight || 1 };
   const panel = wide && !L.sheetMin ? $('sheet').offsetWidth + 24 : 0;
   const v0 = JSON.stringify(VIEW);
-  const chatOn = ['day', 'vote'].includes(pub.ph);
-  computeView(Math.max(200, scBox.w - panel), wide ? $('hud').offsetHeight * .7 : 0, wide && chatOn ? Math.min(200, scBox.h * .3) : 0);
+  const pv = myPriv(), whisper = pub.ph === 'night' && iAmAlive() && pv && Array.isArray(pv.m);
+  const chatOn = ['day', 'vote'].includes(pub.ph) || !!whisper;
+  computeView(Math.max(200, scBox.w - panel), wide ? $('hud').offsetHeight + 12 : 0, wide && chatOn ? Math.min(200, scBox.h * .3) : 0);
   if (JSON.stringify(VIEW) !== v0) lastStage.obj = '';
-  setHtml($('scbg'), 'bg', sceneSvg(night));
-  if (setHtml($('scobj'), 'obj', sceneObjects(sceneOpts(), night))) animateWalker();
+  setHtml($('scbg'), 'bg', sceneSvg(night)); setHtml($('scnt'), 'nt', svgCache.nt || ''); sc.classList.toggle('nt', !!night);
+  const prevFigs = [...$('scobj').querySelectorAll('.chr')];
+  if (setHtml($('scobj'), 'obj', sceneObjects(sceneOpts(), night))) { animateWalker(); animateFigs(prevFigs); }
   setHtml($('hud'), 'hud', hudHtml());
+  const ct = $('clkT'), tm = ['night', 'day', 'vote'].includes(pub.ph); if (ct) { const t = clock(pub.tl || 0); if (ct.textContent !== t) ct.textContent = t; }
+  $('clk').classList.toggle('low', tm && pub.tl <= 10);
   setHtml($('sheetIn'), 'sheet', vRoom());
   $('sheet').classList.toggle('min', !!L.sheetMin);
   $('sheetT').textContent = L.sheetMin ? '▴ Показать панель' : '▾ Свернуть панель';
   $('sheetT').setAttribute('aria-expanded', L.sheetMin ? 'false' : 'true');
   $('chatbox').hidden = !chatOn;
+  const ch3 = $('chatbox').querySelector('h3'), cap = whisper ? 'Шёпот барымты' : 'Разговор у костра'; if (ch3.textContent !== cap) ch3.textContent = cap;
+  $('chatbox').classList.toggle('whisper', !!whisper);
   if (chatOn) { const lg = $('chatlog'); if (setHtml(lg, 'chat', chatHtml())) lg.scrollTop = lg.scrollHeight; $('chatf').hidden = !iAmAlive(); }
 }
 addEventListener('resize', () => { if (document.body.classList.contains('stage')) { lastStage.obj = ''; render(); } });
 
 // ---------- events ----------
 function sendAct(t) {
-  L.pick = { k: voteKey(), t }; render();
-  if (L.host && G) { const s = G.seats.find(q => q.pid === ME.pid); if (s) hostAct(s, { g: G.gid, r: G.rd, t }); }
-  enc(pub.pk, { g: pub.gid, r: pub.rd, t }).then(ct => myPresence({ act: ct })).catch(() => {});
+  const p = myPriv(), a = p && ROLES[p.r] && ROLES[p.r].base && myKind() !== 'kill' ? 1 : 0;
+  L.pick = { k: voteKey(), t, m: L.bmode }; render();
+  if (L.host && G) { const s = G.seats.find(q => q.pid === ME.pid); if (s) hostAct(s, { g: G.gid, r: G.rd, t, a }); }
+  enc(pub.pk, { g: pub.gid, r: pub.rd, t, a }).then(ct => myPresence({ act: ct })).catch(() => {});
 }
 function onClick(e) {
   const j = e.target.closest('[data-join]');
@@ -1241,6 +1524,8 @@ function onClick(e) {
   if (a === 'ready') { myPresence({ rdy: pub.gid }); render(); return; }
   if (a === 'sleep') { sendAct(-1); return; }
   if (a === 'hideko') { sendAct(-2); return; }
+  if (a === 'ignite') { sendAct(-3); return; }
+  if (a === 'bm:kill' || a === 'bm:role') { L.bmode = a === 'bm:role' ? 'role' : 'kill'; render(); return; }
   if (a === 'skip') { myPresence({ v: -1, vr: voteKey() }); render(); return; }
   if (a === 'pick' && i !== null && pub) {
     if (pub.ph === 'night') sendAct(i);
@@ -1267,7 +1552,16 @@ app.addEventListener('submit', e => {
 $('chatf').addEventListener('submit', e => {
   e.preventDefault();
   const inp = $('chatin'), txt = inp.value.replace(/\s+/g, ' ').trim().slice(0, 100);
-  if (!txt || !pub || !iAmAlive() || !['day', 'vote'].includes(pub.ph) || Date.now() - L.lastChat < 800) return;
+  if (!txt || !pub || !iAmAlive() || Date.now() - L.lastChat < 800) return;
+  if (pub.ph === 'night') {
+    const p = myPriv(); if (!p || !Array.isArray(p.m) || Date.now() - L.lastChat < 1300) return;
+    L.lastChat = Date.now(); inp.value = '';
+    const o = { g: pub.gid, r: pub.rd, txt: txt.slice(0, 80), n: (L.ncN = (L.ncN || 0) + 1) };
+    if (L.host && G) { const s = G.seats.find(q => q.pid === ME.pid); if (s) hostNc(s, o); }
+    else enc(pub.pk, o).then(ct => myPresence({ nc: ct })).catch(() => {});
+    return;
+  }
+  if (!['day', 'vote'].includes(pub.ph)) return;
   L.lastChat = Date.now();
   const k = voteKey();
   myPresence({ ch: [...(MYP.ch || []).filter(m => m[1] === k), [hostNow(), k, txt]].slice(L.host ? -2 : -3) });
@@ -1294,7 +1588,7 @@ async function start(data) {
     else enterRoom(cur.code, !!cur.host);
   } else {
     render();
-    if (L.invite && $('code')) { $('code').value = L.invite.toUpperCase(); if (ME.name.trim()) enterRoom(L.invite, false); else L.err = 'Вас пригласили в комнату ' + L.invite.toUpperCase() + '. Введите имя и нажмите «Войти по коду».'; render(); }
+    if (L.invite && $('code')) { $('code').value = L.invite.toUpperCase(); if (ME.name.trim()) enterRoom(L.invite, false); else L.err = 'Вас пригласили в комнату ' + L.invite.toUpperCase() + '. Введите имя и нажмите «Войти».'; render(); }
   }
 }
 if (window.__mockRoom) window.__dbg = { get G() { return G; }, get pub() { return pub; }, get priv() { return priv; } };
