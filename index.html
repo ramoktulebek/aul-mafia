@@ -269,6 +269,8 @@ body.stage #stage{display:grid;position:fixed;inset:0;grid-template-rows:auto au
 .lite2 .eyes,.lite2 .chr:not(.walk):not(.talk):not(.cheer) .fx>svg{animation:none!important}
 #rot{display:none}
 #chatT,#chatX{display:none}.fsb{padding:6px 9px}.fsb svg{width:18px;height:18px;display:block}
+.bots{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;margin-top:12px}.bots .t{font:900 17px/1.2 Rubik,sans-serif;margin-right:auto}.bots .t small{display:block;font:700 13px/1.3 Nunito,sans-serif;color:var(--mute)}
+.bt{font:800 .68em/1 Nunito,sans-serif;font-style:normal;opacity:.85;margin-left:.35em;vertical-align:.18em}
 button.chr:disabled{opacity:1;cursor:default}
 button.chr:not(:disabled):hover svg,button.chr:not(:disabled):focus-visible svg,.chr.sel svg{filter:drop-shadow(0 0 2px #fff3b0) drop-shadow(0 0 6px #ffcf3f)}
 .chr::before{content:'';position:absolute;left:-12%;right:-12%;bottom:0;height:13%;border-radius:50%;border:3px solid transparent;z-index:-1}
@@ -651,7 +653,7 @@ const iAmAlive = () => { const i = myIdx(); return i >= 0 && seatsPub()[i][2] ==
 const nameOf = i => { const p = seatsPub()[i]; return p ? esc(p[1]) : '—'; };
 const colOf = i => COLORS[((seatsPub()[i] || [])[4] | 0) % COLORS.length];
 const aliveIdx = () => seatsPub().map((p, i) => p[2] === 1 ? i : -1).filter(i => i >= 0);
-const presOf = pid => { if (pid === ME.pid && L.status === 'in') return { pid, ...MYP }; const p = peersNow.find(q => q.presence && q.presence.pid === pid); return p ? p.presence : null; };
+const presOf = pid => { if (isBotPid(pid)) { const i = seatsPub().findIndex(p => p[0] === pid); return i < 0 ? null : { pid, rdy: pub.gid, vr: voteKey(), v: (pub.bv || []).includes(i) ? -1 : null }; } if (pid === ME.pid && L.status === 'in') return { pid, ...MYP }; const p = peersNow.find(q => q.presence && q.presence.pid === pid); return p ? p.presence : null; };
 const online = pid => !!presOf(pid);
 const voteKey = () => pub ? pub.gid + ':' + pub.rd : '';
 const hostNow = () => Date.now() + (L.off || 0);
@@ -701,6 +703,10 @@ async function leaveRoom() {
 }
 function collectChat() {
   if (!pub) return;
+  for (const m of Array.isArray(pub.bc) ? pub.bc : []) {
+    const p = Array.isArray(m) && seatsPub()[m[0]]; if (!p || !isBotPid(p[0]) || !Number.isFinite(m[1])) continue;
+    const id = p[0] + ':' + m[1]; if (!chatSeen.has(id)) chatSeen.set(id, { pid: p[0], t: m[1], k: voteKey(), txt: botText(m[2], m[3]) });
+  }
   const k = voteKey(), srcs = peersNow.map(p => p.presence).filter(Boolean);
   srcs.push({ pid: ME.pid, ch: MYP.ch });
   for (const pr of srcs) {
@@ -740,7 +746,7 @@ function keepJournal(o) {
 // =====================================================================
 // HOST: the room creator's phone runs the game
 // =====================================================================
-const recMafia = n => n <= 5 ? 1 : n <= 8 ? 2 : n <= 11 ? 3 : 4;
+const recMafia = n => n <= 7 ? 1 : n <= 10 ? 2 : 3;
 const encCache = new Map(), seenAct = {}, seenNc = {}, P = {};
 function newGame(code) {
   return { v: 2, code, gid: rid(4), ph: 'lobby', rd: 1,
@@ -753,7 +759,7 @@ const on = k => !!G.set.roles[k];
 function validate() {
   const n = G.seats.length, m = mafiaN();
   const sp = m + AUL_OPT.filter(on).length + NEU_OPT.filter(on).length;
-  if (n < 4) return 'Нужно минимум 4 игрока в комнате.';
+  if (n < 4) return 'Нужно минимум 4 игрока. Позовите друзей или добавьте ботов.';
   if (m < BAR_OPT.filter(on).length) return 'Особых ролей барымты больше, чем барымташы: добавьте барымташы или выключите часть ролей.';
   if (m >= n - m) return 'Барымташы слишком много: их должно быть меньше половины.';
   if (sp > n) return 'Ролей больше, чем игроков: выключите часть ролей или позовите ещё друзей.';
@@ -778,10 +784,11 @@ function hostIngest() {
   const here = new Set();
   for (const p of peersNow) {
     const pr = p.presence || {};
-    if (typeof pr.pid !== 'string' || !/^[a-z0-9]{4,16}$/.test(pr.pid)) continue;
+    if (typeof pr.pid !== 'string' || !/^[a-z0-9]{4,16}$/.test(pr.pid) || isBotPid(pr.pid)) continue;
     here.add(pr.pid); P[pr.pid] = pr.pid === ME.pid ? { pid: ME.pid, ...MYP } : pr;
     const nm = String(pr.nm || '').replace(/\s+/g, ' ').trim().slice(0, 20) || 'Игрок';
     let s = G.seats.find(q => q.pid === pr.pid);
+    if (!s && G.ph === 'lobby' && G.seats.length >= 12) botDrop();   // a person takes a bot's place
     if (!s && G.ph === 'lobby' && G.seats.length < 12) { s = { pid: pr.pid, name: uniq(nm), pub: pr.pk, role: null, alive: true, col: freeColor() }; G.seats.push(s); changed = true; }
     if (!s) continue;
     if (G.ph === 'lobby' && s.name !== nm && s.name !== uniq(nm, s)) { s.name = uniq(nm, s); changed = true; }
@@ -797,7 +804,7 @@ function hostIngest() {
   }
   if (G.ph === 'lobby') {
     const before = G.seats.length;
-    G.seats = G.seats.filter(s => s.pid === ME.pid || here.has(s.pid));
+    G.seats = G.seats.filter(s => s.pid === ME.pid || isBot(s) || here.has(s.pid));
     if (G.seats.length !== before) changed = true;
   }
   if (changed) hostPublish();
@@ -941,7 +948,170 @@ function resolveVote() {
   G.adv = Date.now() + (G.win ? 15000 : 18000);
 }
 function startPhase(ph, secs) { G.ph = ph; G.tEnd = Date.now() + secs * 1000; G.tl = secs; G.acts = ph === 'night' ? {} : G.acts; if (ph === 'vote') G.vt = {}; hostPublish(); }
+// =====================================================================
+// BOTS: extra villagers run by the host. Each one knows only what a player
+// in its seat would know: its role, its own night notes, the chat, the graves
+// =====================================================================
+const isBotPid = pid => /^bot\d{1,2}$/.test(pid), isBot = s => isBotPid(s.pid);
+const BOT_NAMES = ['Аян', 'Жанар', 'Серік', 'Мади', 'Гүлім', 'Аслан', 'Айша', 'Досым', 'Бекзат', 'Алма', 'Ерке'];
+// lines are sent as a number and a seat, so they cost almost nothing on the wire; %t is a player's name
+const BOT_LINES = ['Кто что видел ночью?', 'Всю ночь сижу дома, ничего не знаю.', '%t, где вы были ночью?', 'Мне не нравится %t.', 'Голосуем: %t!', 'Знаю точно: %t из барымты!', '%t за ауыл, ручаюсь.',
+  '%t ночью у юрты погибшего, есть следы!', 'Да, %t ведёт себя странно.', 'Это не я! Я за ауыл.', 'Не торопитесь, можем изгнать своего.', 'Никто не погиб, повезло нам!', 'Жаль погибших. Найдём барымту.',
+  '%t, почему вы так думаете?', 'Пока не знаю, за кого голосовать.', 'По следам %t может быть из барымты.', 'Голосую как все.', 'Рано судить, слишком мало знаем.'];
+const botText = (tp, tg) => (BOT_LINES[tp] || '').replace('%t', (seatsPub()[tg] || [])[1] || '');
+const ACCUSE = { 3: .22, 4: .28, 5: 4, 7: 2.4, 8: .18, 15: .6 };
+const rnd = (a, b) => a + Math.random() * (b - a), oneOf = a => a[Math.floor(Math.random() * a.length)];
+let BS = { k: '' }, botBusy = false;
+function botAdd() {
+  if (G.seats.length >= 12) return;
+  let k = 1; while (G.seats.some(s => s.pid === 'bot' + k)) k++;
+  const free = BOT_NAMES.filter(n => !G.seats.some(s => s.name === n));
+  G.seats.push({ pid: 'bot' + k, name: uniq(oneOf(free.length ? free : BOT_NAMES)), role: null, alive: true, col: freeColor() });
+}
+function botDrop() { for (let i = G.seats.length - 1; i >= 0; i--) if (isBot(G.seats[i])) { G.seats.splice(i, 1); return true; } return false; }
+const susOf = (s, j) => ((G.bt.sus[s.pid] || {})[j]) || 0;
+function suspect(s, j, d) { const m = G.bt.sus[s.pid] = G.bt.sus[s.pid] || {}; m[j] = Math.max(-12, Math.min(12, (m[j] || 0) + d)); }
+const goodBots = () => aliveSeats().filter(s => isBot(s) && TEAM(s.role) === 'a');
+// what one player's words do to the others' opinions; people already distrusted are hardly believed
+function hearClaim(from, j, w) {
+  if (j === from || !G.seats[j]) return;
+  if (w > 0) G.bt.ac.push([from, j, G.rd]);
+  for (const s of goodBots()) { const i = G.seats.indexOf(s); if (i === from || i === j) continue; suspect(s, j, w * (susOf(s, from) > 1 ? .15 : susOf(s, from) < -1 ? 1.2 : .8)); }
+}
+function botLearn() {
+  const B = G.bt, mo = G.mo || {}, dead = mo.d || [];
+  for (const s of G.seats) if (isBot(s)) {
+    const me = G.seats.indexOf(s), info = B.info[s.pid] = [];
+    for (const n of G.notes[s.pid] || []) {
+      const [k, t, x] = n;
+      if (k === 'iv') { const bad = x.some(r => TEAM(r) === 'm'); suspect(s, t, bad ? .8 : -3); info.push(bad ? [15, t] : [6, t]); }
+      if (k === 'sr') { const bad = TEAM(x) === 'm'; suspect(s, t, bad ? 11 : -8); info.push([bad ? 5 : 6, t]); }
+      if (k === 'fw' && dead.includes(x)) { suspect(s, t, 5); info.push([7, t]); }
+      if (k === 'lk' && dead.includes(t)) for (const j of x) if (j !== me) { suspect(s, j, 4); info.push([7, j]); }
+      if (k === 'tc') for (const j of x) suspect(s, j, 1.2);
+      if (k === 'sv') suspect(s, t, -2.5);
+    }
+  }
+  if (mo.os) for (const s of goodBots()) suspect(s, mo.os[0], TEAM(mo.os[1]) === 'm' ? 11 : -6);
+}
+function botExileLearn() {
+  const e = G.ex ? G.ex.e : -1; if (e < 0 || !G.set.reveal) return;
+  const q = G.seats[e]; if (q.hidden) return;
+  const bad = TEAM(q.painted ? 'm' : q.role) !== 'a';
+  for (const [a, j] of G.bt.ac) if (j === e) for (const s of goodBots()) if (G.seats.indexOf(s) !== a) suspect(s, a, bad ? -1.5 : .8);
+}
+function botSpeak(i, tp, tg) {
+  const t = Math.max(Date.now(), (BS.lastT || 0) + 1); BS.lastT = t; BS.used.add(tp + ':' + tg);
+  G.bc = [...(G.bc || []), [i, t, tp, tg === undefined ? -1 : tg]].slice(-3);
+  if (ACCUSE[tp]) hearClaim(i, tg, ACCUSE[tp]); if (tp === 6) hearClaim(i, tg, -.9);
+  hostPublish();
+}
+function botLine(s) {
+  const i = G.seats.indexOf(s), al = aliveSeats().map(q => G.seats.indexOf(q)).filter(j => j !== i), dead = ((G.mo || {}).d || []).length > 0, out = [], r = Math.random();
+  if (!al.length) return null;
+  if (TEAM(s.role) === 'a') {
+    for (const x of G.bt.info[s.pid] || []) if (G.seats[x[1]].alive) out.push(x);
+    const top = al.slice().sort((a, b) => susOf(s, b) - susOf(s, a))[0], v = susOf(s, top);
+    if (v > 1.3) out.push([r < .6 ? 4 : 3, top]); else if (v > .35) out.push([r < .5 ? 3 : r < .8 ? 8 : 2, top]);
+  } else {
+    const prey = al.filter(j => TEAM(s.role) !== 'm' || TEAM(G.seats[j].role) !== 'm');
+    if (prey.length) { const heat = j => G.bt.ac.filter(a => a[1] === j && a[2] === G.rd).length, t = prey.slice().sort((a, b) => heat(b) + Math.random() - heat(a) - Math.random())[0]; if (r < .35) out.push([heat(t) ? 8 : 3, t]); else if (r < .5) out.push([2, t]); else if (r < .62) out.push([4, t]); else if (r < .64 && dead) out.push([7, t]); }
+  }
+  out.push([oneOf([0, 1, 10, 14, 17, dead ? 12 : 11, dead ? 12 : 11]), -1], [2, oneOf(al)]);
+  return out.find(x => !BS.used.has(x[0] + ':' + x[1])) || null;
+}
+// a person's message: who is named in it, and is it for or against them
+function botListen() {
+  const k = G.gid + ':' + G.rd;
+  for (const [id, m] of chatSeen) {
+    if (m.k !== k || isBotPid(m.pid) || BS.heard.has(id)) continue; BS.heard.add(id);
+    const from = G.seats.findIndex(q => q.pid === m.pid), txt = ' ' + m.txt.toLowerCase().replace(/ё/g, 'е') + ' '; if (from < 0 || !G.seats[from].alive) continue;
+    const named = G.seats.map((q, j) => j).filter(j => { const n = G.seats[j].name.toLowerCase().replace(/ё/g, 'е'), st = n.length > 4 ? n.slice(0, -1) : n; const p = txt.indexOf(st); return j !== from && G.seats[j].alive && p > 0 && !/[a-zа-яәіңғүұқөһ0-9]/.test(txt[p - 1]); });
+    const clear = /(^|\s)не\s*(он|она|барымт|мафи|голос|трог|надо|винов)|чист|свой|своя|хорош|невин|ручаюсь/.test(txt), ask = txt.includes('?'), blame = !clear && (/барымт|мафи|убийц|подозр|голос|изгон|выгон|вр[её]т|странн|против|винов|следы|был у|была у|ходил/.test(txt) || !ask);
+    const bots = aliveSeats().filter(isBot), at = Date.now() + rnd(1600, 3800);
+    for (const j of named) {
+      hearClaim(from, j, clear ? -.7 : blame ? .8 : .1);
+      if (isBot(G.seats[j]) && !clear) BS.q.push([at, j, blame ? (Math.random() < .6 ? 9 : 13) : 1, blame ? from : -1]);
+    }
+    const j = named[0], rep = oneOf(bots.filter(s => G.seats.indexOf(s) !== j));
+    if (rep && j !== undefined && blame && Math.random() < .65) { const ri = G.seats.indexOf(rep), mate = TEAM(rep.role) === 'm' && TEAM(G.seats[j].role) === 'm'; BS.q.push([at + rnd(1500, 3500), ri, mate || susOf(rep, j) < 0 ? 10 : 8, mate || susOf(rep, j) < 0 ? -1 : j]); }
+    else if (rep && !named.length && ask) BS.q.push([at, G.seats.indexOf(rep), oneOf([1, 14, 17]), -1]);
+  }
+}
+function botNight(s, now) {
+  const i = G.seats.indexOf(s), kd = isB(s) ? 'kill' : actKind(s), o = t => hostAct(s, { g: G.gid, r: G.rd, t }), al = aliveSeats().map(q => G.seats.indexOf(q)), rest = al.filter(j => j !== i);
+  const bySus = rest.slice().sort((a, b) => susOf(s, b) + Math.random() * 1.5 - susOf(s, a) - Math.random() * 1.5), cur = G.acts[s.pid];
+  if (kd === 'kill') {
+    const people = killers().filter(q => !isBot(q)), hp = people.map(q => G.acts[q.pid]).find(killAct);
+    if (hp !== undefined) { if (BS.hp !== hp) { BS.hp = hp; BS.hpT = now; } if (cur !== hp && now - BS.hpT > 900) o(hp); return; }
+    if (cur !== undefined || now < BS.at[s.pid]) return;
+    if (BS.kill === undefined || !G.seats[BS.kill].alive) { const prey = al.filter(j => TEAM(G.seats[j].role) !== 'm'), w = j => 1 + 2 * G.bt.ac.filter(a => a[0] === j && TEAM(G.seats[a[1]].role) === 'm').length; let r = Math.random() * prey.reduce((x, j) => x + w(j), 0); BS.kill = prey.find(j => (r -= w(j)) <= 0); if (BS.kill === undefined) BS.kill = prey[0]; if (people.length) hostNc(s, { g: G.gid, r: G.rd, txt: 'Предлагаю: ' + G.seats[BS.kill].name }); }
+    o(BS.kill); return;
+  }
+  if (cur !== undefined || now < BS.at[s.pid]) return;
+  let t = -1;
+  if (kd === 'heal') t = oneOf(Math.random() < .3 ? al : rest);
+  else if (kd === 'check') t = rest.filter(j => Math.abs(susOf(s, j)) < 2.5)[0] === undefined ? bySus[0] : oneOf(bySus.filter(j => Math.abs(susOf(s, j)) < 2.5).slice(0, 3));
+  else if (kd === 'watch' || kd === 'trap' || kd === 'candle') t = oneOf(rest);
+  else if (kd === 'keep' || kd === 'follow') t = bySus.find(j => j !== s.last);
+  else if (kd === 'seer' || kd === 'expose') t = G.rd > 1 && Math.random() < .6 ? bySus[0] : -1;
+  else if (kd === 'wkill') t = oneOf(rest);
+  else if (kd === 'steal') t = Math.random() < .6 ? oneOf(rest) : -1;
+  else if (kd === 'hide') t = s.ko > 0 && Math.random() < .5 ? -2 : -1;
+  else if (kd === 'frame') t = oneOf(rest.filter(j => TEAM(G.seats[j].role) !== 'm'));
+  else if (kd === 'oil') { const wet = (G.oil || []).filter(j => G.seats[j].alive), dry = rest.filter(j => !wet.includes(j)); t = !dry.length || wet.length >= Math.max(2, Math.floor(rest.length / 2)) ? -3 : oneOf(dry); }
+  o(t === undefined ? -1 : t); if (G.acts[s.pid] === undefined && now > BS.at[s.pid] + 2500) o(-1);
+}
+// everyone can count: if one more night without an exile hands the aul to the barymta, nobody may skip
+function lastChance() {
+  let m = Object.keys(G.rl).reduce((n, r) => n + (TEAM(r) === 'm' ? G.rl[r] : 0), 0);
+  for (const q of G.seats) if (!q.alive && G.set.reveal && !q.hidden && TEAM(q.role) === 'm') m--;
+  return m > 0 && m >= aliveSeats().length - 1 - m;
+}
+function botVote(s) {
+  const i = G.seats.indexOf(s), rest = aliveSeats().map(q => G.seats.indexOf(q)).filter(j => j !== i), ty = weightedTally(), lead = rest.slice().sort((a, b) => (ty[b] || 0) - (ty[a] || 0))[0], lv = ty[lead] || 0;
+  if (TEAM(s.role) === 'a') {
+    const sc = rest.map(j => [susOf(s, j) + Math.random() * .45, j]).sort((a, b) => b[0] - a[0])[0];
+    if (sc && sc[0] >= .85) return sc[1];
+    if (lastChance() && sc) return lv && susOf(s, lead) > -1.5 ? lead : sc[1];
+    return lv && susOf(s, lead) >= .3 ? lead : -1;
+  }
+  const mate = j => TEAM(s.role) === 'm' && TEAM(G.seats[j].role) === 'm', prey = rest.filter(j => !mate(j));
+  if (lv >= 2 && mate(lead) && Math.random() < .4) return lead;   // give a lost mate up to look honest
+  if (Math.random() < .4 && !lastChance()) return -1;   // too eager a vote gives the barymta away
+  const heat = j => (ty[j] || 0) * .6 + G.bt.ac.filter(a => a[1] === j && a[2] === G.rd).length + Math.random() * 1.2;
+  return prey.length ? prey.sort((a, b) => heat(b) - heat(a))[0] : -1;
+}
+function botTick() {
+  if (botBusy || !G || !G.seats.some(isBot)) return; botBusy = true;
+  try {
+    if (!G.bt || G.bt.g !== G.gid) G.bt = { g: G.gid, sus: {}, info: {}, ac: [], nr: 0, xr: 0 };
+    const now = Date.now(), k = [G.gid, G.rd, G.ph].join(), bots = aliveSeats().filter(isBot), watch = !aliveSeats().some(s => !isBot(s)), q = watch ? .3 : 1;
+    for (const s of G.seats) if (isBot(s)) P[s.pid] = { ...(P[s.pid] || {}), pid: s.pid, rdy: G.gid };
+    if (BS.k !== k) {
+      const keep = BS.rk === G.gid + G.rd; BS = { k, rk: G.gid + G.rd, at: {}, q: [], used: keep ? BS.used : new Set(), heard: keep ? BS.heard : new Set(), lastT: BS.lastT, gap: now };
+      if (G.ph === 'night') { G.bc = []; for (const s of bots) BS.at[s.pid] = now + rnd(3000, 10000) * q; }
+      if (G.ph === 'day') for (const s of bots) { BS.q.push([now + rnd(3500, 24000) * q, G.seats.indexOf(s)]); if (Math.random() < .55) BS.q.push([now + rnd(20000, 50000) * q, G.seats.indexOf(s)]); }
+      if (G.ph === 'vote') for (const s of bots) BS.at[s.pid] = now + rnd(3500, 17000) * q;
+      // nobody alive to talk to: the rest of the match goes quickly
+      if (watch && G.ph === 'day' && G.tEnd - now > 22000) G.tEnd = now + 22000;
+    }
+    if (G.ph === 'morning' && G.bt.nr !== G.rd) { G.bt.nr = G.rd; botLearn(); }
+    if (G.ph === 'exile' && G.bt.xr !== G.rd) { G.bt.xr = G.rd; botExileLearn(); }
+    if (G.ph === 'night') for (const s of bots) { if (G.ph === 'night') botNight(s, now); }
+    if (G.ph === 'day' || G.ph === 'vote') {
+      botListen();
+      BS.q.sort((a, b) => a[0] - b[0]);
+      if (BS.q.length && BS.q[0][0] <= now && now - BS.gap > 2300 * q) {
+        const [, i, tp, tg] = BS.q.shift(), s = G.seats[i];
+        if (s && s.alive) { const l = tp === undefined ? botLine(s) : [tp, tg]; if (l && (l[1] < 0 || (G.seats[l[1]] && G.seats[l[1]].alive))) { BS.gap = now; botSpeak(i, l[0], l[1]); } }
+      }
+    }
+    if (G.ph === 'vote') for (const s of bots) { const p = P[s.pid], vk = G.gid + ':' + G.rd; if (now >= BS.at[s.pid] && p.vr !== vk) { p.v = botVote(s); p.vr = vk; hostPublish(); if (p.v >= 0 && Math.random() < .3) BS.q.push([now + 500, G.seats.indexOf(s), TEAM(s.role) === 'a' && susOf(s, p.v) < 1 ? 16 : 4, p.v]); } }
+  } finally { botBusy = false; }
+}
 function hostTick() {
+  if (G && L.status === 'in') botTick();
   if (!G || L.status !== 'in') return;
   const now = Date.now(), al = aliveSeats();
   let ch = false;
@@ -989,7 +1159,10 @@ const HA = {
   t30() { G.tEnd += 30000; },
   toVote() { if (G.ph !== 'day') return; if (G.rd === 1 && G.set.d1) { G.rd++; startPhase('night', G.set.night); } else startPhase('vote', 45); },
   vote() { if (G.ph === 'vote') resolveVote(); },
-  again() { G.seats = G.seats.filter(s => s.pid === ME.pid || online(s.pid)); G.seats.forEach(s => Object.assign(s, { role: null, alive: true, hidden: false, xl: 0 })); Object.assign(G, { ph: 'lobby', gid: rid(4), win: null, mo: null, ex: null, rl: {} }); },
+  again() { G.seats = G.seats.filter(s => s.pid === ME.pid || isBot(s) || online(s.pid)); G.seats.forEach(s => Object.assign(s, { role: null, alive: true, hidden: false, xl: 0 })); Object.assign(G, { ph: 'lobby', gid: rid(4), win: null, mo: null, ex: null, rl: {} }); },
+  'b+'() { if (G.ph === 'lobby') botAdd(); },
+  'b-'() { if (G.ph === 'lobby') botDrop(); },
+  bfill() { if (G.ph === 'lobby') while (G.seats.length < 8) botAdd(); },
   'm-'() { G.set.mafia = Math.max(1, mafiaN() - 1); },
   'm+'() { G.set.mafia = Math.min(Math.max(1, G.seats.length - 1), mafiaN() + 1); }
 };
@@ -1027,6 +1200,8 @@ async function doPublish() {
     aw: G.arWin && G.arWin.length ? G.arWin : undefined, th: G.ph === 'end' ? G.seats.map((q, j) => q.thief ? j : -1).filter(j => j >= 0) : undefined,
     nd: G.ph === 'vote' && G.set.maj ? Math.floor(al.length / 2) + 1 : undefined, d1: G.ph === 'day' && G.rd === 1 && G.set.d1 ? 1 : undefined,
     na: G.ph === 'night' ? al.filter(s => G.acts[s.pid] !== undefined).length : undefined,
+    bc: (G.ph === 'day' || G.ph === 'vote') && G.bc && G.bc.length ? G.bc : undefined,
+    bv: G.ph === 'vote' ? G.seats.map((s, j) => isBot(s) && s.alive && P[s.pid] && P[s.pid].vr === G.gid + ':' + G.rd ? j : -1).filter(j => j >= 0) : undefined,
     mw: G.ph === 'night' && al.every(s => G.acts[s.pid] !== undefined) && !nightReady() ? 1 : undefined, pv: {}
   };
   for (let i = 0; i < G.seats.length; i++) {
@@ -1394,6 +1569,80 @@ function villagerArt(c, col, dead) {
     <g class="vm">${mouth}</g>${h.lashes && !h.small ? `<path d="M9.4 20.8v1.6M30.6 20.8v1.6" stroke="${G}" stroke-width=".9"/><circle cx="9.4" cy="23" r=".8" fill="#e8513a"/><circle cx="30.6" cy="23" r=".8" fill="#e8513a"/>` : ''}${h.front}</g></svg>`;
 }
 // =====================================================================
+// SOUND: everything is synthesised here, no files to load.
+// At night every phone plays the same things, so the sound never tells who has a move
+// =====================================================================
+const SND = (() => {
+  let ac = null, out = null, meter = null, fire = null, wind = null, noise = null, mode = '', on = store.get('snd') !== 0, lastStep = 0; const strings = new Map(), log = [];
+  const live = () => on && ac && ac.state === 'running' && !document.hidden, T = () => ac.currentTime;
+  const loop = (sec, f) => { const b = ac.createBuffer(1, Math.floor(ac.sampleRate * sec), ac.sampleRate); f(b.getChannelData(0), ac.sampleRate); return b; };
+  function init() {
+    const C = window.AudioContext || window.webkitAudioContext; if (!C) return false;
+    ac = new C(); out = ac.createGain(); out.gain.value = .8; const cp = ac.createDynamicsCompressor(); cp.threshold.value = -16; cp.ratio.value = 5; meter = ac.createAnalyser(); meter.fftSize = 2048; out.connect(cp); cp.connect(meter); meter.connect(ac.destination);
+    noise = loop(2, d => { for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; });
+    const amb = (buf, type, f) => { const s = ac.createBufferSource(), fl = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = buf; s.loop = true; fl.type = type; fl.frequency.value = f; g.gain.value = 0; s.connect(fl); fl.connect(g); g.connect(out); s.start(); return { g, fl }; };
+    // a campfire: a soft rumble with sharp little cracks
+    fire = amb(loop(5, (d, sr) => { let lp = 0; for (let i = 0; i < d.length; i++) { lp += (Math.random() * 2 - 1 - lp) * .03; d[i] = lp * .7; } for (let n = 0; n < 46; n++) { const at = Math.floor(Math.random() * (d.length - 2200)), a = .15 + Math.random() * .6, l = 60 + Math.random() * 900; for (let i = 0; i < l * 2; i++) d[at + i] += (Math.random() * 2 - 1) * a * Math.exp(-i / l * 3); } }), 'lowpass', 5200);
+    wind = amb(noise, 'bandpass', 380); wind.fl.Q.value = .7; const lfo = ac.createOscillator(), lg = ac.createGain(); lfo.frequency.value = .11; lg.gain.value = 190; lfo.connect(lg); lg.connect(wind.fl.frequency); lfo.start();
+    return true;
+  }
+  function env(g, t, v, a, d) { g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(Math.max(.0002, v), t + a); g.gain.exponentialRampToValueAtTime(.0001, t + a + d); }
+  function tone(f, t, d, v, type = 'sine', to = 0, a = .008, lp = 0) { const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); if (to) o.frequency.exponentialRampToValueAtTime(to, t + d); env(g, t, v, a, d); if (lp) { const q = ac.createBiquadFilter(); q.type = 'lowpass'; q.frequency.value = lp; o.connect(q); q.connect(g); } else o.connect(g); g.connect(out); o.start(t); o.stop(t + a + d + .05); return o; }
+  function hiss(t, d, v, type, f, to = 0, q = 1, a = .005) { const s = ac.createBufferSource(), fl = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = noise; s.loop = true; fl.type = type; fl.Q.value = q; fl.frequency.setValueAtTime(f, t); if (to) fl.frequency.exponentialRampToValueAtTime(to, t + a + d); env(g, t, v, a, d); s.connect(fl); fl.connect(g); g.connect(out); s.start(t, Math.random()); s.stop(t + a + d + .05); }
+  // a dombra string: a burst of noise going round a short delay line until it dies away
+  function string(f) {
+    const key = Math.round(f * 4); if (strings.has(key)) return strings.get(key);
+    const b = loop(1.5, (d, sr) => { const N = Math.round(sr / f), r = new Float32Array(N); let p = 0; for (let i = 0; i < N; i++) { p = p * .45 + (Math.random() * 2 - 1) * .55; r[i] = p; } for (let i = 0, k = 0; i < d.length; i++) { const n = (k + 1) % N; d[i] = r[k]; r[k] = (r[k] * .52 + r[n] * .48) * .9965; k = n; } });
+    strings.set(key, b); return b;
+  }
+  function pluck(f, t, v = .5) { for (const [k, w, dt] of [[1, 1, 0], [1.004, .6, .006]]) { const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = string(f); s.playbackRate.value = k; g.gain.value = v * w; s.connect(g); g.connect(out); s.start(t + dt); } hiss(t, .02, v * .12, 'highpass', 2500); }
+  const N = s => 440 * 2 ** ((s - 69) / 12);
+  const tune = (seq, bt, v) => { let t = T() + .05; for (const [n, l] of seq) { for (const m of [].concat(n)) if (m) pluck(N(m), t, v); t += l * bt; } };
+  const kobyz = (notes, v = .13) => { let t = T() + .02; for (const [n, d] of notes) { for (const k of [1, 1.006]) { const o = tone(N(n), t, d, v, 'sawtooth', 0, .18, 900); o.detune.setValueAtTime(-60, t); o.detune.linearRampToValueAtTime(0, t + .25); } t += d * .8; } };
+  const drum = (t, v = .7) => { tone(130, t, .28, v, 'sine', 48, .003); hiss(t, .05, v * .3, 'lowpass', 900); };
+  const S = {
+    step() { const n = performance.now(); if (n - lastStep < 70) return; lastStep = n; hiss(T(), .045, .22 + Math.random() * .1, 'bandpass', 420 + Math.random() * 380, 0, 1.2); },
+    door() { const t = T(); tone(310, t, .22, .09, 'sawtooth', 190, .03, 1200); hiss(t + .16, .07, .45, 'lowpass', 500); },
+    click() { const t = T(); tone(720, t, .05, .1, 'triangle', 420); hiss(t, .02, .06, 'highpass', 1800); },
+    pop() { tone(300, T(), .12, .2, 'triangle', 660); },
+    tick() { tone(1150, T(), .04, .1, 'square', 0, .002, 2400); },
+    card() { const t = T(); hiss(t, .24, .16, 'bandpass', 500, 3200, .9, .05); pluck(N(62), t + .2, .3); pluck(N(69), t + .28, .3); },
+    // speech without words: each villager has a voice of their own
+    talk(seed, len) { const t = T(), b = [118, 196, 150, 224, 134, 252, 170, 210, 142, 240, 160, 186][seed % 12], n = Math.max(3, Math.min(11, Math.round(len / 3.2))); for (let i = 0; i < n; i++) { const at = t + i * .092 + Math.random() * .02, f = b * (1 + (Math.random() - .5) * .3), o = ac.createOscillator(), q = ac.createBiquadFilter(), g = ac.createGain(); o.type = 'sawtooth'; o.frequency.setValueAtTime(f, at); o.frequency.linearRampToValueAtTime(f * (i === n - 1 ? .8 : 1.06), at + .08); q.type = 'bandpass'; q.Q.value = 3.2; q.frequency.value = [700, 480, 1000, 620, 1350][Math.floor(Math.random() * 5)]; env(g, at, .6, .012, .07); o.connect(q); q.connect(g); g.connect(out); o.start(at); o.stop(at + .12); } },
+    sneak() { const t = T(); for (let i = 0; i < 3; i++) { tone(62, t + i * .85, .16, .42, 'sine', 46); tone(56, t + i * .85 + .24, .18, .3, 'sine', 42); } kobyz([[38, 2.6]], .07); },
+    raid() { const t = T(); hiss(t, .5, .2, 'bandpass', 700, 2200, 1.4, .08); hiss(t + .5, 1.7, .5, 'lowpass', 2600, 260, .7, .03); tone(92, t + .5, .7, .65, 'sine', 34, .004); for (let i = 0; i < 9; i++) hiss(t + .6 + Math.random() * 1.3, .03, .2 * Math.random() + .06, 'highpass', 1500); },
+    rooster() { const t = T() + .1; for (const [a, d, f, g] of [[0, .13, 560, 720], [.17, .12, 680, 760], [.32, .2, 760, 900], [.56, .7, 960, 560]]) tone(f, t + a, d, .1, 'sawtooth', g, .02, 2600); },
+    crowd(good) { const t = T(); for (let i = 0; i < 9; i++) { const f = 130 + Math.random() * 170; tone(f, t + Math.random() * .25, good ? .5 : .8, .08, 'sawtooth', f * (good ? 1.35 : .72), .07, 1100); } },
+    drums() { const t = T() + .05; for (const [a, v] of [[0, .7], [.34, .45], [.5, .45], [.68, .75]]) drum(t + a, v); },
+    roll() { const t = T() + .05; for (let i = 0; i < 16; i++) drum(t + i * .085, .2 + i * .035); drum(t + 1.55, .85); },
+    exile() { kobyz([[62, .8], [60, .8], [57, 1.1], [50, 1.7]], .1); },
+    strum() { const t = T() + .05; [50, 57, 62, 69].forEach((n, i) => pluck(N(n), t + i * .035, .27)); [62, 65, 69].forEach((n, i) => pluck(N(n), t + .42 + i * .16, .27)); },
+    dusk() { kobyz([[50, 1.4], [53, 1.1], [45, 2.3]], .1); },
+    win() { const q = [[[50, 62], 1], [69, .5], [69, .5], [[57, 72], 1], [69, .5], [67, .5], [[50, 65], 1], [67, .5], [69, .5], [[57, 69], 1], [62, 1]]; tune([...q, ...q.slice(0, 8), [[50, 57, 62, 74], 3]], .19, .34); [0, .76, 1.52, 2.28, 2.66].forEach(a => drum(T() + .05 + a, .4)); },
+    lose() { tune([[[50, 65], 1.6], [64, .8], [62, 1.6], [60, .8], [[45, 57], 1.6], [58, .8], [[50, 57], 3]], .3, .24); }
+  };
+  // now and then something stirs in the steppe
+  const birds = () => { const t = T(), f = 2300 + Math.random() * 1500; for (let i = 0; i < 2 + Math.random() * 4; i++) tone(f, t + i * .13, .07, .035, 'sine', f * (Math.random() < .5 ? 1.25 : .8), .012); };
+  const sheep = () => { const o = tone(330 + Math.random() * 90, T(), .55, .045, 'sawtooth', 280, .05, 1300), l = ac.createOscillator(), g = ac.createGain(); l.frequency.value = 17; g.gain.value = 34; l.connect(g); g.connect(o.frequency); l.start(); l.stop(T() + .8); };
+  const cricket = () => { const t = T(); for (let j = 0; j < 3; j++) for (let i = 0; i < 4; i++) tone(4300, t + j * .3 + i * .032, .018, .022, 'sine', 0, .004); };
+  const owl = () => { const t = T(); tone(395, t, .2, .06, 'sine', 370, .05); tone(385, t + .4, .5, .06, 'sine', 340, .06); };
+  const howl = () => { tone(290, T(), 1.9, .035, 'triangle', 430, .5, 900); };
+  function around() { setTimeout(around, 2600 + Math.random() * 5200); if (!live() || !mode) return; const r = Math.random(); if (mode === 'day') (r < .72 ? birds : sheep)(); else (r < .7 ? cricket : r < .9 ? owl : howl)(); }
+  function level() { if (!ac) return; const t = T(), s = (g, v) => g.gain.setTargetAtTime(on && mode ? v : 0, t, .8); s(fire.g, mode === 'night' ? .3 : .17); s(wind.g, mode === 'night' ? .055 : .025); }
+  function unlock() { if (!on) return; if (!ac) { try { if (!init()) return; } catch (e) { ac = null; return; } around(); level(); } if (ac.state !== 'running') ac.resume().then(level, () => {}); }
+  addEventListener('pointerdown', unlock, true); addEventListener('keydown', unlock, true); addEventListener('touchend', unlock, true);
+  document.addEventListener('visibilitychange', () => { if (!ac) return; if (document.hidden) ac.suspend().catch(() => {}); else if (on) ac.resume().catch(() => {}); });
+  return {
+    play(k, ...a) { if (window.__mockRoom) log.push(k); if (!live()) return; try { S[k](...a); } catch (e) { console.warn('sound', k, e && e.message); } },
+    mood(m) { if (m !== mode) { mode = m; level(); } },
+    vib(p) { if (on && !document.hidden && navigator.vibrate) try { navigator.vibrate(p); } catch (e) {} },
+    toggle() { on = !on; store.set('snd', on ? null : 0); if (on) unlock(); else if (ac) ac.suspend().catch(() => {}); level(); },
+    get on() { return on; }, log, names: Object.keys(S), unlock,
+    peak() { if (!meter) return -1; const d = new Float32Array(2048); meter.getFloatTimeDomainData(d); return Math.max(...d.map(Math.abs)); }, get state() { return ac ? ac.state : 'none'; }
+  };
+})();
+const sndBtn = () => `<button class="ghost small fsb" data-act="snd" aria-pressed="${SND.on}" aria-label="${SND.on ? 'Выключить звук' : 'Включить звук'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5v5h4l5 4.5V5L7 9.5z" fill="currentColor"/>${SND.on ? '<path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.2a8.5 8.5 0 0 1 0 11.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>' : '<path d="M15.5 9.5l5 5M20.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>'}</svg></button>`;
+// =====================================================================
 // ACTORS: every villager is one lasting figure that walks, talks and points
 // =====================================================================
 const shadowArt = () => `<svg viewBox="0 -6 40 64" aria-hidden="true"><ellipse cx="20" cy="55.6" rx="13" ry="2.8" fill="#000" opacity=".35"/>
@@ -1467,11 +1716,12 @@ function step(t) {
       if (d <= left) { a.x = q.x; a.y = q.y; left -= d; a.path.shift(); } else { a.x += dx * left / d; a.y += dy * left / d; left = 0; }
     }
     place(a);
+    if (a.key !== 'w' && (a.stp = (a.stp || 0) + dt) > .23) { a.stp = 0; SND.play('step'); }   // your own night walk stays silent
     if (a.path.length) any = true; else { a.el.classList.remove('walk'); const f = a.done; a.done = null; if (f) f(true); }
   }
   if (any || [...actors.values()].some(a => a.path.length)) requestAnimationFrame(step); else rafOn = false;
 }
-function openDoor(i, ms = 900) { const y = yEls[i]; if (!y) return; y.el.classList.add('open'); clearTimeout(y.dt); y.dt = setTimeout(() => y.el.classList.remove('open'), ms); }
+function openDoor(i, ms = 900, quiet) { const y = yEls[i]; if (!y) return; if (!quiet) SND.play('door'); y.el.classList.add('open'); clearTimeout(y.dt); y.dt = setTimeout(() => y.el.classList.remove('open'), ms); }
 function cam(x, y, z = 1) {
   const c = $('cam'); if (z === 1) { c.style.transform = ''; return; }
   const p = toPx(x, y), W = scBox.w, H = scBox.h, tx = Math.min(0, Math.max(W * (1 - z), W / 2 - p.l * z)), ty = Math.min(0, Math.max(H * (1 - z), H * .56 - p.t * z));
@@ -1543,7 +1793,7 @@ async function raid(i, live) {
   const from = { x: y.x + sx * 27, y: y.y + 5 }, to = { x: y.x + sx * 12.5, y: y.y + 3.4 };
   const s = mkActor('s' + i, shadowArt(), from); s.el.classList.add('shade'); s.zz = 30; place(s);
   s.el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500 }); s.el.classList.add('sneak');
-  await walk(s, [to], 11); if (!live()) return rmActor(s);
+  SND.play('sneak'); await walk(s, [to], 11); if (!live()) return rmActor(s);
   turn(s, -sx); await pause(260); if (!live()) return rmActor(s);
   pose(s, 'throw'); await pause(230);
   const a = toPx(to.x - sx * 3, to.y - 12), b = toPx(y.x, y.y - 9), t = document.createElement('i'); t.className = 'torch'; $('scobj').appendChild(t);
@@ -1551,6 +1801,7 @@ async function raid(i, live) {
   s.el.classList.add('empty');
   await t.animate([{ transform: `translate(${a.l}px,${a.t}px) rotate(0)` }, { transform: `translate(${(a.l + b.l) / 2}px,${Math.min(a.t, b.t) - 9 * VIEW.s}px) rotate(${-sx * 200}deg)`, offset: .5 }, { transform: `translate(${b.l}px,${b.t}px) rotate(${-sx * 420}deg)` }], { duration: 520, easing: 'linear' }).finished.catch(() => {});
   t.remove(); if (!live()) return rmActor(s);
+  SND.play('raid'); SND.vib([90, 40, 160]);
   const Y = yEls[i]; if (Y) { Y.el.classList.add('burn'); Y.v.insertAdjacentHTML('beforeend', flamesArt); }
   $('cam').animate([{ translate: '0 0' }, { translate: '5px -4px' }, { translate: '-5px 3px' }, { translate: '3px 2px' }, { translate: '0 0' }], { duration: 380 });
   puffAt(y.x, y.y - 8, 12, '#ffb04a'); pose(s, ''); s.el.classList.remove('sneak');
@@ -1567,19 +1818,21 @@ async function sceneMorning(live, dead) {
   else await pause(500);
   if (!live()) return;
   await pause(dead.length ? 450 : 0); if (!live()) return;
-  endCine(); banner('morning'); render();
+  endCine(); banner('morning'); SND.play('rooster'); render();
   await gather(live, true); if (!live()) return;
   for (const a of actors.values()) if (typeof a.key === 'number') { if (dead.length) pose(a, 'sad', 2600); else pose(a, 'cheer', 1900); }
+  SND.play('crowd', !dead.length); if (dead.includes(myIdx())) SND.vib([300, 120, 300]);
 }
 async function sceneExile(live, e) {
   const list = () => [...actors.values()].filter(a => typeof a.key === 'number');
   if (e < 0) { await pause(700); if (!live()) return; endCine(); render(); list().forEach((a, j) => setTimeout(() => pose(a, 'shrug', 1500), j * 60)); return; }
   const x = actors.get(e); if (!x) { endCine(); render(); return; }
-  cam(x.x, x.y - 4, 1.4); await pause(600); if (!live()) return;
+  SND.play('roll'); cam(x.x, x.y - 4, 1.4); await pause(600); if (!live()) return;
   list().forEach((a, j) => { if (a === x) return; setTimeout(() => { if (live()) { turn(a, x.x > a.x ? 1 : -1); pose(a, 'point'); } }, j * 90); });
   await pause(650); if (!live()) return; pose(x, 'shock', 700); await pause(1100); if (!live()) return;
   const r = seatsPub()[e][3]; if (r) { const p = document.createElement('span'); p.className = 'rpop'; p.innerHTML = r === '?' ? '<b>Роль скрыта</b>' : `${medal(r)}<b>${ROLES[r].name}</b>`; x.el.appendChild(p); }
-  CINE.tease = ''; render(); await pause(1300); if (!live()) return;
+  SND.play('crowd', false); CINE.tease = ''; render(); await pause(1300); if (!live()) return;
+  SND.play('exile');
   cam(); caption(''); pose(x, ''); x.el.classList.add('exiled'); x.leaving = true;
   const left = x.x < FX, gone = walk(x, [...route(x, left ? { x: 55, y: 61 } : { x: 105, y: 61 }), left ? { x: 47, y: 80 } : { x: 116, y: 82 }, left ? { x: 43, y: 104 } : { x: 121, y: 104 }], 17);
   await pause(900); if (live()) list().forEach(a => { if (a !== x) pose(a, 'wave', 1500); });
@@ -1596,6 +1849,10 @@ function skipCine() {
 function direct(prev) {
   const tk = ++DIR, live = () => tk === DIR && document.body.classList.contains('stage'), ph = pub.ph, quick = prev === undefined || reduceMotion || document.hidden;
   endCine();
+  if (prev !== undefined) {
+    if (ph === 'roles') SND.play('strum'); else if (ph === 'night') { SND.play('dusk'); SND.vib(60); } else if (ph === 'day') { SND.play('strum'); SND.vib(50); } else if (ph === 'vote') { SND.play('drums'); SND.vib([80, 60, 80]); }
+    else if (ph === 'end') SND.play(myIdx() < 0 || castNow().includes(myIdx()) ? 'win' : 'lose'); else if (quick) SND.play(ph === 'morning' ? 'rooster' : 'roll');
+  }
   for (const a of [...actors.values()]) { pose(a, ''); if (typeof a.key !== 'number') rmActor(a); else if (a.leaving) { if (castNow().includes(a.key)) { a.leaving = false; a.el.classList.remove('gone', 'exiled'); } else if (ph !== 'night') rmActor(a); } }
   $('scobj').querySelectorAll('.torch,.rpop').forEach(x => x.remove());
   if (quick) { for (const a of [...actors.values()]) rmActor(a); if (ph === 'end') setTimeout(() => { if (live()) for (const a of actors.values()) pose(a, 'cheer'); }, 60); return; }
@@ -1621,7 +1878,7 @@ function direct(prev) {
 function setIf(o, k, v, f) { if (o[k] !== v) { const was = o[k]; o[k] = v; f(v, was); } }
 function pop(el) { if (el.animate && !reduceMotion) el.animate([{ transform: 'scale(.3)' }, { transform: 'scale(1.5)' }, { transform: 'scale(1)' }], { duration: 380, easing: 'cubic-bezier(.3,1.6,.5,1)' }); }
 function badge(o, host, v) {
-  setIf(o, 'vc', v || '', (x, was) => { let b = host.querySelector(':scope>.vc'); if (!x) { if (b) b.remove(); return; } if (!b) { b = document.createElement('span'); b.className = 'vc'; host.appendChild(b); } b.textContent = x; pop(b); if (+x > +(was || 0) && o.key !== undefined && !o.pose) pose(o, 'shock', 600); });
+  setIf(o, 'vc', v || '', (x, was) => { let b = host.querySelector(':scope>.vc'); if (!x) { if (b) b.remove(); return; } if (!b) { b = document.createElement('span'); b.className = 'vc'; host.appendChild(b); } b.textContent = x; pop(b); if (+x > +(was || 0) && pub.ph === 'vote') SND.play('pop'); if (+x > +(was || 0) && o.key !== undefined && !o.pose) pose(o, 'shock', 600); });
 }
 function syncStage(o, night) {
   const box = $('scobj'), pl = seatsPub(), n = pl.length, me = myIdx(), u = VIEW.s, big = n <= 8;
@@ -1635,7 +1892,7 @@ function syncStage(o, night) {
     const c = y.el.classList; c.toggle('me', i === me); c.toggle('dead', dead); c.toggle('sel', !dead && !o.pickChars && o.sel === i); c.toggle('off', !!(o.pick && !o.pickChars && f.dis && !dead));
     const sub = dead ? (p[3] ? (p[3] === '?' ? 'роль скрыта' : ROLES[p[3]].name) : gone ? 'изгнан(а)' : 'выбыл(а)') : (f.sub || '');
     setIf(y, 'art', [colOf(i), dead, gone].join(), () => { y.v.innerHTML = gone ? frameSvg(i) : yurtSvg(i, colOf(i), dead, night); });
-    setIf(y, 'lab', `${esc(p[1])}${i === me && yw > 90 ? ' · вы' : ''}${dead && sub ? `<small>${esc(sub)}</small>` : ''}`, v => { y.nm.innerHTML = v; });
+    setIf(y, 'lab', `${esc(p[1])}${isBotPid(p[0]) ? '<i class="bt">бот</i>' : ''}${i === me && yw > 90 ? ' · вы' : ''}${dead && sub ? `<small>${esc(sub)}</small>` : ''}`, v => { y.nm.innerHTML = v; });
     setIf(y, 'subt', !dead && sub ? (f.red ? '!' : '.') + sub : '', v => { if (y.sb) y.sb.remove(); y.sb = null; if (v) { y.sb = document.createElement('span'); y.sb.className = 'sb' + (v[0] === '!' ? ' r' : ''); y.sb.textContent = v.slice(1); y.el.appendChild(y.sb); } });
     badge(y, y.el, o.pickChars ? '' : f.badge);
     y.el.disabled = !!(f.dis || dead);
@@ -1655,7 +1912,7 @@ function syncStage(o, night) {
     setIf(a, 'aria', pl[i][1], v => a.el.setAttribute('aria-label', v));
     a.el.classList.toggle('sel', !!(o.pickChars && o.sel === i));
     badge(a, a.el, o.pickChars ? (o.pick(i).badge || '') : '');
-    setIf(a, 'bub', m ? m.txt.slice(0, 40) : '', v => { const b = a.el.querySelector('.bub'); if (b) b.remove(); if (v) a.el.insertAdjacentHTML('beforeend', `<span class="bub">${esc(v)}</span>`); });
+    setIf(a, 'bub', m ? m.txt.slice(0, 40) : '', v => { const b = a.el.querySelector('.bub'); if (b) b.remove(); if (v) { a.el.insertAdjacentHTML('beforeend', `<span class="bub">${esc(v)}</span>`); SND.play('talk', pl[i][4] | 0, v.length); } });
     if (CINE.on || a.path.length || a.leaving) continue;
     if (sa && sa !== a) { a.el.style.setProperty('--lx', Math.sign(sa.x - a.x) * a.face * .9 + 'px'); turn(a, sa.x > a.x ? 1 : -1); } else a.el.style.setProperty('--lx', '0px');
     const mine = i === me && MYP.vr === voteKey() ? MYP.v : null;
@@ -1669,10 +1926,10 @@ function syncStage(o, night) {
   if (pub.ph === 'night') {
     let w = actors.get('w'); const t = Number.isInteger(o.walkTo) && o.walkTo >= 0 && me >= 0 && o.walkTo !== me ? o.walkTo : -1;
     if (t >= 0 && (!w || w.goal !== t)) {
-      if (!w) { const own = actors.get(me); w = mkActor('w', bodyOf(me), own ? own : doorOf(me)); w.el.classList.add('lamp', 'pop'); if (own) rmActor(own); else openDoor(me); }
+      if (!w) { const own = actors.get(me); w = mkActor('w', bodyOf(me), own ? own : doorOf(me)); w.el.classList.add('lamp', 'pop'); if (own) rmActor(own); else openDoor(me, 900, 1); }
       w.goal = t; const b = ringPos(t, n), sx = b.x > FX + 4 ? -1 : b.x < FX - 4 ? 1 : 1, to = { x: b.x + sx * 11.5, y: b.y + 3.6 };
       const ww = w; walk(w, route(w, to), 22).then(ok => { if (ok && ww.goal === t) { turn(ww, -sx); pose(ww, 'wave', 900); } });
-    } else if (t < 0 && w && w.goal !== 'home') { w.goal = 'home'; const ww = w; walk(w, route(w, doorOf(me)), 24).then(ok => { if (ok && ww.goal === 'home') { openDoor(me, 500); rmActor(ww); } }); }
+    } else if (t < 0 && w && w.goal !== 'home') { w.goal = 'home'; const ww = w; walk(w, route(w, doorOf(me)), 24).then(ok => { if (ok && ww.goal === 'home') { openDoor(me, 500, 1); rmActor(ww); } }); }
   }
 }
 // a slow phone sheds the background motion first (herd, clouds, smoke), then the idle breathing; the scenes always stay
@@ -1734,7 +1991,7 @@ const clock = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 function vTop() {
   const ph = pub ? PH[pub.ph] + (['night', 'morning', 'day', 'vote', 'exile'].includes(pub.ph) ? ' ' + pub.rd : '') : 'Подключение';
   return `<div class="top"><div class="brand">Мафия: <span>Ауыл</span></div><span class="pill">${ph}</span><span class="pill">Комната ${esc((L.code || '').toUpperCase())}</span>
-    <button class="ghost small danger" data-act="leave">${L.confirmLeave ? (L.host ? 'Закрыть комнату?' : 'Точно выйти?') : 'Выйти'}</button></div>${L.err ? `<p class="warn">${esc(L.err)}</p>` : ''}`;
+    ${sndBtn()}<button class="ghost small danger" data-act="leave">${L.confirmLeave ? (L.host ? 'Закрыть комнату?' : 'Точно выйти?') : 'Выйти'}</button></div>${L.err ? `<p class="warn">${esc(L.err)}</p>` : ''}`;
 }
 function roleCard(r, extra = '') {
   const R = ROLES[r];
@@ -1784,7 +2041,7 @@ function vLobby() {
   const pl = seatsPub();
   let out = `<header class="hero"><div class="sign"><small>Мафия: Ауыл</small><b>Мафия в ауыле<span class="yico">${yurtSvg('h', '#2c8a8f', false, false)}</span></b></div><span class="kids">${villagerArt(3, '#8b5a3c')}${villagerArt(2, '#b8423a')}</span><div class="tag"><small>Код комнаты</small><b class="code">${esc(pub.code.toUpperCase())}</b></div></header>
     <div class="scroll"><p class="hint">Отправьте друзьям ссылку: они откроют её, введут имя и сразу попадут сюда. Или пусть введут код на главной.</p><div class="row" style="margin:-4px 0 14px"><button class="ghost small" data-act="copylink" type="button">${L.copied ? 'Ссылка скопирована' : 'Скопировать ссылку-приглашение'}</button></div></div>
-    <section class="card"><h3><svg viewBox="0 0 28 24" aria-hidden="true"><g fill="#f7ead2" stroke="#4a2a12" stroke-width="2" stroke-linejoin="round"><circle cx="18.5" cy="7" r="4"/><path d="M11 21q0-7 7.5-7T26 21z"/><circle cx="9.5" cy="8" r="4.4"/><path d="M1.5 22q0-7.6 8-7.6t8 7.6z"/></g></svg>Игроки · ${pl.length}</h3><ul class="chips">${pl.map((p, i) => `<li class="pc${online(p[0]) ? '' : ' off'}" style="--c:${colOf(i)}">${esc(p[1])}${p[0] === ME.pid ? '<small>вы</small>' : ''}${p[0] === pub.host ? '<small>создатель</small>' : ''}</li>`).join('')}</ul><p class="note">${pl.length < 4 ? `Ждём друзей: нужно ещё ${4 - pl.length}, всего от 4 до 12 игроков.` : 'Все в сборе? Создатель комнаты выбирает роли и начинает игру.'}</p></section>`;
+    <section class="card"><h3><svg viewBox="0 0 28 24" aria-hidden="true"><g fill="#f7ead2" stroke="#4a2a12" stroke-width="2" stroke-linejoin="round"><circle cx="18.5" cy="7" r="4"/><path d="M11 21q0-7 7.5-7T26 21z"/><circle cx="9.5" cy="8" r="4.4"/><path d="M1.5 22q0-7.6 8-7.6t8 7.6z"/></g></svg>Игроки · ${pl.length}</h3><ul class="chips">${pl.map((p, i) => `<li class="pc${online(p[0]) ? '' : ' off'}" style="--c:${colOf(i)}">${esc(p[1])}${isBotPid(p[0]) ? '<small>бот</small>' : ''}${p[0] === ME.pid ? '<small>вы</small>' : ''}${p[0] === pub.host ? '<small>создатель</small>' : ''}</li>`).join('')}</ul><p class="note">${pl.length < 4 ? `Ждём друзей: нужно ещё ${4 - pl.length}, всего от 4 до 12 игроков.` : 'Все в сборе? Создатель комнаты выбирает роли и начинает игру.'}</p>${isHostView() ? `<div class="bots"><span class="t">Боты<small>играют, если друзей не хватает</small></span>${pl.length < 4 ? '<button class="primary small" data-act="h:bfill">Добрать до 8</button>' : ''}<span class="step"><button class="ghost" data-act="h:b-" aria-label="Убрать бота"${pl.some(p => isBotPid(p[0])) ? '' : ' disabled'}>−</button><b>${pl.filter(p => isBotPid(p[0])).length}</b><button class="ghost" data-act="h:b+" aria-label="Добавить бота"${pl.length > 11 ? ' disabled' : ''}>+</button></span></div>` : ''}</section>`;
   if (isHostView()) {
     const err = validate(), n = G.seats.length, m = mafiaN();
     const tog = k => `<label class="opt" title="${ROLES[k].desc}">${rolePic(k)}<span class="t">${ROLES[k].name}<small>${ROLES[k].ru}</small></span><input type="checkbox" data-set="r:${k}"${on(k) ? ' checked' : ''}></label>`;
@@ -1923,7 +2180,7 @@ function hudHtml() {
   const label = ['night', 'morning', 'day', 'vote', 'exile'].includes(pub.ph) ? PH[pub.ph] + ' ' + pub.rd : PH[pub.ph];
   return `<div class="rlist" aria-label="Роли в партии">${icons}</div>
     <div class="clk" id="clk" role="timer">${timed ? '<span id="clkT"></span>' : ''}<span class="cel">${night ? MOON : SUN}</span><small>${label}</small></div>
-    <div class="hr"><span class="pill">${esc((L.code || '').toUpperCase())}</span>${document.fullscreenEnabled && matchMedia('(pointer: coarse)').matches ? '<button class="ghost small fsb" data-act="fs" aria-label="На весь экран"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' : ''}<button class="ghost small danger" data-act="leave">${L.confirmLeave ? (L.host ? 'Закрыть?' : 'Точно?') : 'Выйти'}</button></div>`;
+    <div class="hr"><span class="pill">${esc((L.code || '').toUpperCase())}</span>${sndBtn()}${document.fullscreenEnabled && matchMedia('(pointer: coarse)').matches ? '<button class="ghost small fsb" data-act="fs" aria-label="На весь экран"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' : ''}<button class="ghost small danger" data-act="leave">${L.confirmLeave ? (L.host ? 'Закрыть?' : 'Точно?') : 'Выйти'}</button></div>`;
 }
 function chatHtml() {
   if (pub.ph === 'night') {
@@ -1950,6 +2207,8 @@ function homeStatic() {
     <p><b>День.</b> Все видят, кто погиб. Чат у костра по таймеру, затем голосование нажатием на юрту.</p>
     <p><b>Победа.</b> Ауыл: изгнать всю барымту (и волка, если он есть). Барымта: сравняться с остальными по числу. Жалғыз қасқыр: остаться одному или вдвоём. Көшпенді: просто дожить до конца.</p>
     <p><b>Адасқан.</b> Если создатель включил эту роль, один из ізші на самом деле заблудший и получает случайные следы. Он узнает об этом только в конце.</p>
+    <p><b>Боты.</b> Если друзей мало, создатель добавляет ботов. Бот знает только то, что знал бы игрок на его месте: свою роль, свои ночные находки и разговор у костра. Напишите в чат имя и подозрение, и боты это учтут.</p>
+    <p><b>Звук.</b> Включается после первого нажатия, выключается кнопкой с динамиком. Ночью у всех звучит одно и то же, поэтому звук не выдаёт, у кого есть ход.</p>
     <p><b>Честность.</b> Роли и ночные ходы шифруются для каждого игрока отдельно. Игру ведёт телефон создателя комнаты.</p>
   </details>`;
 }
@@ -1977,6 +2236,7 @@ function render() {
   document.body.classList.toggle('day', day);
   document.body.classList.toggle('stage', stage);
   if (!stage) { drawScene(day); if (yEls.length || actors.size) resetStage(); }
+  if (!stage) SND.mood('');
   if (!inRoom) { renderHome(); return; }
   if (!stage) { lastStage = {}; const html = vRoom(); if (html !== lastHtml) { app.innerHTML = html; lastHtml = html; } return; }
   lastHtml = '';
@@ -1992,6 +2252,8 @@ function renderStage(night) {
   }
   // on a wide screen the panel sits on the right, so the aul fits into the space left of it
   if (CINE.night) night = true;
+  SND.mood(night ? 'night' : 'day');
+  if ((pub.ph === 'day' || pub.ph === 'vote') && pub.tl > 0 && pub.tl <= 10 && L.tick !== pub.tl) SND.play('tick'); L.tick = pub.tl;
   const sc = $('sc'), wide = matchMedia('(min-aspect-ratio: 5/4)').matches, short = isShort();
   scBox = { w: sc.clientWidth || 1, h: sc.clientHeight || 1 };
   const panel = wide && !L.sheetMin ? $('sheet').offsetWidth + (short ? 10 : 24) : 0;
@@ -2042,6 +2304,8 @@ function onClick(e) {
   if (j && !j.disabled) { enterRoom(j.dataset.join, false); return; }
   const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
   const a = b.dataset.act, i = b.dataset.i !== undefined ? +b.dataset.i : null;
+  if (a === 'snd') { SND.toggle(); lastHtml = ''; render(); return; }
+  if (!pub || pub.ph !== 'night') SND.play(a === 'show' ? 'card' : 'click');   // taps are silent at night
   if (a !== 'leave') L.confirmLeave = false;
   if (a === 'create') { const code = rid(4); G = newGame(code); save(); enterRoom(code, true); return; }
   if (a === 'leave') { if (!L.confirmLeave) { L.confirmLeave = true; render(); return; } L.confirmLeave = false; leaveRoom(); return; }
@@ -2132,7 +2396,7 @@ async function start(data) {
   }
 }
 if (store.get('norot')) $('rot').hidden = true;
-if (window.__mockRoom) window.__dbg = { get G() { return G; }, get pub() { return pub; }, get priv() { return priv; } };
+if (window.__mockRoom) window.__dbg = { get G() { return G; }, get pub() { return pub; }, get priv() { return priv; }, snd: SND, get P() { return P; }, get chat() { return [...chatSeen.values()]; } };
 if (hot && hot.ready) hot.ready(start); else start((hot && hot.data) || {});
 }
 </script>
